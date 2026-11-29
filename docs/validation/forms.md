@@ -44,7 +44,7 @@ curl -F name=Ada -F avatar=@me.png http://localhost:4000/api/avatars
 - A method has a `body` or a `form` schema, not both. Using both is a startup error.
 - Only routes with a `form` schema accept forms. Routes with a `body` schema stay JSON-only.
 - `ctx.formData()` still works in the handler if you need the raw form.
-- The [OpenAPI docs](/docs/api/openapi) show the route as a form, with a file picker for file fields.
+- The [OpenAPI docs](/docs/api/openapi) list the route as a form upload, with file fields marked as files.
 
 ## Without a schema
 
