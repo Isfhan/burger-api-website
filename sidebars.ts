@@ -75,6 +75,7 @@ const sidebars: SidebarsConfig = {
         "validation/params",
         "validation/query",
         "validation/body",
+        "validation/forms",
         "validation/headers",
         "validation/cookie",
         "validation/coercion",

@@ -2269,7 +2269,7 @@ export const GET = {
 
 export const PUT = {
   params: z.object({ id: z.string() }),
-  body: z.object({ name: z.string() }),          // JSON body
+  body: z.object({ name: z.string() }),          // JSON body (or form: for forms)
   response: { 200: z.object({ id: z.string() }) },
 };
 ```
@@ -2421,7 +2421,7 @@ export const POST = defineRoute(PostSchema, (ctx) => {
 
 ## Rules
 
-- The body must be JSON (`application/json` or `application/*+json`). Other content types get `415`.
+- The body must be JSON (`application/json` or `application/*+json`). Other content types get `415`. For HTML forms and file uploads, use a [`form` schema](https://burger-api.com/docs/validation/forms).
 - Malformed JSON gets `400`.
 - A body that fails the schema gets `422`.
 - An empty body validates as `undefined`, so an optional body schema still works.
@@ -2429,9 +2429,82 @@ export const POST = defineRoute(PostSchema, (ctx) => {
 ## Related
 
 - [Zod Validation](https://burger-api.com/docs/validation/zod)
+- [Forms and File Uploads](https://burger-api.com/docs/validation/forms)
 - [Schema Definition](https://burger-api.com/docs/validation/schema)
 - [Params Validation](https://burger-api.com/docs/validation/params)
 - [Validation Types](https://burger-api.com/docs/api/validation-types)
+
+---
+url: 'https://burger-api.com/docs/validation/forms'
+---
+
+# Forms and File Uploads
+
+Add a `form` schema to a method in `schema.ts` to accept an HTML form or a file upload. The validated form is on `ctx.validated.form`.
+
+```ts title="api/avatars/schema.ts"
+import { z } from "zod";
+
+export const POST = {
+  form: z.object({
+    name: z.string(),
+    avatar: z.file().max(2_000_000).mime(["image/png", "image/jpeg"]),
+  }),
+};
+```
+
+```ts title="api/avatars/route.ts"
+import { defineRoute } from "burger-api";
+import { POST as PostSchema } from "./schema";
+
+export const POST = defineRoute(PostSchema, async (ctx) => {
+  const { name, avatar } = ctx.validated.form; // avatar is a File
+  await Bun.write(`uploads/${avatar.name}`, avatar);
+  return Response.json({ name, size: avatar.size }, { status: 201 });
+});
+```
+
+Send it like any form:
+
+```bash
+curl -F name=Ada -F avatar=@me.png http://localhost:4000/api/avatars
+```
+
+## Rules
+
+- The body must be `multipart/form-data` or `application/x-www-form-urlencoded`. Other content types, JSON included, get `415`.
+- Files arrive as `File` objects. Check size and type in the schema, as above.
+- A field sent more than once becomes an array. Use `z.array(...)` for it.
+- Form values are text. Turn on [coercion](https://burger-api.com/docs/validation/coercion) or use `z.coerce.number()` for numbers and booleans.
+- A form that fails the schema gets `422`.
+- A method has a `body` or a `form` schema, not both. Using both is a startup error.
+- Only routes with a `form` schema accept forms. Routes with a `body` schema stay JSON-only.
+- `ctx.formData()` still works in the handler if you need the raw form.
+- The [OpenAPI docs](https://burger-api.com/docs/api/openapi) show the route as a form, with a file picker for file fields.
+
+## Without a schema
+
+A route without a `form` schema can still read a form with `ctx.formData()`:
+
+```ts title="api/upload/route.ts"
+import type { BurgerContext } from "burger-api";
+
+export async function POST(ctx: BurgerContext) {
+  const form = await ctx.formData();
+  const file = form.get("file") as File;
+  return Response.json({ name: file.name, size: file.size });
+}
+```
+
+## Limits
+
+Bun rejects bodies larger than 128 MB with `413`. Change the limit with the [`maxRequestBodySize`](https://burger-api.com/docs/core/server-options) option. To set a limit per route, use the [body-size-limiter](https://burger-api.com/docs/ecosystem/body-size-limiter) hook.
+
+## Related
+
+- [Body Validation](https://burger-api.com/docs/validation/body)
+- [Coercion](https://burger-api.com/docs/validation/coercion)
+- [Schema Definition](https://burger-api.com/docs/validation/schema)
 
 ---
 url: 'https://burger-api.com/docs/validation/headers'
@@ -2562,7 +2635,7 @@ Now `?n=42&b=true` gives `ctx.validated.query` the value `{ n: 42, b: true }`.
 
 ## Good to know
 
-- Coercion works on `query`, `params`, `headers` and `cookies`. It does not touch the JSON body.
+- Coercion works on `query`, `params`, `headers`, `cookies` and [`form`](https://burger-api.com/docs/validation/forms). It does not touch the JSON body.
 - It works with Zod schemas. For other schema libraries, use that library's own conversion.
 - A value that cannot be converted fails validation with `422`.
 - You can still use Zod's `z.coerce.number()` on a single field.

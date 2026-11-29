@@ -26,7 +26,7 @@ export const POST = defineRoute(PostSchema, (ctx) => {
 
 ## Rules
 
-- The body must be JSON (`application/json` or `application/*+json`). Other content types get `415`.
+- The body must be JSON (`application/json` or `application/*+json`). Other content types get `415`. For HTML forms and file uploads, use a [`form` schema](/docs/validation/forms).
 - Malformed JSON gets `400`.
 - A body that fails the schema gets `422`.
 - An empty body validates as `undefined`, so an optional body schema still works.
@@ -34,6 +34,7 @@ export const POST = defineRoute(PostSchema, (ctx) => {
 ## Related
 
 - [Zod Validation](/docs/validation/zod)
+- [Forms and File Uploads](/docs/validation/forms)
 - [Schema Definition](/docs/validation/schema)
 - [Params Validation](/docs/validation/params)
 - [Validation Types](/docs/api/validation-types)
