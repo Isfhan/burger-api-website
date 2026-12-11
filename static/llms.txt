@@ -1,6 +1,6 @@
 # BurgerAPI - Bun-native API Framework
 
-> BurgerAPI is a Bun-first, WinterCG-compatible API framework with file-based routing, six lifecycle hooks, plugins, providers, Standard Schema (Zod) validation, automatic OpenAPI generation, shared `BurgerContext`, and WebSocket support. It ships as two packages, `burger-api` (`1.0.0-beta.3`) and `@burger-api/cli` (`1.0.0-beta.6`) (public beta; feedback welcome at GitHub issues). TypeScript and JavaScript are both first-class, and the same app runs on Bun, Node, Cloudflare Workers, Deno, and Vercel.
+> BurgerAPI is a Bun-first, WinterCG-compatible API framework with file-based routing, six lifecycle hooks, plugins, providers, Standard Schema (Zod) validation, automatic OpenAPI generation, shared `BurgerContext`, and WebSocket support. It ships as two packages, `burger-api` (`1.0.0-beta.4`) and `@burger-api/cli` (`1.0.0-beta.6`) (public beta; feedback welcome at GitHub issues). TypeScript and JavaScript are both first-class, and the same app runs on Bun, Node, Cloudflare Workers, Deno, and Vercel.
 
 ## Table of Contents
 
@@ -54,6 +54,7 @@
 - [Params Validation](https://burger-api.com/docs/validation/params): Add a params schema to check path parameters from dynamic folders such as [id].
 - [Query Validation](https://burger-api.com/docs/validation/query): Add a query schema to a method in schema.ts.
 - [Body Validation](https://burger-api.com/docs/validation/body): Add a body schema to a method in schema.ts.
+- [Forms and File Uploads](https://burger-api.com/docs/validation/forms): Add a form schema to a method in schema.ts to accept an HTML form or a file upload.
 - [Headers Validation](https://burger-api.com/docs/validation/headers): Add a headers schema to a method in schema.ts.
 - [Cookie Validation](https://burger-api.com/docs/validation/cookie): Add a cookies schema to a method in schema.ts.
 - [Coercion](https://burger-api.com/docs/validation/coercion): Query strings, path params, headers and cookies always arrive as text.

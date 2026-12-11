@@ -25,7 +25,7 @@ export const GET = {
 
 export const PUT = {
   params: z.object({ id: z.string() }),
-  body: z.object({ name: z.string() }),          // JSON body
+  body: z.object({ name: z.string() }),          // JSON body (or form: for forms)
   response: { 200: z.object({ id: z.string() }) },
 };
 ```

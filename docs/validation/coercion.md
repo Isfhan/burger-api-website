@@ -53,7 +53,7 @@ Now `?n=42&b=true` gives `ctx.validated.query` the value `{ n: 42, b: true }`.
 
 ## Good to know
 
-- Coercion works on `query`, `params`, `headers` and `cookies`. It does not touch the JSON body.
+- Coercion works on `query`, `params`, `headers`, `cookies` and [`form`](/docs/validation/forms). It does not touch the JSON body.
 - It works with Zod schemas. For other schema libraries, use that library's own conversion.
 - A value that cannot be converted fails validation with `422`.
 - You can still use Zod's `z.coerce.number()` on a single field.
