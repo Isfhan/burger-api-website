@@ -41,8 +41,15 @@ await app.serve(4000, () => {
 });
 ```
 
-- `port`: default `4000`.
+- `port`: default `4000`. Pass `0` to let the system pick a free port.
 - `callback`: runs once the server has started.
+
+`serve()` returns the port the server is listening on. This is useful with port `0`, for example in tests:
+
+```ts
+const port = await app.serve(0);
+const res = await fetch(`http://localhost:${port}/api/hello`);
+```
 
 See [Deployment](/docs/deployment/bun).
 
