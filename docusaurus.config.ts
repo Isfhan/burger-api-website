@@ -73,7 +73,7 @@ const config: Config = {
     status: "Public Beta",
     license: "MIT License",
     bunVersion: "Bun 1.4.4+",
-    frameworkVersion: "1.0.0-beta.3",
+    frameworkVersion: "1.0.0-beta.4",
     cliVersion: "1.0.0-beta.6",
     getStartedUrl: "/docs/",
     githubUrl: "https://github.com/isfhan/burger-api",
