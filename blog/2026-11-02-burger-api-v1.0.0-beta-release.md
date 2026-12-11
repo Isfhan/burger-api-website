@@ -194,9 +194,10 @@ burger-api doctor
 
 Hooks and plugins you added with `burger-api add` are copies in your project, so updating does not change them. `burger-api doctor` tells you which ones to refresh and prints the command.
 
-### December 12: burger-api 1.0.0-beta.4
+### December 12: burger-api 1.0.0-beta.4, CLI 1.0.0-beta.7
 
 - Forms and file uploads: a new `form` schema checks form fields and files. See [Forms and File Uploads](/docs/validation/forms).
+- CLI messages are plain sentences, without dashes.
 
 ### November 28: burger-api 1.0.0-beta.3, CLI 1.0.0-beta.6
 
