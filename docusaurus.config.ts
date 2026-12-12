@@ -7,9 +7,9 @@ import githubStarsPlugin from "./plugins/github-stars";
 
 const config: Config = {
   projectName: "BurgerAPI",
-  title: "BurgerAPI: Bun-native API framework",
+  title: "BurgerAPI: AI-native. Bun-fast. Type-safe.",
   tagline:
-    "A Bun-native API framework with file-based routing, a hybrid router, a shared request context, Zod validation, and automatic OpenAPI generation.",
+    "AI-native. Bun-fast. Type-safe. A file-based API framework for Bun, built for you and your coding agent: AGENTS.md, agent skills, version-matched docs, typed validation and automatic OpenAPI.",
   favicon: "img/favicon.ico",
 
   headTags: [
@@ -158,19 +158,19 @@ const config: Config = {
       {
         name: "description",
         content:
-          "A Bun-native API framework with file-based routing, a hybrid router, a shared request context, Zod validation, and automatic OpenAPI generation.",
+          "AI-native. Bun-fast. Type-safe. A file-based API framework for Bun, built for you and your coding agent: AGENTS.md, agent skills, version-matched docs, typed validation and automatic OpenAPI.",
       },
       {
         name: "keywords",
-        content: "Bun.js, API, Framework, OpenAPI, Zod, TypeScript",
+        content: "AI-native, AI agents, coding agents, AGENTS.md, agent skills, Bun.js, API, Framework, OpenAPI, Zod, TypeScript",
       },
       { name: "author", content: "Isfhan Ahmed" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { property: "og:title", content: "BurgerAPI — Bun-native API framework" },
+      { property: "og:title", content: "BurgerAPI: AI-native. Bun-fast. Type-safe." },
       {
         property: "og:description",
         content:
-          "A Bun-native API framework with file-based routing, a hybrid router, a shared request context, Zod validation, and automatic OpenAPI generation.",
+          "AI-native. Bun-fast. Type-safe. A file-based API framework for Bun, built for you and your coding agent: AGENTS.md, agent skills, version-matched docs, typed validation and automatic OpenAPI.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://burger-api.com" },
@@ -178,11 +178,11 @@ const config: Config = {
         content: "https://burger-api.com/img/og-image.svg",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "BurgerAPI — Bun-native API framework" },
+      { name: "twitter:title", content: "BurgerAPI: AI-native. Bun-fast. Type-safe." },
       {
         name: "twitter:description",
         content:
-          "A Bun-native API framework with file-based routing, a hybrid router, a shared request context, Zod validation, and automatic OpenAPI generation.",
+          "AI-native. Bun-fast. Type-safe. A file-based API framework for Bun, built for you and your coding agent: AGENTS.md, agent skills, version-matched docs, typed validation and automatic OpenAPI.",
       },
       {
         name: "twitter:image",

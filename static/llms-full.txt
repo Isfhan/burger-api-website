@@ -4,7 +4,7 @@ url: 'https://burger-api.com/docs/'
 
 # Welcome to BurgerAPI
 
-BurgerAPI is a Bun-first framework for building APIs. You create folders and files, and BurgerAPI turns them into routes. It works with TypeScript and JavaScript.
+**AI-native. Bun-fast. Type-safe.** BurgerAPI is a Bun-first framework for building APIs, made for you and your coding agent. You create folders and files, and BurgerAPI turns them into routes. It works with TypeScript and JavaScript.
 
 :::info A new BurgerAPI
 `burger-api` and `@burger-api/cli` 1.0.0-beta are rebuilt from the ground up and install by default. Please try them and [open an issue](https://github.com/isfhan/burger-api/issues) if anything breaks or feels wrong. See the [release notes](https://burger-api.com/blog/burger-api-v1.0.0-beta-release) for what is new. Coming from `burger-api@0.9.7` or `@burger-api/cli@0.9.9`? The [migration guide](https://burger-api.com/docs/migration) covers every breaking change.
@@ -12,6 +12,7 @@ BurgerAPI is a Bun-first framework for building APIs. You create folders and fil
 
 ### What you get
 
+- **Ready for coding agents:** every project gets `AGENTS.md`, an agent skill, and docs that match your installed version. See [Working with Coding Agents](https://burger-api.com/docs/ai-assistance/ai-native).
 - **File-based routing:** a folder with a `route.ts` file is a route.
 - **Validation:** define schemas in `schema.ts` and read typed data from `ctx.validated`.
 - **Hooks:** run code at each step of a request, for example to log or check auth.
@@ -6332,6 +6333,73 @@ Read them from `process.env` as usual. Defaults are written back as strings, so 
 - [Hooks & Plugins](https://burger-api.com/docs/ecosystem/hooks-plugins)
 - [Configuration](https://burger-api.com/docs/core/configuration)
 - [Ecosystem](https://burger-api.com/docs/ecosystem/introduction)
+
+---
+url: 'https://burger-api.com/docs/ai-assistance/ai-native'
+---
+
+# Working with Coding Agents
+
+BurgerAPI is AI-native: it is built so that you and your coding agent can work on the same project. An agent writes better code when it knows the rules of the project and reads docs for the version you have installed. BurgerAPI gives it both.
+
+## What every project gets
+
+### AGENTS.md
+
+`burger-api create` writes an `AGENTS.md` file in the project root. It lists the commands, the project layout, the route convention files, and the rules to follow. Most coding agents read `AGENTS.md` before they start.
+
+### An agent skill
+
+`create` also installs the burger-api [agent skill](https://burger-api.com/docs/ai-assistance/agent-skills). The skill teaches your agent how routes, validation, hooks, plugins and the CLI work.
+
+### Docs for your installed version
+
+The `burger-api` package carries its own docs:
+
+```text
+node_modules/burger-api/dist/docs/README.md
+node_modules/burger-api/dist/docs/references/
+```
+
+They always match the version in your `package.json`, so your agent does not copy examples from an older version. `AGENTS.md` tells the agent to read them first.
+
+## Docs pages as Markdown
+
+Every page on this site is also available as Markdown. Add `.md` to the URL:
+
+```text
+https://burger-api.com/docs/quick-start      # web page
+https://burger-api.com/docs/quick-start.md   # Markdown
+```
+
+At the top of each page you can:
+
+- **Copy page:** copy the page as Markdown and paste it into a chat.
+- **View as Markdown:** open the Markdown version.
+- **Open in Claude** or **Open in ChatGPT:** start a chat that reads the page.
+
+For a whole-site view, use [llms.txt](https://burger-api.com/llms.txt) (a list of pages) or [llms-full.txt](https://burger-api.com/llms-full.txt) (all docs in one file).
+
+## Feedback an agent can act on
+
+- **One file, one job.** `route.ts`, `schema.ts`, `hooks.ts`, `openapi.ts` and `config.ts` keep each concern in a predictable place. See [File-Based Routing](https://burger-api.com/docs/core-concepts/routing).
+- **Types from your schemas.** `defineRoute` types `ctx.validated` from `schema.ts`, so `bun run typecheck` catches mistakes early.
+- **Clear startup errors.** A wrong setup fails when the app starts, with a message that says how to fix it.
+- **Machine-readable checks.** [`burger-api doctor --json`](https://burger-api.com/docs/cli/doctor) and [`burger-api inspect --json`](https://burger-api.com/docs/cli/inspect) print results an agent can parse.
+
+## A good loop for agents
+
+After each change, have your agent run:
+
+```bash
+bun run typecheck
+burger-api doctor
+```
+
+## Related
+
+- [AI Agent Skills](https://burger-api.com/docs/ai-assistance/agent-skills)
+- [CLI: create](https://burger-api.com/docs/cli/create)
 
 ---
 url: 'https://burger-api.com/docs/ai-assistance/agent-skills'
