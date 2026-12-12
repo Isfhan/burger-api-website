@@ -139,6 +139,7 @@ const sidebars: SidebarsConfig = {
       type: "category",
       label: "AI Assistance",
       items: [
+        "ai-assistance/ai-native",
         "ai-assistance/agent-skills",
       ],
     },
