@@ -194,6 +194,11 @@ burger-api doctor
 
 Hooks and plugins you added with `burger-api add` are copies in your project, so updating does not change them. `burger-api doctor` tells you which ones to refresh and prints the command.
 
+### December 12: burger-api 1.0.0-beta.5
+
+- `serve()` returns the port it is listening on. Use `serve(0)` to get a free port, for example in tests. See [serve()](/docs/core/burger-class#serveport-callback).
+- burger-api errors and warnings are plain sentences, without dashes.
+
 ### December 12: burger-api 1.0.0-beta.4, CLI 1.0.0-beta.7
 
 - Forms and file uploads: a new `form` schema checks form fields and files. See [Forms and File Uploads](/docs/validation/forms).
