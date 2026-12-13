@@ -194,6 +194,11 @@ burger-api doctor
 
 Hooks and plugins you added with `burger-api add` are copies in your project, so updating does not change them. `burger-api doctor` tells you which ones to refresh and prints the command.
 
+### December 14: burger-api 1.0.0-beta.6, CLI 1.0.0-beta.8
+
+- BurgerAPI is now AI-native. The package carries docs for its own version in `node_modules/burger-api/dist/docs/`, and the `AGENTS.md` that `create` writes tells coding agents to read them first. See [Working with Coding Agents](/docs/ai-assistance/ai-native).
+- Every docs page is also available as Markdown: add `.md` to its URL.
+
 ### December 12: burger-api 1.0.0-beta.5
 
 - `serve()` returns the port it is listening on. Use `serve(0)` to get a free port, for example in tests. See [serve()](/docs/core/burger-class#serveport-callback).

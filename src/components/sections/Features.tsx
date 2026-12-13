@@ -7,11 +7,11 @@ import {
   Braces,
   Zap,
   Route,
-  Gauge,
   Radio,
   Puzzle,
   Cable,
   Globe,
+  Bot,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Section, SectionHeader } from "../ui";
@@ -23,6 +23,12 @@ interface Feature {
 }
 
 const features: Feature[] = [
+  {
+    icon: Bot,
+    title: "AI-Native",
+    description:
+      "New projects come with AGENTS.md and an agent skill. The package carries docs for its own version, and every docs page is also Markdown, so coding agents write code that matches your burger-api.",
+  },
   {
     icon: FolderTree,
     title: "File-Based Routing",
@@ -89,12 +95,6 @@ const features: Feature[] = [
     description:
       "burger-api build --target=cloudflare|deno|vercel|node generates the entry and platform config for you: WinterCG-compatible, no manual wiring.",
   },
-  {
-    icon: Gauge,
-    title: "Lean by Design",
-    description:
-      "Lazy query and cookie parsing, a shared request context, and AOT route builds keep allocations and latency low.",
-  },
 ];
 
 export function Features() {
@@ -103,7 +103,7 @@ export function Features() {
       <SectionHeader
         eyebrow="Why BurgerAPI"
         title="Everything you need to ship APIs"
-        subtitle="A focused toolkit for Bun backends: routing, validation, WebSocket, OpenAPI, and lifecycle hooks that work together out of the box."
+        subtitle="A focused toolkit for Bun backends, made for you and your coding agent: routing, validation, WebSocket, OpenAPI, and lifecycle hooks that work together out of the box."
       />
       <div className="sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-10 border-b border-surface-divider">
         {features.map((f) => (

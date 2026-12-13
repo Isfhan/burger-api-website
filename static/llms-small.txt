@@ -4,7 +4,7 @@ url: 'https://burger-api.com/docs/'
 
 # Welcome to BurgerAPI
 
-BurgerAPI is a Bun-first framework for building APIs. You create folders and files, and BurgerAPI turns them into routes. It works with TypeScript and JavaScript.
+**AI-native. Bun-fast. Type-safe.** BurgerAPI is a Bun-first framework for building APIs, made for you and your coding agent. You create folders and files, and BurgerAPI turns them into routes. It works with TypeScript and JavaScript.
 
 :::info A new BurgerAPI
 `burger-api` and `@burger-api/cli` 1.0.0-beta are rebuilt from the ground up and install by default. Please try them and [open an issue](https://github.com/isfhan/burger-api/issues) if anything breaks or feels wrong. See the [release notes](https://burger-api.com/blog/burger-api-v1.0.0-beta-release) for what is new. Coming from `burger-api@0.9.7` or `@burger-api/cli@0.9.9`? The [migration guide](https://burger-api.com/docs/migration) covers every breaking change.
@@ -12,6 +12,7 @@ BurgerAPI is a Bun-first framework for building APIs. You create folders and fil
 
 ### What you get
 
+- **Ready for coding agents:** every project gets `AGENTS.md`, an agent skill, and docs that match your installed version. See [Working with Coding Agents](https://burger-api.com/docs/ai-assistance/ai-native).
 - **File-based routing:** a folder with a `route.ts` file is a route.
 - **Validation:** define schemas in `schema.ts` and read typed data from `ctx.validated`.
 - **Hooks:** run code at each step of a request, for example to log or check auth.

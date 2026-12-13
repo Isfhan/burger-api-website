@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { motion, type Variants } from "framer-motion";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
-import { Zap, Scale, GitBranch, BookOpen, Zap as ZapIcon, ArrowRight } from "lucide-react";
+import { Zap, Scale, GitBranch, BookOpen, Zap as ZapIcon, ArrowRight, Bot } from "lucide-react";
 import {
   Badge,
   Button,
@@ -100,12 +100,20 @@ export function Hero() {
 
             <motion.p
               variants={heroItem}
+              className="text-2xl md:text-3xl font-semibold tracking-tight text-ink m-0 mb-4"
+            >
+              AI-native. Bun-fast. Type-safe.
+            </motion.p>
+
+            <motion.p
+              variants={heroItem}
               className="text-body text-ink-secondary m-0 mb-6 max-w-xl leading-relaxed"
             >
-              BurgerAPI is a Bun-first TypeScript framework for building modern APIs, with file-based routing, inferred type safety, validation, WebSocket, plugins, and automatic OpenAPI. Build the same app for Bun, Node.js, Cloudflare Workers, Deno, or Vercel with one CLI flag.
+              BurgerAPI is a file-based API framework for Bun, built for you and your coding agent. Every project ships with AGENTS.md, an agent skill, and docs that match your installed version. Typed routes, validation, WebSocket, plugins, and automatic OpenAPI, for Bun, Node.js, Cloudflare Workers, Deno, or Vercel.
             </motion.p>
 
             <motion.div variants={heroItem} className="flex flex-wrap items-center gap-3 mb-6">
+              <Badge icon={Bot}>AI-native</Badge>
               <Badge icon={ZapIcon}>Bun Native</Badge>
               <Badge icon={Scale} variant="success">
                 MIT

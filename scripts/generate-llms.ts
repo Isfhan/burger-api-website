@@ -1,11 +1,13 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { posix, resolve } from "node:path";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import sidebars from "../sidebars";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DOCS_DIR = resolve(ROOT, "docs");
 const STATIC_DIR = resolve(ROOT, "static");
+// Markdown copy of each docs page, served next to it: /docs/intro -> /docs/intro.md
+const MD_DIR = resolve(STATIC_DIR, "docs");
 const CONFIG_FILE = resolve(ROOT, "docusaurus.config.ts");
 
 const SITE_URL = "https://burger-api.com";
@@ -137,6 +139,12 @@ function docUrl(id: string, slug?: string): string {
     return `${DOCS_URL}/${slug.replace(/^\/+/, "")}`;
   }
   return `${DOCS_URL}/${id}`;
+}
+
+/** Markdown URL path of a docs page: /docs/x -> /docs/x.md, /docs/ -> /docs/index.md. */
+function markdownPath(url: string): string {
+  const path = url.startsWith(SITE_URL) ? url.slice(SITE_URL.length) : url;
+  return path.endsWith("/") ? `${path}index.md` : `${path}.md`;
 }
 
 function resolveTarget(target: string, fromId: string, docsById: Map<string, Doc>): string | null {
@@ -279,7 +287,9 @@ function renderList(ordered: OrderedDoc[], docsById: Map<string, Doc>): string {
   }
   const sections: string[] = [];
   for (const [group, docs] of groups) {
-    const lines = docs.map((doc) => `- [${doc.title}](${doc.url}): ${doc.description}`);
+    const lines = docs.map(
+      (doc) => `- [${doc.title}](${SITE_URL}${markdownPath(doc.url)}): ${doc.description}`,
+    );
     sections.push(`### ${group}\n\n${lines.join("\n")}`);
   }
   return sections.join("\n\n");
@@ -297,13 +307,14 @@ const frameworkVersion = readConfigValue("frameworkVersion") || "unknown";
 const cliVersion = readConfigValue("cliVersion") || "unknown";
 
 const summary = [
-  `${projectName} is a Bun-first, WinterCG-compatible API framework with file-based routing, six lifecycle hooks, plugins, providers, Standard Schema (Zod) validation, automatic OpenAPI generation, shared \`BurgerContext\`, and WebSocket support.`,
+  `${projectName} is an AI-native, Bun-first, WinterCG-compatible API framework with file-based routing, six lifecycle hooks, plugins, providers, Standard Schema (Zod) validation, automatic OpenAPI generation, shared \`BurgerContext\`, and WebSocket support.`,
   `It ships as two packages, \`burger-api\` (\`${frameworkVersion}\`) and \`@burger-api/cli\` (\`${cliVersion}\`) (public beta; feedback welcome at GitHub issues).`,
   `TypeScript and JavaScript are both first-class, and the same app runs on Bun, Node, Cloudflare Workers, Deno, and Vercel.`,
+  "Every docs page is also available as Markdown: add `.md` to its URL. Installed projects carry version-matched docs in `node_modules/burger-api/dist/docs/`.",
 ].join(" ");
 
 const llmsTxt = [
-  `# ${projectName} - Bun-native API Framework`,
+  `# ${projectName}: the AI-native API framework for Bun`,
   `> ${summary}`,
   `## Table of Contents`,
   renderList(ordered, docsById),
@@ -324,10 +335,17 @@ if (smallDocs.length !== SMALL_DOC_IDS.length) {
 }
 const smallTxt = `${smallDocs.map(({ id }) => renderDocBlock(docsById.get(id)!)).join("\n\n")}\n`;
 
+rmSync(MD_DIR, { recursive: true, force: true });
+for (const doc of docsById.values()) {
+  const file = resolve(STATIC_DIR, markdownPath(doc.url).replace(/^\//, ""));
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `${renderDocBlock(doc)}\n`, "utf8");
+}
+
 writeFileSync(resolve(STATIC_DIR, "llms.txt"), `${llmsTxt}\n`, "utf8");
 writeFileSync(resolve(STATIC_DIR, "llms-full.txt"), fullTxt, "utf8");
 writeFileSync(resolve(STATIC_DIR, "llms-small.txt"), smallTxt, "utf8");
 
 console.log(
-  `llms: wrote static/llms.txt (${ordered.length} docs), static/llms-full.txt (${ordered.length} docs), static/llms-small.txt (${smallDocs.length} docs)`,
+  `llms: wrote static/llms.txt (${ordered.length} docs), static/llms-full.txt (${ordered.length} docs), static/llms-small.txt (${smallDocs.length} docs), ${docsById.size} Markdown pages in static/docs/`,
 );
