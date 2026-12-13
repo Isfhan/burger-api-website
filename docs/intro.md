@@ -14,7 +14,7 @@ slug: /
 
 ### What you get
 
-- **Ready for coding agents:** every project gets `AGENTS.md`, an agent skill, and docs that match your installed version. See [Working with Coding Agents](/docs/ai-assistance/ai-native).
+- **Ready for coding agents:** every project gets `AGENTS.md`, an agent skill, an [MCP server](/docs/ai-assistance/mcp), and docs that match your installed version. See [Working with Coding Agents](/docs/ai-assistance/ai-native).
 - **File-based routing:** a folder with a `route.ts` file is a route.
 - **Validation:** define schemas in `schema.ts` and read typed data from `ctx.validated`.
 - **Hooks:** run code at each step of a request, for example to log or check auth.

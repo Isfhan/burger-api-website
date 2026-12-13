@@ -34,7 +34,7 @@ burger-api create my-app --pages --ws
 
 ## What you get
 
-Every project gets `src/index.ts`, an `src/api/` folder with an example route, `burger.build.ts` with your build settings, and `AGENTS.md` with project rules for AI coding agents. See [CLI Tool](/docs/getting-started/cli#project-structure) for the full layout.
+Every project gets `src/index.ts`, an `src/api/` folder with an example route, `burger.build.ts` with your build settings, `AGENTS.md` with project rules for AI coding agents, and `.mcp.json` for the [MCP server](/docs/ai-assistance/mcp). See [CLI Tool](/docs/getting-started/cli#project-structure) for the full layout.
 
 ## Related
 

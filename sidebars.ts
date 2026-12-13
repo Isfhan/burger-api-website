@@ -140,6 +140,7 @@ const sidebars: SidebarsConfig = {
       label: "AI Assistance",
       items: [
         "ai-assistance/ai-native",
+        "ai-assistance/mcp",
         "ai-assistance/agent-skills",
       ],
     },
