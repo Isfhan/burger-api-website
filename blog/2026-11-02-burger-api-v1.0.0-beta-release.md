@@ -194,6 +194,11 @@ burger-api doctor
 
 Hooks and plugins you added with `burger-api add` are copies in your project, so updating does not change them. `burger-api doctor` tells you which ones to refresh and prints the command.
 
+### December 17: burger-api 1.0.0-beta.7, Docs MCP server
+
+- The docs that ship in the package (`dist/docs`) were checked against the code and updated. No code changes.
+- New Docs MCP server at `https://burger-api.com/mcp`. Your coding agent can search and read these docs. See [MCP Server](/docs/ai-assistance/mcp#docs-mcp-server).
+
 ### December 17: CLI 1.0.0-beta.9, new @burger-api/mcp 0.1.0
 
 - New MCP server, `@burger-api/mcp`. Your coding agent can list routes, run doctor checks, read the dev server logs and the OpenAPI spec, and call your routes on the local dev server. New projects get a `.mcp.json` that starts it. See [MCP Server](/docs/ai-assistance/mcp).
