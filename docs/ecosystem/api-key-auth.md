@@ -50,6 +50,8 @@ export const POST = { auth: true };  // POST needs a key
 
 A missing or wrong key gets `401`. The key is checked before validation, so a bad key gets `401` even when the body is invalid. WebSocket routes follow the same `config.ts` rule.
 
+API keys have no roles. A route that lists `auth.roles` always gets `403`.
+
 ## Use it in a handler
 
 ```ts title="api/private/route.ts"

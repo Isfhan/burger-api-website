@@ -37,6 +37,7 @@ Validation runs after `transform` and before `beforeRoute`.
 - `headers`: request headers
 - `cookies`: cookies
 - `body`: the JSON body
+- `form`: a multipart or URL-encoded form. Use it instead of `body`, not with it. See [Form Validation](/docs/validation/forms)
 - `response`: what the handler returns. See [Response Validation](/docs/validation/response)
 
 ## Errors

@@ -8,7 +8,7 @@ When a request fails validation, BurgerAPI answers `422`. The handler does not r
 
 ## Default body
 
-The default body follows RFC 9457 (`application/problem+json`). Issues are grouped by slot (`query`, `params`, `headers`, `cookies`, `body`):
+The default body follows RFC 9457 (`application/problem+json`). Issues are grouped by slot (`query`, `params`, `headers`, `cookies`, `body`, `form`):
 
 ```json
 {

@@ -27,7 +27,7 @@ Run the build again after you change your code.
 
 ## What works on Deno
 
-API routes, hooks, plugins, validation, OpenAPI and WebSocket routes work. Pages from `src/pages/`, WebSocket pub/sub and code that uses `Bun.*` are Bun-only. See [Compatibility](/docs/compatibility).
+API routes, hooks, plugins, validation, OpenAPI, WebSocket routes and static pages work. Dynamic `[param]` pages, WebSocket pub/sub and code that uses `Bun.*` are Bun-only. See [Compatibility](/docs/compatibility).
 
 ## Without the CLI
 

@@ -542,7 +542,7 @@ bun add @burger-api/node-server
 | Group/folder files shared across routes | Self-contained route directories | Groups only strip the URL. Copy shared `schema.ts` / `hooks.ts` code into each route that needs it, or import a shared module. See [File-Based Routing](https://burger-api.com/docs/routing/file-based-routing). |
 | `req.validated?.query` with a manual generic | `ctx.validated.query` via `defineRoute` / `defineHooks` | Per-method `schema.ts` exports plus `defineRoute` infer `ctx.validated` with no generic to write. |
 | Validation errors: `400` with `{ errors }` | `422` Problem Details (RFC 9457) | Update clients and tests. `errorFormat: "plain"` in validation config gets the old-style body shape back. See [Validation Errors](https://burger-api.com/docs/validation/errors). |
-| Body schema skipped non-JSON bodies | Body schema rejects non-JSON with `415` | Send `application/json` (or `application/*+json`), or drop the body schema for form endpoints. |
+| Body schema skipped non-JSON bodies | Body schema rejects non-JSON with `415` | Send `application/json` (or `application/*+json`), or use a [`form` schema](https://burger-api.com/docs/validation/forms) for form endpoints. |
 | `req.validated` optionally populated | `ctx.validated` always an object after validation | The slots you declared are typed non-optional; other slots are `unknown`. |
 | `req.params` and `req.wildcardParams` optional | `ctx.params` object, `ctx.wildcardParams` array, both always present | Remove null checks; `{}` / `[]` are the empty values. |
 | Mutable `ctx.services` per request | One frozen, shared `ctx.services` | Assigning keys now throws. Put per-request values in a `transform` hook instead. |
@@ -1244,6 +1244,7 @@ Validation runs after `transform` and before `beforeRoute`.
 - `headers`: request headers
 - `cookies`: cookies
 - `body`: the JSON body
+- `form`: a multipart or URL-encoded form. Use it instead of `body`, not with it. See [Form Validation](https://burger-api.com/docs/validation/forms)
 - `response`: what the handler returns. See [Response Validation](https://burger-api.com/docs/validation/response)
 
 ## Errors
@@ -2207,7 +2208,7 @@ url: 'https://burger-api.com/docs/validation/zod'
 
 BurgerAPI uses [Zod](https://zod.dev/) 4 to check requests. You write a schema in `schema.ts`. BurgerAPI checks the request before your handler runs and puts the typed result on `ctx.validated`.
 
-You can validate `query`, `params`, `headers`, `cookies` and `body`.
+You can validate `query`, `params`, `headers`, `cookies`, `body` and [`form`](https://burger-api.com/docs/validation/forms).
 
 ```ts title="api/products/schema.ts"
 import { z } from "zod";
@@ -2291,7 +2292,7 @@ export const GET = defineRoute(GetSchema, (ctx) => {
 });
 ```
 
-The data is on `ctx.validated.params`, `.query`, `.headers`, `.cookies` and `.body`.
+The data is on `ctx.validated.params`, `.query`, `.headers`, `.cookies`, `.body` and `.form`.
 
 ## Share a schema
 
@@ -2745,7 +2746,7 @@ When a request fails validation, BurgerAPI answers `422`. The handler does not r
 
 ## Default body
 
-The default body follows RFC 9457 (`application/problem+json`). Issues are grouped by slot (`query`, `params`, `headers`, `cookies`, `body`):
+The default body follows RFC 9457 (`application/problem+json`). Issues are grouped by slot (`query`, `params`, `headers`, `cookies`, `body`, `form`):
 
 ```json
 {
@@ -3478,7 +3479,7 @@ Ready for something more challenging? In the next tutorial, you'll build a [Todo
 - Make sure you ran `bun add burger-api` in your project directory
 
 **"Port 4000 is already in use"**
-- Change the port: `burger.serve(3000)` instead of `burger.serve(4000)`
+- Use another port: `burger-api dev -p 3000`
 
 **"Cannot GET /api/hello"**
 - Make sure your file is named exactly `route.ts` (not `hello.ts`)
@@ -3948,7 +3949,7 @@ Ready for something even more complex? In the next tutorial, you'll build a [Blo
 
 **"422 Unprocessable Content" errors**
 - Check that your request body matches the Zod schema in `schema.ts`
-- Make sure you're sending `Content-Type: application/json` header
+- A missing or wrong `Content-Type` gets `415`, not `422`. Send `Content-Type: application/json`
 - For path params, make sure the URL segment matches the schema (for example a numeric `id`)
 
 **"Todo not found" errors**
@@ -4015,14 +4016,14 @@ export const GET = defineRoute(GETSchema, (ctx) => {
   const start = (page - 1) * limit;
   const items = products.slice(start, start + limit);
 
-  ctx.set = { headers: { "x-total": String(products.length) } };
+  ctx.set.headers = { "x-total": String(products.length) };
   return Response.json({ page, limit, items });
 });
 
 export const POST = defineRoute(POSTSchema, (ctx) => {
   const product = { id: crypto.randomUUID(), ...ctx.validated.body };
   products.push(product);
-  ctx.set = { status: 201 };
+  ctx.set.status = 201;
   return Response.json(product);
 });
 ```
@@ -5118,12 +5119,10 @@ export const GET = defineRoute(GETSchema, (ctx) => {
   const start = (page - 1) * limit;
   const items = posts.slice(start, start + limit);
 
-  ctx.set = {
-    headers: {
-      "x-total": String(posts.length),
-      "x-page": String(page),
-      "x-limit": String(limit),
-    },
+  ctx.set.headers = {
+    "x-total": String(posts.length),
+    "x-page": String(page),
+    "x-limit": String(limit),
   };
   return Response.json({ items });
 });
@@ -5228,7 +5227,7 @@ export async function GET(ctx: BurgerContext) {
 }
 ```
 
-A hook returns a `Response` to stop the request, or nothing to continue.
+A `transform` hook stops the request by throwing an error. An `onRequest` or `beforeRoute` hook stops it by returning a `Response`. Return nothing to continue.
 
 See [Hook System](https://burger-api.com/docs/hooks/system), [Global Hooks](https://burger-api.com/docs/hooks/global) and [Route Hooks](https://burger-api.com/docs/hooks/route-specific).
 
@@ -6023,6 +6022,8 @@ export const POST = { auth: true };  // POST needs a key
 ```
 
 A missing or wrong key gets `401`. The key is checked before validation, so a bad key gets `401` even when the body is invalid. WebSocket routes follow the same `config.ts` rule.
+
+API keys have no roles. A route that lists `auth.roles` always gets `403`.
 
 ## Use it in a handler
 
@@ -6918,6 +6919,7 @@ When you build for Node, Cloudflare, Deno or Vercel, the CLI warns about files t
 - `--minify`: minify the output (Bun and Node).
 - `--sourcemap <type>`: `inline`, `linked` or `none` (Bun and Node).
 - `--compile`: build a standalone executable instead. See [Build Exec](https://burger-api.com/docs/cli/build-exec).
+- `--no-bytecode`: build the executable without bytecode (`--compile` only).
 - `--no-bun-check`: skip the Bun-only code warning.
 
 ## Related
@@ -7061,6 +7063,8 @@ Version requirements:
 | Long-running process | Yes | Yes | No (per-request) | Usually (Deploy: no) | No (per-invocation) |
 | Filesystem at request time | Yes | Yes | No | Yes (Deploy: no) | No |
 | Static assets | Yes | Yes | Yes (platform assets recommended) | Yes | Yes (platform assets recommended) |
+| Static pages (`src/pages/`) | Yes | Yes | Yes | Yes | Yes |
+| Dynamic `[param]` pages | Yes | No | No | No | No |
 | WebSocket | Yes | Yes (with `@burger-api/node-server`) | Yes | Yes | **No** |
 | Pub/sub (`ws.publish`, `ctx.publish`) | Yes | No | No | No | No |
 | `--compile` (standalone binary) | Yes | N/A | N/A | N/A | N/A |
@@ -7286,7 +7290,7 @@ Run the build again after you change your code.
 
 ## What works on Workers
 
-API routes, hooks, plugins, validation, OpenAPI and WebSocket routes all work. Pages from `src/pages/` and WebSocket pub/sub (`ws.publish()`, `ctx.publish()`) are Bun-only. Code that uses `Bun.*` does not run on Workers; the build warns you about it. See [Compatibility](https://burger-api.com/docs/compatibility).
+API routes, hooks, plugins, validation, OpenAPI, WebSocket routes and static pages all work. Dynamic `[param]` pages and WebSocket pub/sub (`ws.publish()`, `ctx.publish()`) are Bun-only. Code that uses `Bun.*` does not run on Workers; the build warns you about it. See [Compatibility](https://burger-api.com/docs/compatibility).
 
 ## Without the CLI
 
@@ -7345,7 +7349,7 @@ Run the build again after you change your code.
 
 ## What works on Vercel
 
-API routes, hooks, plugins, validation and OpenAPI work. WebSocket routes do not: Vercel Functions cannot keep a connection open, so the build fails if your app has any. Pages from `src/pages/` and code that uses `Bun.*` are Bun-only. See [Compatibility](https://burger-api.com/docs/compatibility).
+API routes, hooks, plugins, validation, OpenAPI and static pages work. WebSocket routes do not: Vercel Functions cannot keep a connection open, so the build fails if your app has any. Dynamic `[param]` pages and code that uses `Bun.*` are Bun-only. See [Compatibility](https://burger-api.com/docs/compatibility).
 
 ## Without the CLI
 
@@ -7407,7 +7411,7 @@ Run the build again after you change your code.
 
 ## What works on Deno
 
-API routes, hooks, plugins, validation, OpenAPI and WebSocket routes work. Pages from `src/pages/`, WebSocket pub/sub and code that uses `Bun.*` are Bun-only. See [Compatibility](https://burger-api.com/docs/compatibility).
+API routes, hooks, plugins, validation, OpenAPI, WebSocket routes and static pages work. Dynamic `[param]` pages, WebSocket pub/sub and code that uses `Bun.*` are Bun-only. See [Compatibility](https://burger-api.com/docs/compatibility).
 
 ## Without the CLI
 
@@ -7526,7 +7530,7 @@ const res = await fetch(`http://localhost:${port}/api/hello`);
 
 See [Deployment](https://burger-api.com/docs/deployment/bun).
 
-### usePlugin(plugin)
+### usePlugin(plugin, scope?, seed?)
 
 Registers a plugin. Call it in `src/plugins.ts`, which default-exports a function:
 
@@ -7539,7 +7543,7 @@ export default function (burger: PluginRegistrar) {
 }
 ```
 
-Registering the same plugin twice has no extra effect. See [Hooks and Plugins](https://burger-api.com/docs/ecosystem/hooks-plugins) and [Configuration](https://burger-api.com/docs/core/configuration#plugins-and-providers).
+Registering the same plugin twice has no extra effect. To run it twice with different options, pass a different `seed` (third argument). See [Hooks and Plugins](https://burger-api.com/docs/ecosystem/hooks-plugins) and [Configuration](https://burger-api.com/docs/core/configuration#plugins-and-providers).
 
 ### provide(name, service)
 
@@ -7751,11 +7755,12 @@ export const POST = {
 | `headers` | Request headers |
 | `cookies` | Cookies |
 | `body` | JSON body |
+| `form` | Multipart or URL-encoded form. Not with `body`. See [Forms](https://burger-api.com/docs/validation/forms) |
 | `response` | Handler output, keyed by status (`200`) or class (`2xx`) |
 
 ## ctx.validated
 
-Valid data lands on `ctx.validated.params`, `.query`, `.headers`, `.cookies` and `.body`. A key exists only if its slot has a schema. Wrap the handler with `defineRoute` to type it:
+Valid data lands on `ctx.validated.params`, `.query`, `.headers`, `.cookies`, `.body` and `.form`. A key exists only if its slot has a schema. Wrap the handler with `defineRoute` to type it:
 
 ```ts title="src/api/products/route.ts"
 import { defineRoute } from "burger-api";
@@ -7782,7 +7787,7 @@ If no `onError` hook handles it, the client gets an RFC 9457 Problem Details res
 
 ## Options
 
-`new Burger({ validation: { ... } })` takes `coerce`, `responseValidation` and `errorFormat`. See [Validation Configuration](https://burger-api.com/docs/validation/configuration).
+`new Burger({ validation: { ... } })` takes `coerce`, `responseValidation`, `errorFormat`, `status` and `errorRenderer`. See [Validation Configuration](https://burger-api.com/docs/validation/configuration).
 
 ## Related
 
@@ -7891,7 +7896,7 @@ Examples assume `import type { BurgerContext } from "burger-api";`.
 | `ctx.query` | Query string values. See [Query Parsing](https://burger-api.com/docs/api/query-parsing) |
 | `ctx.cookies` | Cookies, by name |
 | `ctx.headers`, `ctx.method`, `ctx.url` | The usual request fields |
-| `ctx.json()`, `ctx.text()`, `ctx.arrayBuffer()` | Read the body |
+| `ctx.json()`, `ctx.text()`, `ctx.formData()`, `ctx.arrayBuffer()` | Read the body |
 | `ctx.body` | The raw body stream |
 | `ctx.request` | The original `Request` |
 | `ctx.validated` | Data that passed your schemas |
@@ -7899,6 +7904,8 @@ Examples assume `import type { BurgerContext } from "burger-api";`.
 | `ctx.config` | The route's `config.ts` values, read-only |
 | `ctx.services` | Services from `src/providers.ts` |
 | `ctx.ip` | The client address |
+| `ctx.env` | Platform bindings on Cloudflare Workers and similar hosts. `undefined` on Bun |
+| `ctx.publish(topic, message)` | Send a message to WebSocket subscribers. See [WebSocket](https://burger-api.com/docs/websocket/overview) |
 | `ctx.set` | Status, headers and cookies for the response. See [Response Mutation](https://burger-api.com/docs/api/response-mutation) |
 
 ## Params and query
@@ -8156,6 +8163,25 @@ test("reads users from the fake db", async () => {
 If the route validates input, add its `schema` to the `apiRoutes` entry too.
 
 If a test fails with an unexpected status, log `await res.text()` to see the error.
+
+## Test over HTTP
+
+To test with a real server, call `serve(0)`. The system picks a free port, and `serve()` returns it:
+
+```ts title="test/server.test.ts"
+import { afterAll, expect, test } from "bun:test";
+import { Burger } from "burger-api";
+
+const app = new Burger({ apiDir: "./src/api" });
+const port = await app.serve(0);
+
+afterAll(() => app.getServer()?.stop());
+
+test("GET /api/hello over HTTP", async () => {
+  const res = await fetch(`http://localhost:${port}/api/hello`);
+  expect(res.status).toBe(200);
+});
+```
 
 ## Related
 

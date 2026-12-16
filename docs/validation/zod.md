@@ -6,7 +6,7 @@ sidebar_label: Zod Validation
 
 BurgerAPI uses [Zod](https://zod.dev/) 4 to check requests. You write a schema in `schema.ts`. BurgerAPI checks the request before your handler runs and puts the typed result on `ctx.validated`.
 
-You can validate `query`, `params`, `headers`, `cookies` and `body`.
+You can validate `query`, `params`, `headers`, `cookies`, `body` and [`form`](/docs/validation/forms).
 
 ```ts title="api/products/schema.ts"
 import { z } from "zod";

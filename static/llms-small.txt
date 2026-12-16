@@ -534,7 +534,7 @@ url: 'https://burger-api.com/docs/validation/zod'
 
 BurgerAPI uses [Zod](https://zod.dev/) 4 to check requests. You write a schema in `schema.ts`. BurgerAPI checks the request before your handler runs and puts the typed result on `ctx.validated`.
 
-You can validate `query`, `params`, `headers`, `cookies` and `body`.
+You can validate `query`, `params`, `headers`, `cookies`, `body` and [`form`](https://burger-api.com/docs/validation/forms).
 
 ```ts title="api/products/schema.ts"
 import { z } from "zod";
@@ -590,7 +590,7 @@ Examples assume `import type { BurgerContext } from "burger-api";`.
 | `ctx.query` | Query string values. See [Query Parsing](https://burger-api.com/docs/api/query-parsing) |
 | `ctx.cookies` | Cookies, by name |
 | `ctx.headers`, `ctx.method`, `ctx.url` | The usual request fields |
-| `ctx.json()`, `ctx.text()`, `ctx.arrayBuffer()` | Read the body |
+| `ctx.json()`, `ctx.text()`, `ctx.formData()`, `ctx.arrayBuffer()` | Read the body |
 | `ctx.body` | The raw body stream |
 | `ctx.request` | The original `Request` |
 | `ctx.validated` | Data that passed your schemas |
@@ -598,6 +598,8 @@ Examples assume `import type { BurgerContext } from "burger-api";`.
 | `ctx.config` | The route's `config.ts` values, read-only |
 | `ctx.services` | Services from `src/providers.ts` |
 | `ctx.ip` | The client address |
+| `ctx.env` | Platform bindings on Cloudflare Workers and similar hosts. `undefined` on Bun |
+| `ctx.publish(topic, message)` | Send a message to WebSocket subscribers. See [WebSocket](https://burger-api.com/docs/websocket/overview) |
 | `ctx.set` | Status, headers and cookies for the response. See [Response Mutation](https://burger-api.com/docs/api/response-mutation) |
 
 ## Params and query

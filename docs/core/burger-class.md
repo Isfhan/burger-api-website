@@ -53,7 +53,7 @@ const res = await fetch(`http://localhost:${port}/api/hello`);
 
 See [Deployment](/docs/deployment/bun).
 
-### usePlugin(plugin)
+### usePlugin(plugin, scope?, seed?)
 
 Registers a plugin. Call it in `src/plugins.ts`, which default-exports a function:
 
@@ -66,7 +66,7 @@ export default function (burger: PluginRegistrar) {
 }
 ```
 
-Registering the same plugin twice has no extra effect. See [Hooks and Plugins](/docs/ecosystem/hooks-plugins) and [Configuration](/docs/core/configuration#plugins-and-providers).
+Registering the same plugin twice has no extra effect. To run it twice with different options, pass a different `seed` (third argument). See [Hooks and Plugins](/docs/ecosystem/hooks-plugins) and [Configuration](/docs/core/configuration#plugins-and-providers).
 
 ### provide(name, service)
 

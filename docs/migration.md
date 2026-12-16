@@ -42,7 +42,7 @@ bun add @burger-api/node-server
 | Group/folder files shared across routes | Self-contained route directories | Groups only strip the URL. Copy shared `schema.ts` / `hooks.ts` code into each route that needs it, or import a shared module. See [File-Based Routing](/docs/routing/file-based-routing). |
 | `req.validated?.query` with a manual generic | `ctx.validated.query` via `defineRoute` / `defineHooks` | Per-method `schema.ts` exports plus `defineRoute` infer `ctx.validated` with no generic to write. |
 | Validation errors: `400` with `{ errors }` | `422` Problem Details (RFC 9457) | Update clients and tests. `errorFormat: "plain"` in validation config gets the old-style body shape back. See [Validation Errors](/docs/validation/errors). |
-| Body schema skipped non-JSON bodies | Body schema rejects non-JSON with `415` | Send `application/json` (or `application/*+json`), or drop the body schema for form endpoints. |
+| Body schema skipped non-JSON bodies | Body schema rejects non-JSON with `415` | Send `application/json` (or `application/*+json`), or use a [`form` schema](/docs/validation/forms) for form endpoints. |
 | `req.validated` optionally populated | `ctx.validated` always an object after validation | The slots you declared are typed non-optional; other slots are `unknown`. |
 | `req.params` and `req.wildcardParams` optional | `ctx.params` object, `ctx.wildcardParams` array, both always present | Remove null checks; `{}` / `[]` are the empty values. |
 | Mutable `ctx.services` per request | One frozen, shared `ctx.services` | Assigning keys now throws. Put per-request values in a `transform` hook instead. |

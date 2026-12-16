@@ -44,7 +44,7 @@ export async function GET(ctx: BurgerContext) {
 }
 ```
 
-A hook returns a `Response` to stop the request, or nothing to continue.
+A `transform` hook stops the request by throwing an error. An `onRequest` or `beforeRoute` hook stops it by returning a `Response`. Return nothing to continue.
 
 See [Hook System](/docs/hooks/system), [Global Hooks](/docs/hooks/global) and [Route Hooks](/docs/hooks/route-specific).
 

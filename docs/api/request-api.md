@@ -17,7 +17,7 @@ Examples assume `import type { BurgerContext } from "burger-api";`.
 | `ctx.query` | Query string values. See [Query Parsing](/docs/api/query-parsing) |
 | `ctx.cookies` | Cookies, by name |
 | `ctx.headers`, `ctx.method`, `ctx.url` | The usual request fields |
-| `ctx.json()`, `ctx.text()`, `ctx.arrayBuffer()` | Read the body |
+| `ctx.json()`, `ctx.text()`, `ctx.formData()`, `ctx.arrayBuffer()` | Read the body |
 | `ctx.body` | The raw body stream |
 | `ctx.request` | The original `Request` |
 | `ctx.validated` | Data that passed your schemas |
@@ -25,6 +25,8 @@ Examples assume `import type { BurgerContext } from "burger-api";`.
 | `ctx.config` | The route's `config.ts` values, read-only |
 | `ctx.services` | Services from `src/providers.ts` |
 | `ctx.ip` | The client address |
+| `ctx.env` | Platform bindings on Cloudflare Workers and similar hosts. `undefined` on Bun |
+| `ctx.publish(topic, message)` | Send a message to WebSocket subscribers. See [WebSocket](/docs/websocket/overview) |
 | `ctx.set` | Status, headers and cookies for the response. See [Response Mutation](/docs/api/response-mutation) |
 
 ## Params and query

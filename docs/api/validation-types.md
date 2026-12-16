@@ -27,11 +27,12 @@ export const POST = {
 | `headers` | Request headers |
 | `cookies` | Cookies |
 | `body` | JSON body |
+| `form` | Multipart or URL-encoded form. Not with `body`. See [Forms](/docs/validation/forms) |
 | `response` | Handler output, keyed by status (`200`) or class (`2xx`) |
 
 ## ctx.validated
 
-Valid data lands on `ctx.validated.params`, `.query`, `.headers`, `.cookies` and `.body`. A key exists only if its slot has a schema. Wrap the handler with `defineRoute` to type it:
+Valid data lands on `ctx.validated.params`, `.query`, `.headers`, `.cookies`, `.body` and `.form`. A key exists only if its slot has a schema. Wrap the handler with `defineRoute` to type it:
 
 ```ts title="src/api/products/route.ts"
 import { defineRoute } from "burger-api";
@@ -58,7 +59,7 @@ If no `onError` hook handles it, the client gets an RFC 9457 Problem Details res
 
 ## Options
 
-`new Burger({ validation: { ... } })` takes `coerce`, `responseValidation` and `errorFormat`. See [Validation Configuration](/docs/validation/configuration).
+`new Burger({ validation: { ... } })` takes `coerce`, `responseValidation`, `errorFormat`, `status` and `errorRenderer`. See [Validation Configuration](/docs/validation/configuration).
 
 ## Related
 
