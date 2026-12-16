@@ -1,7 +1,7 @@
 ---
 sidebar_label: "Working with Coding Agents"
 title: "Working with Coding Agents"
-description: "How BurgerAPI helps coding agents write correct code: AGENTS.md, an agent skill, docs that match your installed version, Markdown docs pages, and machine-readable CLI output."
+description: "How BurgerAPI helps coding agents write correct code: AGENTS.md, an agent skill, an MCP server, docs that match your installed version, Markdown docs pages, and machine-readable CLI output."
 sidebar_position: 0
 ---
 
@@ -29,6 +29,10 @@ node_modules/burger-api/dist/docs/references/
 ```
 
 They always match the version in your `package.json`, so your agent does not copy examples from an older version. `AGENTS.md` tells the agent to read them first.
+
+### An MCP server
+
+`create` also writes `.mcp.json`, which starts the [BurgerAPI MCP server](/docs/ai-assistance/mcp). With it, your agent can list routes, run doctor checks, read the dev server logs and call your routes on the local dev server, so it can check its own work.
 
 ## Docs pages as Markdown
 
@@ -63,7 +67,10 @@ bun run typecheck
 burger-api doctor
 ```
 
+With the MCP server connected and `bun run dev` running, the agent can also call the route it changed with `call_route` and read `get_dev_logs` for errors.
+
 ## Related
 
+- [MCP Server](/docs/ai-assistance/mcp)
 - [AI Agent Skills](/docs/ai-assistance/agent-skills)
 - [CLI: create](/docs/cli/create)

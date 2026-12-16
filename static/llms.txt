@@ -1,6 +1,6 @@
 # BurgerAPI: the AI-native API framework for Bun
 
-> BurgerAPI is an AI-native, Bun-first, WinterCG-compatible API framework with file-based routing, six lifecycle hooks, plugins, providers, Standard Schema (Zod) validation, automatic OpenAPI generation, shared `BurgerContext`, and WebSocket support. It ships as two packages, `burger-api` (`1.0.0-beta.6`) and `@burger-api/cli` (`1.0.0-beta.8`) (public beta; feedback welcome at GitHub issues). TypeScript and JavaScript are both first-class, and the same app runs on Bun, Node, Cloudflare Workers, Deno, and Vercel. Every docs page is also available as Markdown: add `.md` to its URL. Installed projects carry version-matched docs in `node_modules/burger-api/dist/docs/`.
+> BurgerAPI is an AI-native, Bun-first, WinterCG-compatible API framework with file-based routing, six lifecycle hooks, plugins, providers, Standard Schema (Zod) validation, automatic OpenAPI generation, shared `BurgerContext`, and WebSocket support. It ships as two packages, `burger-api` (`1.0.0-beta.6`) and `@burger-api/cli` (`1.0.0-beta.9`) (public beta; feedback welcome at GitHub issues). TypeScript and JavaScript are both first-class, and the same app runs on Bun, Node, Cloudflare Workers, Deno, and Vercel. Every docs page is also available as Markdown: add `.md` to its URL. Installed projects carry version-matched docs in `node_modules/burger-api/dist/docs/`.
 
 ## Table of Contents
 
@@ -107,7 +107,8 @@
 
 ### AI Assistance
 
-- [Working with Coding Agents](https://burger-api.com/docs/ai-assistance/ai-native.md): How BurgerAPI helps coding agents write correct code: AGENTS.md, an agent skill, docs that match your installed version, Markdown docs pages, and machine-readable CLI output.
+- [Working with Coding Agents](https://burger-api.com/docs/ai-assistance/ai-native.md): How BurgerAPI helps coding agents write correct code: AGENTS.md, an agent skill, an MCP server, docs that match your installed version, Markdown docs pages, and machine-readable CLI output.
+- [MCP Server](https://burger-api.com/docs/ai-assistance/mcp.md): The BurgerAPI MCP server lets your coding agent list routes, read dev server logs, run doctor checks, read the OpenAPI spec and call your local routes.
 - [AI Agent Skills](https://burger-api.com/docs/ai-assistance/agent-skills.md): Learn how to use Agent Skills to help AI assistants understand your BurgerAPI project structure, APIs, and patterns.
 
 ### CLI Tool

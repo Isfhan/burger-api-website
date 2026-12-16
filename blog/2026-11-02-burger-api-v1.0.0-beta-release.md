@@ -182,7 +182,7 @@ The beta is how we find the things our own tests cannot: your routes, your edge 
 
 ## Updates during the beta
 
-We add each beta release here. The full list of changes is in the changelogs for [burger-api](https://github.com/isfhan/burger-api/blob/main/packages/burger-api/CHANGELOG.md), [the CLI](https://github.com/isfhan/burger-api/blob/main/packages/cli/CHANGELOG.md) and [node-server](https://github.com/isfhan/burger-api/blob/main/packages/node-server/CHANGELOG.md).
+We add each beta release here. The full list of changes is in the changelogs for [burger-api](https://github.com/isfhan/burger-api/blob/main/packages/burger-api/CHANGELOG.md), [the CLI](https://github.com/isfhan/burger-api/blob/main/packages/cli/CHANGELOG.md), [node-server](https://github.com/isfhan/burger-api/blob/main/packages/node-server/CHANGELOG.md) and [the MCP server](https://github.com/isfhan/burger-api/blob/main/packages/mcp/CHANGELOG.md).
 
 To update:
 
@@ -193,6 +193,11 @@ burger-api doctor
 ```
 
 Hooks and plugins you added with `burger-api add` are copies in your project, so updating does not change them. `burger-api doctor` tells you which ones to refresh and prints the command.
+
+### December 17: CLI 1.0.0-beta.9, new @burger-api/mcp 0.1.0
+
+- New MCP server, `@burger-api/mcp`. Your coding agent can list routes, run doctor checks, read the dev server logs and the OpenAPI spec, and call your routes on the local dev server. New projects get a `.mcp.json` that starts it. See [MCP Server](/docs/ai-assistance/mcp).
+- `burger-api dev` no longer restarts once right after it starts on Windows.
 
 ### December 14: burger-api 1.0.0-beta.6, CLI 1.0.0-beta.8
 

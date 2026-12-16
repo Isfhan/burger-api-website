@@ -18,6 +18,8 @@ Options:
 
 `dev` turns on debug output, so errors show stack traces and response validation problems in detail. If the app crashes, `dev` keeps running and starts it again when you save a fix.
 
+`dev` also writes `.burger/dev.json` (port and status) and `.burger/dev.log` (recent output) for the [MCP server](/docs/ai-assistance/mcp). The folder ignores itself in git.
+
 For production, use `burger-api build`. See [Build Command](/docs/cli/build).
 
 ## Related

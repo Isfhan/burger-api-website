@@ -91,6 +91,7 @@ my-api/
 │   ├── types.ts           # App-wide types (TypeScript projects)
 │   └── api/               # API routes
 ├── AGENTS.md              # Project rules for AI agents
+├── .mcp.json              # MCP server for coding agents
 ├── burger.build.ts        # Build settings
 ├── package.json
 └── tsconfig.json          # jsconfig.json in a JavaScript project

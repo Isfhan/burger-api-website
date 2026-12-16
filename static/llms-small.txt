@@ -12,7 +12,7 @@ url: 'https://burger-api.com/docs/'
 
 ### What you get
 
-- **Ready for coding agents:** every project gets `AGENTS.md`, an agent skill, and docs that match your installed version. See [Working with Coding Agents](https://burger-api.com/docs/ai-assistance/ai-native).
+- **Ready for coding agents:** every project gets `AGENTS.md`, an agent skill, an [MCP server](https://burger-api.com/docs/ai-assistance/mcp), and docs that match your installed version. See [Working with Coding Agents](https://burger-api.com/docs/ai-assistance/ai-native).
 - **File-based routing:** a folder with a `route.ts` file is a route.
 - **Validation:** define schemas in `schema.ts` and read typed data from `ctx.validated`.
 - **Hooks:** run code at each step of a request, for example to log or check auth.
@@ -323,6 +323,7 @@ my-api/
 │   ├── types.ts           # App-wide types (TypeScript projects)
 │   └── api/               # API routes
 ├── AGENTS.md              # Project rules for AI agents
+├── .mcp.json              # MCP server for coding agents
 ├── burger.build.ts        # Build settings
 ├── package.json
 └── tsconfig.json          # jsconfig.json in a JavaScript project
