@@ -115,7 +115,11 @@ Official ecosystem **plugins** under `ecosystem/plugins/` integrating with hooks
 - `bun run typecheck` must pass
 - `static/llms.txt`, `static/llms-full.txt`, and `static/llms-small.txt` are
   generated from `docs/` by `scripts/generate-llms.ts` (`bun run generate:llms`,
-  also run by `bun run build`). Never edit those files by hand.
+  also run by `bun run build`). Never edit those files by hand. Commit them:
+  the docs MCP endpoint reads `static/llms-full.txt`.
+- `bun run test` must pass: the docs MCP endpoint (`/mcp`, a Vercel Function
+  in `api/mcp.ts`, code in `api/_lib/`, rewrite in `vercel.json`), tested with
+  the official MCP client in `test/mcp.test.ts`.
 
 ## 5. Style notes
 

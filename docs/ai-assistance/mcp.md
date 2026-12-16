@@ -1,7 +1,7 @@
 ---
 sidebar_label: "MCP Server"
 title: "MCP Server"
-description: "The BurgerAPI MCP server lets your coding agent list routes, read dev server logs, run doctor checks, read the OpenAPI spec and call your local routes."
+description: "The BurgerAPI MCP server lets your coding agent list routes, read dev server logs, run doctor checks, read the OpenAPI spec and call your local routes. A remote docs MCP server searches these docs."
 sidebar_position: 1
 ---
 
@@ -110,6 +110,28 @@ your agent ──(MCP)──▶ @burger-api/mcp ──(HTTP)──▶ dev server
 - `call_route` only sends requests to the dev server on `127.0.0.1`, on the port in `.burger/dev.json`.
 - The server never runs shell commands and never writes your files.
 - Responses are cut at 50,000 characters and requests time out after 15 seconds.
+
+## Docs MCP server
+
+A second, remote MCP server lets any agent search and read these docs. There is nothing to install: add the URL.
+
+```bash
+claude mcp add --transport http burger-api-docs https://burger-api.com/mcp
+```
+
+Or in a config file:
+
+```json
+{
+  "mcpServers": {
+    "burger-api-docs": { "type": "http", "url": "https://burger-api.com/mcp" }
+  }
+}
+```
+
+It has three tools: `search_docs`, `get_doc` (one page as Markdown) and `list_docs`. It is read-only and needs no login.
+
+The docs MCP follows the latest docs. For the exact version in your project, the local server and `node_modules/burger-api/dist/docs/` match what you installed.
 
 ## Requirements
 

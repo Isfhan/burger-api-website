@@ -34,6 +34,8 @@ They always match the version in your `package.json`, so your agent does not cop
 
 `create` also writes `.mcp.json`, which starts the [BurgerAPI MCP server](/docs/ai-assistance/mcp). With it, your agent can list routes, run doctor checks, read the dev server logs and call your routes on the local dev server, so it can check its own work.
 
+Any agent can also search these docs through the [docs MCP server](/docs/ai-assistance/mcp#docs-mcp-server) at `https://burger-api.com/mcp`.
+
 ## Docs pages as Markdown
 
 Every page on this site is also available as Markdown. Add `.md` to the URL:
