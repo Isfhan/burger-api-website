@@ -108,7 +108,7 @@
 ### AI Assistance
 
 - [Working with Coding Agents](https://burger-api.com/docs/ai-assistance/ai-native.md): How BurgerAPI helps coding agents write correct code: AGENTS.md, an agent skill, an MCP server, docs that match your installed version, Markdown docs pages, and machine-readable CLI output.
-- [MCP Server](https://burger-api.com/docs/ai-assistance/mcp.md): The BurgerAPI MCP server lets your coding agent list routes, read dev server logs, run doctor checks, read the OpenAPI spec and call your local routes.
+- [MCP Server](https://burger-api.com/docs/ai-assistance/mcp.md): The BurgerAPI MCP server lets your coding agent list routes, read dev server logs, run doctor checks, read the OpenAPI spec and call your local routes. A remote docs MCP server searches these docs.
 - [AI Agent Skills](https://burger-api.com/docs/ai-assistance/agent-skills.md): Learn how to use Agent Skills to help AI assistants understand your BurgerAPI project structure, APIs, and patterns.
 
 ### CLI Tool
