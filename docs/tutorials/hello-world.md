@@ -268,7 +268,7 @@ Ready for something more challenging? In the next tutorial, you'll build a [Todo
 - Make sure you ran `bun add burger-api` in your project directory
 
 **"Port 4000 is already in use"**
-- Change the port: `burger.serve(3000)` instead of `burger.serve(4000)`
+- Use another port: `burger-api dev -p 3000`
 
 **"Cannot GET /api/hello"**
 - Make sure your file is named exactly `route.ts` (not `hello.ts`)

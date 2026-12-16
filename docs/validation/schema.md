@@ -45,7 +45,7 @@ export const GET = defineRoute(GetSchema, (ctx) => {
 });
 ```
 
-The data is on `ctx.validated.params`, `.query`, `.headers`, `.cookies` and `.body`.
+The data is on `ctx.validated.params`, `.query`, `.headers`, `.cookies`, `.body` and `.form`.
 
 ## Share a schema
 

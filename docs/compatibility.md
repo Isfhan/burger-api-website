@@ -24,6 +24,8 @@ Version requirements:
 | Long-running process | Yes | Yes | No (per-request) | Usually (Deploy: no) | No (per-invocation) |
 | Filesystem at request time | Yes | Yes | No | Yes (Deploy: no) | No |
 | Static assets | Yes | Yes | Yes (platform assets recommended) | Yes | Yes (platform assets recommended) |
+| Static pages (`src/pages/`) | Yes | Yes | Yes | Yes | Yes |
+| Dynamic `[param]` pages | Yes | No | No | No | No |
 | WebSocket | Yes | Yes (with `@burger-api/node-server`) | Yes | Yes | **No** |
 | Pub/sub (`ws.publish`, `ctx.publish`) | Yes | No | No | No | No |
 | `--compile` (standalone binary) | Yes | N/A | N/A | N/A | N/A |

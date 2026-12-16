@@ -26,7 +26,7 @@ Run the build again after you change your code.
 
 ## What works on Vercel
 
-API routes, hooks, plugins, validation and OpenAPI work. WebSocket routes do not: Vercel Functions cannot keep a connection open, so the build fails if your app has any. Pages from `src/pages/` and code that uses `Bun.*` are Bun-only. See [Compatibility](/docs/compatibility).
+API routes, hooks, plugins, validation, OpenAPI and static pages work. WebSocket routes do not: Vercel Functions cannot keep a connection open, so the build fails if your app has any. Dynamic `[param]` pages and code that uses `Bun.*` are Bun-only. See [Compatibility](/docs/compatibility).
 
 ## Without the CLI
 

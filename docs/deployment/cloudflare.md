@@ -27,7 +27,7 @@ Run the build again after you change your code.
 
 ## What works on Workers
 
-API routes, hooks, plugins, validation, OpenAPI and WebSocket routes all work. Pages from `src/pages/` and WebSocket pub/sub (`ws.publish()`, `ctx.publish()`) are Bun-only. Code that uses `Bun.*` does not run on Workers; the build warns you about it. See [Compatibility](/docs/compatibility).
+API routes, hooks, plugins, validation, OpenAPI, WebSocket routes and static pages all work. Dynamic `[param]` pages and WebSocket pub/sub (`ws.publish()`, `ctx.publish()`) are Bun-only. Code that uses `Bun.*` does not run on Workers; the build warns you about it. See [Compatibility](/docs/compatibility).
 
 ## Without the CLI
 

@@ -50,14 +50,14 @@ export const GET = defineRoute(GETSchema, (ctx) => {
   const start = (page - 1) * limit;
   const items = products.slice(start, start + limit);
 
-  ctx.set = { headers: { "x-total": String(products.length) } };
+  ctx.set.headers = { "x-total": String(products.length) };
   return Response.json({ page, limit, items });
 });
 
 export const POST = defineRoute(POSTSchema, (ctx) => {
   const product = { id: crypto.randomUUID(), ...ctx.validated.body };
   products.push(product);
-  ctx.set = { status: 201 };
+  ctx.set.status = 201;
   return Response.json(product);
 });
 ```

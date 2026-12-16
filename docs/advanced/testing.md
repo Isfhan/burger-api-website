@@ -95,6 +95,25 @@ If the route validates input, add its `schema` to the `apiRoutes` entry too.
 
 If a test fails with an unexpected status, log `await res.text()` to see the error.
 
+## Test over HTTP
+
+To test with a real server, call `serve(0)`. The system picks a free port, and `serve()` returns it:
+
+```ts title="test/server.test.ts"
+import { afterAll, expect, test } from "bun:test";
+import { Burger } from "burger-api";
+
+const app = new Burger({ apiDir: "./src/api" });
+const port = await app.serve(0);
+
+afterAll(() => app.getServer()?.stop());
+
+test("GET /api/hello over HTTP", async () => {
+  const res = await fetch(`http://localhost:${port}/api/hello`);
+  expect(res.status).toBe(200);
+});
+```
+
 ## Related
 
 - [Providers](/docs/core-concepts/providers)

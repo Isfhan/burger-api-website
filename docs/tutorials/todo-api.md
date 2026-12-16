@@ -459,7 +459,7 @@ Ready for something even more complex? In the next tutorial, you'll build a [Blo
 
 **"422 Unprocessable Content" errors**
 - Check that your request body matches the Zod schema in `schema.ts`
-- Make sure you're sending `Content-Type: application/json` header
+- A missing or wrong `Content-Type` gets `415`, not `422`. Send `Content-Type: application/json`
 - For path params, make sure the URL segment matches the schema (for example a numeric `id`)
 
 **"Todo not found" errors**

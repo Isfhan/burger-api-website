@@ -41,12 +41,10 @@ export const GET = defineRoute(GETSchema, (ctx) => {
   const start = (page - 1) * limit;
   const items = posts.slice(start, start + limit);
 
-  ctx.set = {
-    headers: {
-      "x-total": String(posts.length),
-      "x-page": String(page),
-      "x-limit": String(limit),
-    },
+  ctx.set.headers = {
+    "x-total": String(posts.length),
+    "x-page": String(page),
+    "x-limit": String(limit),
   };
   return Response.json({ items });
 });
