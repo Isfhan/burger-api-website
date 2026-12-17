@@ -67,15 +67,15 @@ BurgerAPI lives in three repositories and ships four npm packages plus a hosted 
 
 ```mermaid
 flowchart LR
-  dev([You]) -->|prompt| agent([Coding agent])
-  agent -->|writes small files| app[Your BurgerAPI app]
-  agent -. skills, AGENTS.md .-> app
-  agent -->|local tools| mcp["@burger-api/mcp"]
-  mcp -->|calls routes, reads logs| app
-  agent -->|search docs| docsmcp["burger-api.com/mcp"]
-  site["burger-api.com<br/>(this repo)"] --> docsmcp
+  dev(["You"]) -->|prompt| agent(["Coding agent"])
+  agent -->|"writes small files"| app["Your BurgerAPI app"]
+  skills["AGENTS.md and agent skills"] -.->|guide| agent
+  agent -->|"local tools"| mcp["@burger-api/mcp"]
+  mcp -->|"calls routes, reads logs"| app
+  agent -->|"search docs"| docsmcp["burger-api.com/mcp"]
+  site["burger-api.com (this repo)"] --> docsmcp
   site --> llms["llms.txt files"]
-  cli["@burger-api/cli"] -->|create, dev, build| app
+  cli["@burger-api/cli"] -->|"create, dev, build"| app
   app --> fw["burger-api"]
 ```
 
