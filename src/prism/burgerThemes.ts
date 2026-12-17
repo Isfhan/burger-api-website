@@ -21,17 +21,17 @@ export const burgerDark: PrismTheme = {
 
 /** Light code theme: same hues, darkened for 4.5:1 on white. */
 export const burgerLight: PrismTheme = {
-  plain: { color: "#18181B", backgroundColor: "#FFFFFF" },
+  plain: { color: "#18181B", backgroundColor: "#FCFCFD" },
   styles: [
     { types: ["comment", "prolog", "doctype", "cdata"], style: { color: "#6B6B75", fontStyle: "italic" } },
-    { types: ["punctuation", "operator"], style: { color: "#6E6458" } },
+    { types: ["punctuation", "operator"], style: { color: "#71717A" } },
     { types: ["keyword", "atrule", "important", "selector"], style: { color: "#B3410E" } },
     { types: ["string", "char", "attr-value", "template-string", "regex", "inserted"], style: { color: "#3B7A2A" } },
     { types: ["function", "method"], style: { color: "#8A5A00" } },
     { types: ["class-name", "builtin", "maybe-class-name", "tag"], style: { color: "#0F766E" } },
     { types: ["number", "boolean", "constant", "symbol"], style: { color: "#9A3412" } },
-    { types: ["property", "attr-name", "property-access"], style: { color: "#5B4636" } },
-    { types: ["variable", "parameter"], style: { color: "#2B241D" } },
+    { types: ["property", "attr-name", "property-access"], style: { color: "#3F3F46" } },
+    { types: ["variable", "parameter"], style: { color: "#18181B" } },
     { types: ["deleted"], style: { color: "#C2352B" } },
     { types: ["bold"], style: { fontWeight: "bold" } },
     { types: ["italic"], style: { fontStyle: "italic" } },

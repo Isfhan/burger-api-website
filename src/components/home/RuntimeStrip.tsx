@@ -1,16 +1,7 @@
 import React from "react";
 import Link from "@docusaurus/Link";
 import { ArrowRight } from "lucide-react";
-import { siBun, siCloudflareworkers, siDeno, siNodedotjs, siVercel } from "simple-icons";
-
-// Brand colour for colourful marks; black marks follow the text colour.
-const RUNTIMES = [
-  { name: "Bun", icon: siBun, color: "currentColor" },
-  { name: "Node.js", icon: siNodedotjs, color: `#${siNodedotjs.hex}` },
-  { name: "Cloudflare Workers", icon: siCloudflareworkers, color: `#${siCloudflareworkers.hex}` },
-  { name: "Deno", icon: siDeno, color: "currentColor" },
-  { name: "Vercel", icon: siVercel, color: "currentColor" },
-];
+import { RUNTIMES, RuntimeIcon } from "./runtimes";
 
 /** Strip under the hero: verified runtime targets (runtime/capabilities.ts). */
 export function RuntimeStrip() {
@@ -24,9 +15,7 @@ export function RuntimeStrip() {
               key={r.name}
               className="inline-flex items-center gap-2 rounded-full border border-solid border-surface-border bg-surface-card px-3.5 py-1.5 text-[13px] font-medium text-ink shadow-ba-sm"
             >
-              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden fill={r.color}>
-                <path d={r.icon.path} />
-              </svg>
+              <RuntimeIcon path={r.icon.path} color={r.color} />
               {r.name}
             </li>
           ))}

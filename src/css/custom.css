@@ -41,12 +41,26 @@
   --ba-code-bg: #ffffff;
   --ba-inline-code-bg: rgba(16, 16, 24, 0.07);
 
-  /* Product windows stay dark in both themes. */
-  --ba-win-bg: #0e0e11;
-  --ba-win-bar: #141417;
-  --ba-win-border: rgba(255, 255, 255, 0.1);
-  --ba-win-text: #ececef;
-  --ba-win-muted: #8f8f98;
+  /* Product windows follow the theme. */
+  --ba-win-bg: #fcfcfd;
+  --ba-win-bar: #f4f4f5;
+  --ba-win-border: rgba(16, 16, 24, 0.1);
+  --ba-win-border-strong: rgba(16, 16, 24, 0.24);
+  --ba-win-text: #18181b;
+  --ba-win-text-soft: rgba(24, 24, 27, 0.75);
+  --ba-win-muted: #6b6b75;
+  --ba-win-tint: rgba(16, 16, 24, 0.035);
+  --ba-win-tint-strong: rgba(16, 16, 24, 0.07);
+  --ba-win-inset: rgba(16, 16, 24, 0.025);
+  --ba-win-dot: rgba(16, 16, 24, 0.14);
+  --ba-win-lineno: rgba(16, 16, 24, 0.3);
+  --ba-win-scroll: rgba(16, 16, 24, 0.18);
+  --ba-win-accent: #c2410c;
+  --ba-win-prompt: #c2410c;
+  --ba-win-ok: #1f7a45;
+  --ba-win-err: #c2352b;
+  --ba-win-str: #3b7a2a;
+  --ba-win-cyan: #0f766e;
 
   --ba-shadow-sm: 0 1px 2px rgba(16, 16, 24, 0.06);
   --ba-shadow-md: 0 1px 2px rgba(16, 16, 24, 0.05), 0 12px 32px -12px rgba(16, 16, 24, 0.18);
@@ -161,6 +175,23 @@
 
   --ba-win-bg: #0c0c0e;
   --ba-win-bar: #131316;
+  --ba-win-border: rgba(255, 255, 255, 0.1);
+  --ba-win-border-strong: rgba(255, 255, 255, 0.3);
+  --ba-win-text: #ececef;
+  --ba-win-text-soft: rgba(236, 236, 239, 0.75);
+  --ba-win-muted: #8f8f98;
+  --ba-win-tint: rgba(255, 255, 255, 0.04);
+  --ba-win-tint-strong: rgba(255, 255, 255, 0.08);
+  --ba-win-inset: rgba(0, 0, 0, 0.3);
+  --ba-win-dot: rgba(255, 255, 255, 0.14);
+  --ba-win-lineno: rgba(156, 147, 135, 0.6);
+  --ba-win-scroll: rgba(255, 255, 255, 0.15);
+  --ba-win-accent: #ffb23f;
+  --ba-win-prompt: #ffb547;
+  --ba-win-ok: #5bd08a;
+  --ba-win-err: #ff7a70;
+  --ba-win-str: #a8d48a;
+  --ba-win-cyan: #7fd1c7;
 
   --ba-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --ba-shadow-md: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -16px rgba(0, 0, 0, 0.7);
@@ -878,7 +909,7 @@ article .blog-post-title {
 
 .ba-section {
   position: relative;
-  padding: clamp(5rem, 10vw, 8.5rem) 0;
+  padding: clamp(3.75rem, 7vw, 6rem) 0;
   border-top: 1px solid var(--ba-border);
 }
 
@@ -1121,7 +1152,7 @@ article .blog-post-title {
   color: var(--ba-text);
 }
 
-/* Product window (always dark) */
+/* Product window (follows the theme) */
 .ba-window {
   position: relative;
   border-radius: 14px;
@@ -1154,7 +1185,7 @@ article .blog-post-title {
   width: 10px;
   height: 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--ba-win-dot);
 }
 
 .ba-code {
@@ -1391,4 +1422,14 @@ article .blog-post-title {
   .ba-page-action {
     padding: 0 0.65rem;
   }
+}
+
+/* Anything you can click shows the hand cursor (preflight is off). */
+.ba-home a,
+.ba-home button:not(:disabled),
+.ba-home [role="tab"],
+.ba-home [role="button"],
+.ba-home summary,
+.ba-page-action {
+  cursor: pointer;
 }

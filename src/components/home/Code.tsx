@@ -1,6 +1,7 @@
 import React from "react";
 import { Highlight } from "prism-react-renderer";
-import { burgerDark } from "../../prism/burgerThemes";
+import { useColorMode } from "@docusaurus/theme-common";
+import { burgerDark, burgerLight } from "../../prism/burgerThemes";
 
 type CodeProps = {
   code: string;
@@ -24,8 +25,9 @@ export function Code({
   linkable = [],
   lineNumbers = false,
 }: CodeProps) {
+  const { colorMode } = useColorMode();
   return (
-    <Highlight code={code} language={language} theme={burgerDark}>
+    <Highlight code={code} language={language} theme={colorMode === "dark" ? burgerDark : burgerLight}>
       {({ tokens, getLineProps, getTokenProps }) => (
         <pre className={`ba-code ${className ?? ""}`}>
           <code>
@@ -34,7 +36,7 @@ export function Code({
               return (
                 <div key={i} {...lineProps} style={undefined} className="whitespace-pre">
                   {lineNumbers && (
-                    <span className="inline-block w-7 select-none pr-3 text-right text-[rgba(156,147,135,0.6)]">
+                    <span className="inline-block w-7 select-none pr-3 text-right text-[color:var(--ba-win-lineno)]">
                       {i + 1}
                     </span>
                   )}
@@ -43,6 +45,28 @@ export function Code({
                     const text = token.content.trim();
                     const isLinkable = linkable.includes(text);
                     const active = highlight !== null && text === highlight;
+                    if (isLinkable) {
+                      // Underline the word only, not the spaces around it.
+                      const lead = token.content.match(/^\s*/)?.[0] ?? "";
+                      const trail = token.content.match(/\s*$/)?.[0] ?? "";
+                      return (
+                        <span key={k} {...props}>
+                          {lead}
+                          <span
+                            onMouseEnter={() => onHoverToken?.(text)}
+                            onMouseLeave={() => onHoverToken?.(null)}
+                            className={
+                              active
+                                ? "cursor-pointer rounded-[4px] bg-[rgba(255,166,43,0.22)] outline outline-1 outline-[rgba(255,166,43,0.55)] transition-colors"
+                                : "cursor-pointer rounded-[4px] underline decoration-[rgba(255,178,63,0.55)] decoration-dotted underline-offset-[3px] transition-colors hover:bg-[color:var(--ba-win-tint-strong)]"
+                            }
+                          >
+                            {text}
+                          </span>
+                          {trail}
+                        </span>
+                      );
+                    }
                     return (
                       <span
                         key={k}
@@ -53,7 +77,7 @@ export function Code({
                           active
                             ? "rounded-[4px] bg-[rgba(255,166,43,0.22)] outline outline-1 outline-[rgba(255,166,43,0.55)] transition-colors"
                             : isLinkable
-                              ? "cursor-help rounded-[4px] transition-colors hover:bg-[rgba(255,255,255,0.08)]"
+                              ? "cursor-pointer rounded-[4px] underline decoration-[rgba(255,178,63,0.55)] decoration-dotted underline-offset-[3px] transition-colors hover:bg-[color:var(--ba-win-tint-strong)]"
                               : undefined
                         }
                       />

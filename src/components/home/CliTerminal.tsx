@@ -8,10 +8,10 @@ import { Reveal, SectionHead } from "./Reveal";
 
 const TONE: Record<NonNullable<TerminalLine["tone"]>, string> = {
   cmd: "text-win-text",
-  ok: "text-[#5bd08a]",
+  ok: "text-[color:var(--ba-win-ok)]",
   muted: "text-win-muted",
-  info: "text-[#7fd1c7]",
-  accent: "text-[#ffb547]",
+  info: "text-[color:var(--ba-win-cyan)]",
+  accent: "text-[color:var(--ba-win-prompt)]",
 };
 
 const CHAR_MS = 22;
@@ -105,16 +105,16 @@ export function CliTerminal() {
                   const text = isTyping ? l.text.slice(0, typed) : l.text;
                   return (
                     <div key={`${tab}-${i}`} className={`whitespace-pre-wrap break-words ${TONE[l.tone ?? "cmd"] ?? ""} ${!l.tone ? "text-win-text" : ""}`}>
-                      {l.tone === "cmd" && <span className="mr-2 select-none text-[#ffb547]">$</span>}
+                      {l.tone === "cmd" && <span className="mr-2 select-none text-[color:var(--ba-win-prompt)]">$</span>}
                       {text || " "}
-                      {isTyping && <span className="ml-0.5 inline-block h-[1.05em] w-[0.55em] translate-y-[0.15em] animate-pulse bg-[rgba(236,230,220,0.7)]" />}
+                      {isTyping && <span className="ml-0.5 inline-block h-[1.05em] w-[0.55em] translate-y-[0.15em] animate-pulse bg-[color:var(--ba-win-text-soft)]" />}
                     </div>
                   );
                 })}
                 {done && (
                   <div className="text-win-text">
-                    <span className="mr-2 select-none text-[#ffb547]">$</span>
-                    <span className="inline-block h-[1.05em] w-[0.55em] translate-y-[0.15em] animate-pulse bg-[rgba(236,230,220,0.6)]" />
+                    <span className="mr-2 select-none text-[color:var(--ba-win-prompt)]">$</span>
+                    <span className="inline-block h-[1.05em] w-[0.55em] translate-y-[0.15em] animate-pulse bg-[color:var(--ba-win-text-soft)]" />
                   </div>
                 )}
               </div>

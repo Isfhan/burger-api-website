@@ -1,6 +1,7 @@
+import { RUNTIMES, RuntimeIcon } from "./runtimes";
 import React, { type ReactNode } from "react";
 import Link from "@docusaurus/Link";
-import { ArrowUpRight, Boxes, FileJson, Gauge, Plug, Radio, Rocket } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Boxes, FileJson, Gauge, Plug, Radio, Rocket } from "lucide-react";
 import { Code } from "./Code";
 import { Reveal, SectionHead } from "./Reveal";
 
@@ -22,7 +23,10 @@ export function open(ws: BurgerWS) {
     ws.subscribe('chat');
 }
 
-export function message(ws: BurgerWS, message: string | Buffer) {
+export function message(
+    ws: BurgerWS,
+    message: string | Buffer,
+) {
     ws.publish('chat', message.toString());
 }`;
 
@@ -40,7 +44,6 @@ export default (burger: ProviderRegistrar) => {
 
 const HOOKS = ["cors", "logger", "rate-limiter", "security-headers", "compression", "cache", "timeout", "body-size-limiter"];
 const PLUGINS = ["jwt-auth", "api-key", "basic-auth", "session", "oidc", "env"];
-const TARGETS = ["bun", "node", "cloudflare", "deno", "vercel"];
 
 function Cell({
   icon,
@@ -152,6 +155,14 @@ export function Bento() {
             delay={0.06}
           >
             <div className="flex flex-col gap-4 px-6 pb-6">
+              <div className="ba-window !rounded-xl">
+                <div className="flex flex-col gap-1.5 px-4 py-3 font-mono text-[11px] text-win-text sm:text-[12px]">
+                  <span className="whitespace-nowrap">
+                    <span className="text-[color:var(--ba-win-prompt)]">$</span> burger-api add cors logger <span className="text-[color:var(--ba-win-str)]">jwt-auth</span>
+                  </span>
+                  <span className="text-win-muted">Hooks go to ecosystem/hooks/, plugins to ecosystem/plugins/</span>
+                </div>
+              </div>
               <div>
                 <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">8 hooks</div>
                 <Tags items={HOOKS} label="Official hooks" />
@@ -172,13 +183,27 @@ export function Bento() {
           >
             <div className="px-6 pb-6">
               <div className="ba-window !rounded-xl">
-                <div className="flex items-center gap-2 px-4 py-3 font-mono text-[12px] text-win-text">
-                  <span className="text-[#ffb547]">$</span> burger-api build --target
-                  <span className="text-[#a8d48a]">cloudflare</span>
+                <div className="whitespace-nowrap px-4 py-3 font-mono text-[11px] text-win-text sm:text-[12px]">
+                  <span className="text-[color:var(--ba-win-prompt)]">$</span> burger-api build --target <span className="text-[color:var(--ba-win-str)]">cloudflare</span>
                 </div>
               </div>
               <div className="mt-4">
-                <Tags items={TARGETS} label="Build targets" />
+                <ul aria-label="Build targets" className="m-0 grid list-none grid-cols-5 gap-2 p-0">
+                  {RUNTIMES.map((r) => (
+                    <li
+                      key={r.target}
+                      title={r.name}
+                      className="flex min-w-0 flex-col items-center gap-2 rounded-xl border border-solid border-surface-border bg-surface-secondary px-1 py-2.5 text-center sm:py-3"
+                    >
+                      <span className="grid h-9 w-9 place-items-center rounded-lg bg-surface-card shadow-ba-sm">
+                        <RuntimeIcon path={r.icon.path} color={r.color} size={18} />
+                      </span>
+                      <span className="hidden w-full truncate text-[12px] font-medium leading-none text-ink sm:block">{r.short}</span>
+                      <span className="sr-only sm:hidden">{r.name}</span>
+                      <span className="hidden w-full truncate font-mono text-[10.5px] leading-none text-ink-muted sm:block">{r.target}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </Cell>
@@ -187,11 +212,24 @@ export function Bento() {
             className="lg:col-span-6"
             icon={<Gauge size={18} />}
             title="Fast by design"
-            body="At startup, each route's hooks and validators are compiled into one function, so a request does no extra lookups. Runtimes that block code generation, like Workers, use the same steps without the compile."
+            body="At startup, each route becomes one compiled function. On Workers, the same steps run without the compile."
             href="/docs/performance/overview"
             delay={0.06}
           >
-            <div className="px-6 pb-6">
+            <div className="flex flex-1 flex-col justify-between gap-5 px-6 pb-6">
+              <div className="ba-window !rounded-xl p-4" aria-label="At startup, each route is compiled into one function">
+                <div className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-win-muted">At startup, per route</div>
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[12px]">
+                  {["hooks", "validators", "handler"].map((t) => (
+                    <span key={t} className="rounded-md border border-solid border-win-border px-2 py-1 text-win-text">
+                      {t}
+                    </span>
+                  ))}
+                  <ArrowRight size={14} className="text-[color:var(--ba-win-accent)]" aria-hidden />
+                  <span className="rounded-md bg-[rgba(255,166,43,0.16)] px-2 py-1 font-semibold text-[color:var(--ba-win-accent)]">one function</span>
+                </div>
+                <div className="mt-3 font-mono text-[11px] text-win-muted">Each request runs it straight through. No extra lookups.</div>
+              </div>
               <a
                 href="https://github.com/isfhan/burger-api-benchmarks"
                 target="_blank"

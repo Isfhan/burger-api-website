@@ -7,9 +7,9 @@ import { Reveal, SectionHead } from "./Reveal";
 function CopyLine({ text }: { text: string }) {
   const [done, setDone] = useState(false);
   return (
-    <div className="flex min-w-0 items-center gap-2 rounded-lg border border-win-border bg-[rgba(255,255,255,0.03)] py-1.5 pl-3 pr-1.5">
+    <div className="flex min-w-0 items-center gap-2 rounded-lg border border-win-border bg-[color:var(--ba-win-tint)] py-1.5 pl-3 pr-1.5">
       <code className="min-w-0 flex-1 bg-transparent p-0 font-mono text-[11.5px] leading-relaxed text-win-text [overflow-wrap:anywhere]">
-        <span className="mr-2 select-none text-[#ffb547]">$</span>
+        <span className="mr-2 select-none text-[color:var(--ba-win-prompt)]">$</span>
         {text}
       </code>
       <button
@@ -24,9 +24,9 @@ function CopyLine({ text }: { text: string }) {
             /* clipboard blocked; text stays selectable */
           }
         }}
-        className="grid h-7 w-7 shrink-0 place-items-center rounded-md border-0 bg-transparent text-win-muted transition-colors hover:bg-[rgba(255,255,255,0.08)] hover:text-win-text"
+        className="grid h-7 w-7 shrink-0 place-items-center rounded-md border-0 bg-transparent text-win-muted transition-colors hover:bg-[color:var(--ba-win-tint-strong)] hover:text-win-text"
       >
-        {done ? <Check size={13} className="text-[#5bd08a]" /> : <Copy size={13} />}
+        {done ? <Check size={13} className="text-[color:var(--ba-win-ok)]" /> : <Copy size={13} />}
       </button>
     </div>
   );
@@ -87,16 +87,16 @@ export function Agents() {
                 </div>
                 <span>after burger-api create</span>
               </div>
-              <ul className="m-0 list-none p-3 font-mono text-[12.5px]">
+              <ul className="m-0 flex list-none flex-col gap-1.5 p-3 font-mono text-[12.5px]">
                 {AGENT_TREE.map((n) => (
                   <li
                     key={n.name}
                     className={`flex flex-col gap-0.5 rounded-md px-2 py-1.5 ${
-                      n.agent ? "bg-[rgba(255,166,43,0.07)]" : ""
+                      n.agent ? "border border-solid border-[rgba(255,166,43,0.22)] bg-[rgba(255,166,43,0.08)]" : ""
                     }`}
                     style={{ paddingLeft: 8 + n.depth * 16 }}
                   >
-                    <span className={`flex min-w-0 items-center gap-1.5 ${n.agent ? "text-[#ffb547]" : "text-win-muted"}`}>
+                    <span className={`flex min-w-0 items-center gap-1.5 ${n.agent ? "text-[color:var(--ba-win-prompt)]" : "text-win-muted"}`}>
                       {n.name.endsWith("/") ? (
                         <Folder size={13} className="shrink-0" aria-hidden />
                       ) : (
