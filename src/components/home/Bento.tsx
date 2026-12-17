@@ -152,6 +152,14 @@ export function Bento() {
             delay={0.06}
           >
             <div className="flex flex-col gap-4 px-6 pb-6">
+              <div className="ba-window !rounded-xl">
+                <div className="flex flex-col gap-1.5 px-4 py-3 font-mono text-[11px] text-win-text sm:text-[12px]">
+                  <span className="whitespace-nowrap">
+                    <span className="text-[#ffb547]">$</span> burger-api add cors logger <span className="text-[#a8d48a]">jwt-auth</span>
+                  </span>
+                  <span className="text-win-muted">Hooks go to ecosystem/hooks/, plugins to ecosystem/plugins/</span>
+                </div>
+              </div>
               <div>
                 <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">8 hooks</div>
                 <Tags items={HOOKS} label="Official hooks" />
@@ -172,23 +180,24 @@ export function Bento() {
           >
             <div className="px-6 pb-6">
               <div className="ba-window !rounded-xl">
-                <div className="flex items-center gap-2 px-4 py-3 font-mono text-[12px] text-win-text">
-                  <span className="text-[#ffb547]">$</span> burger-api build --target
-                  <span className="text-[#a8d48a]">cloudflare</span>
+                <div className="whitespace-nowrap px-4 py-3 font-mono text-[11px] text-win-text sm:text-[12px]">
+                  <span className="text-[#ffb547]">$</span> burger-api build --target <span className="text-[#a8d48a]">cloudflare</span>
                 </div>
               </div>
               <div className="mt-4">
-                <ul aria-label="Build targets" className="m-0 flex list-none flex-wrap gap-2 p-0">
+                <ul aria-label="Build targets" className="m-0 grid list-none grid-cols-5 gap-2 p-0">
                   {RUNTIMES.map((r) => (
                     <li
                       key={r.target}
-                      className="flex items-center gap-2.5 rounded-xl border border-solid border-surface-border bg-surface-secondary py-2 pl-3 pr-4 text-[13px] font-medium text-ink"
+                      title={r.name}
+                      className="flex min-w-0 flex-col items-center gap-2 rounded-xl border border-solid border-surface-border bg-surface-secondary px-1 py-2.5 text-center sm:py-3"
                     >
-                      <RuntimeIcon path={r.icon.path} color={r.color} size={18} />
-                      <span className="min-w-0">
-                        <span className="block whitespace-nowrap">{r.name}</span>
-                        <span className="block font-mono text-[11px] font-normal text-ink-muted">--target {r.target}</span>
+                      <span className="grid h-9 w-9 place-items-center rounded-lg bg-surface-card shadow-ba-sm">
+                        <RuntimeIcon path={r.icon.path} color={r.color} size={18} />
                       </span>
+                      <span className="hidden w-full truncate text-[12px] font-medium leading-none text-ink sm:block">{r.short}</span>
+                      <span className="sr-only sm:hidden">{r.name}</span>
+                      <span className="hidden w-full truncate font-mono text-[10.5px] leading-none text-ink-muted sm:block">{r.target}</span>
                     </li>
                   ))}
                 </ul>
@@ -200,7 +209,7 @@ export function Bento() {
             className="lg:col-span-6"
             icon={<Gauge size={18} />}
             title="Fast by design"
-            body="At startup, each route's hooks and validators are compiled into one function, so a request does no extra lookups. Runtimes that block code generation, like Workers, use the same steps without the compile."
+            body="At startup, each route becomes one compiled function. On Workers, the same steps run without the compile."
             href="/docs/performance/overview"
             delay={0.06}
           >
