@@ -878,7 +878,7 @@ article .blog-post-title {
 
 .ba-section {
   position: relative;
-  padding: clamp(5rem, 10vw, 8.5rem) 0;
+  padding: clamp(3.75rem, 7vw, 6rem) 0;
   border-top: 1px solid var(--ba-border);
 }
 
@@ -1391,4 +1391,14 @@ article .blog-post-title {
   .ba-page-action {
     padding: 0 0.65rem;
   }
+}
+
+/* Anything you can click shows the hand cursor (preflight is off). */
+.ba-home a,
+.ba-home button:not(:disabled),
+.ba-home [role="tab"],
+.ba-home [role="button"],
+.ba-home summary,
+.ba-page-action {
+  cursor: pointer;
 }

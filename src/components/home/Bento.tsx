@@ -1,6 +1,7 @@
+import { RUNTIMES, RuntimeIcon } from "./runtimes";
 import React, { type ReactNode } from "react";
 import Link from "@docusaurus/Link";
-import { ArrowUpRight, Boxes, FileJson, Gauge, Plug, Radio, Rocket } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Boxes, FileJson, Gauge, Plug, Radio, Rocket } from "lucide-react";
 import { Code } from "./Code";
 import { Reveal, SectionHead } from "./Reveal";
 
@@ -40,7 +41,6 @@ export default (burger: ProviderRegistrar) => {
 
 const HOOKS = ["cors", "logger", "rate-limiter", "security-headers", "compression", "cache", "timeout", "body-size-limiter"];
 const PLUGINS = ["jwt-auth", "api-key", "basic-auth", "session", "oidc", "env"];
-const TARGETS = ["bun", "node", "cloudflare", "deno", "vercel"];
 
 function Cell({
   icon,
@@ -178,7 +178,20 @@ export function Bento() {
                 </div>
               </div>
               <div className="mt-4">
-                <Tags items={TARGETS} label="Build targets" />
+                <ul aria-label="Build targets" className="m-0 flex list-none flex-wrap gap-2 p-0">
+                  {RUNTIMES.map((r) => (
+                    <li
+                      key={r.target}
+                      className="flex items-center gap-2.5 rounded-xl border border-solid border-surface-border bg-surface-secondary py-2 pl-3 pr-4 text-[13px] font-medium text-ink"
+                    >
+                      <RuntimeIcon path={r.icon.path} color={r.color} size={18} />
+                      <span className="min-w-0">
+                        <span className="block whitespace-nowrap">{r.name}</span>
+                        <span className="block font-mono text-[11px] font-normal text-ink-muted">--target {r.target}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </Cell>
@@ -191,7 +204,20 @@ export function Bento() {
             href="/docs/performance/overview"
             delay={0.06}
           >
-            <div className="px-6 pb-6">
+            <div className="flex flex-1 flex-col justify-between gap-5 px-6 pb-6">
+              <div className="ba-window !rounded-xl p-4" aria-label="At startup, each route is compiled into one function">
+                <div className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-win-muted">At startup, per route</div>
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[12px]">
+                  {["hooks", "validators", "handler"].map((t) => (
+                    <span key={t} className="rounded-md border border-solid border-win-border px-2 py-1 text-win-text">
+                      {t}
+                    </span>
+                  ))}
+                  <ArrowRight size={14} className="text-[#ffb23f]" aria-hidden />
+                  <span className="rounded-md bg-[rgba(255,166,43,0.16)] px-2 py-1 font-semibold text-[#ffb23f]">one function</span>
+                </div>
+                <div className="mt-3 font-mono text-[11px] text-win-muted">Each request runs it straight through. No extra lookups.</div>
+              </div>
               <a
                 href="https://github.com/isfhan/burger-api-benchmarks"
                 target="_blank"

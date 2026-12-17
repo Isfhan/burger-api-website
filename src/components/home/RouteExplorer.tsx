@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m, useInView, useReducedMotion } from "framer-motion";
-import { FileCode2, Folder, CornerDownRight, ArrowUp, Check, Loader2 } from "lucide-react";
+import { FileCode2, Folder, CornerDownRight, ArrowUp, Check, Loader2, Minus, Plus } from "lucide-react";
 import { Code } from "./Code";
 import { EXPLORER_TREE, prettyJson, type ExplorerFile } from "./data";
 
@@ -89,6 +89,9 @@ function Pointer({ x, y, clicks, flip }: { x: number; y: number; clicks: number;
   );
 }
 
+// Long responses can be folded to this many lines.
+const PREVIEW_LINES = 5;
+
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
@@ -115,6 +118,12 @@ export function RouteExplorer() {
   const reduce = useReducedMotion();
   const active = FILES.find((f) => f.id === activeId) ?? FILES[0];
   const shown = active.prompt.slice(0, typed);
+  const [bodyOpen, setBodyOpen] = useState(false);
+  // Each file starts with a long body folded.
+  useEffect(() => setBodyOpen(false), [activeId]);
+  const bodyText = active.response ? prettyJson(active.response.body) : "";
+  const bodyLines = bodyText.split("\n");
+  const long = bodyLines.length > PREVIEW_LINES + 2;
 
   // Point at an element inside the window.
   function pointAt(el: HTMLElement | null, click = false) {
@@ -220,7 +229,7 @@ export function RouteExplorer() {
 
       <div
         ref={frameRef}
-        className="relative grid grid-cols-[minmax(0,1fr)] lg:h-[36rem] lg:grid-cols-[12.5rem_minmax(0,1fr)_24rem]"
+        className="relative grid grid-cols-[minmax(0,1fr)] lg:h-[31rem] lg:grid-cols-[12.5rem_minmax(0,1fr)_24rem]"
       >
         {!touched && !reduce && <Pointer {...pointer} />}
 
@@ -387,11 +396,34 @@ export function RouteExplorer() {
                       <>
                         <div className="flex min-w-0 items-center gap-2 font-mono text-[12px]">
                           <MethodTag method={active.request.method} />
-                          <span className="truncate text-win-text">{active.request.url}</span>
+                          <span className="min-w-0 flex-1 truncate text-win-text">{active.request.url}</span>
+                          {long && (
+                            <button
+                              type="button"
+                              onClick={() => setBodyOpen((o) => !o)}
+                              aria-expanded={bodyOpen}
+                              aria-label={bodyOpen ? "Collapse the response body" : "Expand the response body"}
+                              title={bodyOpen ? "Collapse" : "Expand"}
+                              className="grid h-6 w-6 shrink-0 place-items-center rounded-md border border-solid border-win-border bg-[rgba(255,255,255,0.04)] p-0 text-win-text transition-colors hover:border-[rgba(255,178,63,0.6)] hover:text-[#ffb23f]"
+                            >
+                              {bodyOpen ? <Minus size={13} aria-hidden /> : <Plus size={13} aria-hidden />}
+                            </button>
+                          )}
                         </div>
-                        <pre className="ba-code !m-0 !overflow-hidden !whitespace-pre-wrap !p-0 text-[10.5px] !leading-[1.5] [overflow-wrap:anywhere]">
-                          <code>{prettyJson(active.response.body)}</code>
-                        </pre>
+                        <div className="relative">
+                          <pre className="ba-code !m-0 !overflow-hidden !whitespace-pre-wrap !p-0 text-[10.5px] !leading-[1.5] [overflow-wrap:anywhere]">
+                            <code>{bodyOpen ? bodyText : bodyLines.slice(0, PREVIEW_LINES).join("\n")}</code>
+                          </pre>
+                          {!bodyOpen && (
+                            <button
+                              type="button"
+                              onClick={() => setBodyOpen(true)}
+                              className="mt-1 flex w-full items-center gap-1.5 rounded-md border-0 bg-transparent p-0 font-mono text-[11px] text-win-muted transition-colors hover:text-[#ffb23f]"
+                            >
+                              <Plus size={11} aria-hidden /> {bodyLines.length - PREVIEW_LINES} more lines
+                            </button>
+                          )}
+                        </div>
                       </>
                     ) : (
                       <p className="m-0 font-mono text-[12px] text-win-muted">This file does not answer requests.</p>

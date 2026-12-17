@@ -12,6 +12,14 @@ type Fields = { frameworkVersion?: string; githubUrl?: string };
 
 const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
 
+// Each chip opens the page that explains it.
+const AGENT_CHIPS = [
+  { label: "AGENTS.md", to: "/docs/ai-assistance/ai-native", title: "Project rules your agent reads first" },
+  { label: "Agent skills", to: "/docs/ai-assistance/agent-skills", title: "Teach your agent how BurgerAPI works" },
+  { label: "MCP server", to: "/docs/ai-assistance/mcp", title: "Let your agent see and call your routes" },
+  { label: "Docs in the package", to: "/docs/ai-assistance/ai-native#docs-for-your-installed-version", title: "Docs that match the version you installed" },
+];
+
 export function Hero() {
   const { siteConfig } = useDocusaurusContext();
   const f = siteConfig.customFields as Fields;
@@ -81,13 +89,16 @@ export function Hero() {
           </div>
 
           <ul className="ba-in m-0 mt-7 flex list-none flex-wrap gap-2 p-0" style={d(0.9)} aria-label="Built for coding agents">
-            {["AGENTS.md", "Agent skills", "MCP server", "Version-matched docs"].map((t) => (
-              <li
-                key={t}
-                className="inline-flex items-center gap-1.5 rounded-full border border-solid border-surface-border bg-surface-card px-3 py-1 font-mono text-[12px] text-ink-secondary"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-brand-primary" aria-hidden />
-                {t}
+            {AGENT_CHIPS.map((c) => (
+              <li key={c.label}>
+                <Link
+                  to={c.to}
+                  title={c.title}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-solid border-surface-border bg-surface-card px-3 py-1 font-mono text-[12px] text-ink-secondary !no-underline transition-colors hover:border-[color:var(--ba-brand)] hover:text-ink"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-primary" aria-hidden />
+                  {c.label}
+                </Link>
               </li>
             ))}
           </ul>

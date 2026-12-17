@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Link from "@docusaurus/Link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MousePointer2 } from "lucide-react";
 import { Code } from "./Code";
 import { EXPLORER_TREE, USER_ROUTE, USER_SCHEMA, prettyJson, type ExplorerFile } from "./data";
 import { Reveal, SectionHead } from "./Reveal";
@@ -52,9 +52,16 @@ export function TypeSafety() {
           </div>
 
           <Reveal delay={0.1} className="flex min-w-0 flex-col gap-4">
-            <p className="m-0 text-[13px] text-ink-muted">
+            <p className="m-0 flex items-center gap-2 text-[13px] text-ink-muted">
+              <span className="relative grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[color:color-mix(in_srgb,var(--ba-brand)_16%,transparent)] text-brand-text">
+                <span className="absolute inset-0 animate-ping rounded-full bg-[color:color-mix(in_srgb,var(--ba-brand)_22%,transparent)] motion-reduce:hidden" aria-hidden />
+                <MousePointer2 size={14} aria-hidden />
+              </span>
+              <span>
+              <b className="font-semibold text-ink">Try it:</b> hover the dotted words.{" "}
               Point at <span className="ba-mono text-ink">id</span>, <span className="ba-mono text-ink">name</span>,{" "}
               <span className="ba-mono text-ink">params</span> or <span className="ba-mono text-ink">body</span> to see where it goes.
+              </span>
             </p>
             <div className="grid min-w-0 gap-4">
               {[
