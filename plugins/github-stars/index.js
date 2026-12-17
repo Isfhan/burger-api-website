@@ -1,8 +1,9 @@
 /**
  * Build-time plugin: fetch GitHub star count for burger-api.
- * Falls back to a static value if the API is unreachable.
+ * Returns null if the API is unreachable, and the site then shows
+ * "GitHub" without a number, so a guessed count is never published.
  */
-const FALLBACK_STARS = 180;
+const FALLBACK_STARS = null;
 
 async function fetchStars() {
   try {

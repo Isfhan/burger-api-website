@@ -1,13 +1,13 @@
-import { themes as prismThemes } from "prism-react-renderer";
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
 import githubStarsPlugin from "./plugins/github-stars";
+import { burgerDark, burgerLight } from "./src/prism/burgerThemes";
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
   projectName: "BurgerAPI",
-  title: "BurgerAPI: AI-native. Bun-fast. Type-safe.",
+  title: "BurgerAPI",
   tagline:
     "AI-native. Bun-fast. Type-safe. A file-based API framework for Bun, built for you and your coding agent: AGENTS.md, agent skills, version-matched docs, typed validation and automatic OpenAPI.",
   favicon: "img/favicon.ico",
@@ -149,6 +149,7 @@ const config: Config = {
   ],
 
   themeConfig: {
+    image: "img/og-image.png",
     colorMode: {
       defaultMode: "dark",
       disableSwitch: false,
@@ -173,21 +174,11 @@ const config: Config = {
           "AI-native. Bun-fast. Type-safe. A file-based API framework for Bun, built for you and your coding agent: AGENTS.md, agent skills, version-matched docs, typed validation and automatic OpenAPI.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://burger-api.com" },
-      { property: "og:image",
-        content: "https://burger-api.com/img/og-image.svg",
-      },
+      { property: "og:site_name", content: "BurgerAPI" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "BurgerAPI: AI writes the code. You can read it." },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "BurgerAPI: AI-native. Bun-fast. Type-safe." },
-      {
-        name: "twitter:description",
-        content:
-          "AI-native. Bun-fast. Type-safe. A file-based API framework for Bun, built for you and your coding agent: AGENTS.md, agent skills, version-matched docs, typed validation and automatic OpenAPI.",
-      },
-      {
-        name: "twitter:image",
-        content: "https://burger-api.com/img/og-image.svg",
-      },
     ],
     navbar: {
       title: "BurgerAPI",
@@ -219,8 +210,9 @@ const config: Config = {
       ],
     },
     prism: {
-      theme: prismThemes.vsLight,
-      darkTheme: prismThemes.vsDark,
+      theme: burgerLight,
+      darkTheme: burgerDark,
+      additionalLanguages: ["bash", "json", "diff"],
     },
   } satisfies Preset.ThemeConfig,
 };
