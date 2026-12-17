@@ -113,10 +113,13 @@ cheese) as supporting accents. Green and red also mark HTTP status (2xx and
 --ba-ok: #5BD08A;  --ba-err: #FF7A70;
 --ba-code-bg: #0C0C0E;
 
-/* product windows: always dark (light theme / dark theme) */
---ba-win-bg: #0E0E11 / #0C0C0E;  --ba-win-bar: #141417 / #131316;
---ba-win-border: rgba(255, 255, 255, 0.10);
---ba-win-text: #ECECEF;  --ba-win-muted: #8F8F98;
+/* product windows follow the theme (light / dark) */
+--ba-win-bg: #FCFCFD / #0C0C0E;  --ba-win-bar: #F4F4F5 / #131316;
+--ba-win-border: rgba(16,16,24,.10) / rgba(255,255,255,.10);
+--ba-win-text: #18181B / #ECECEF;  --ba-win-muted: #6B6B75 / #8F8F98;
+/* plus window accents: --ba-win-accent, -prompt, -ok, -err, -str, -cyan,
+   -tint, -tint-strong, -inset, -lineno. Never hardcode a dark-only colour
+   inside a window. */
 ```
 
 Translucent overlays use `rgba(16,16,24,…)` in light and
@@ -128,7 +131,8 @@ Rules:
   focus rings, dots and the primary button (dark text `#0A0A0C` on it,
   9:1).
 - Product windows (route explorer, terminal, code panels on the homepage)
-  stay dark in both themes. Docs code blocks follow the theme.
+  follow the theme, like docs code blocks. Homepage code uses
+  `burgerLight` or `burgerDark` from `src/prism/burgerThemes.ts`.
 - Hierarchy comes from the three text tokens. Burger colors mark meaning
   (lifecycle stage kinds, illustration layers), never body text.
 - Selection: brand at 30% alpha.

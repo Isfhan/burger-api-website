@@ -19,7 +19,7 @@ function StatusPill({ status, text }: { status: number; text: string }) {
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[11px] font-medium ${
-        ok ? "bg-[rgba(91,208,138,0.12)] text-[#5bd08a]" : "bg-[rgba(255,122,112,0.12)] text-[#ff7a70]"
+        ok ? "bg-[rgba(91,208,138,0.12)] text-[color:var(--ba-win-ok)]" : "bg-[rgba(255,122,112,0.12)] text-[color:var(--ba-win-err)]"
       }`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${ok ? "bg-[#5bd08a]" : "bg-[#ff7a70]"}`} />
@@ -30,7 +30,7 @@ function StatusPill({ status, text }: { status: number; text: string }) {
 
 function MethodTag({ method }: { method: string }) {
   return (
-    <span className="rounded-md bg-[rgba(255,159,28,0.14)] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#ffb23f]">
+    <span className="rounded-md bg-[rgba(255,159,28,0.14)] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[color:var(--ba-win-accent)]">
       {method}
     </span>
   );
@@ -259,8 +259,8 @@ export function RouteExplorer() {
                 aria-pressed={node.id === active.id}
                 className={`group relative flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border-0 py-1.5 pr-2 font-mono text-[12.5px] transition-colors lg:w-full lg:py-1 ${
                   node.id === active.id
-                    ? "bg-[rgba(255,159,28,0.12)] text-[#ffb23f]"
-                    : "bg-transparent text-[rgba(236,236,239,0.75)] hover:bg-[rgba(255,255,255,0.06)] hover:text-win-text"
+                    ? "bg-[rgba(255,159,28,0.12)] text-[color:var(--ba-win-accent)]"
+                    : "bg-transparent text-[color:var(--ba-win-text-soft)] hover:bg-[color:var(--ba-win-tint-strong)] hover:text-win-text"
                 }`}
                 style={{ paddingLeft: 8 + node.depth * 14 }}
               >
@@ -304,7 +304,7 @@ export function RouteExplorer() {
                       w ? (
                         <span
                           key={k}
-                          className="h-2.5 animate-pulse rounded bg-[rgba(255,255,255,0.08)]"
+                          className="h-2.5 animate-pulse rounded bg-[color:var(--ba-win-tint-strong)]"
                           style={{ width: `${w}%`, animationDelay: `${k * 90}ms` }}
                         />
                       ) : (
@@ -326,7 +326,7 @@ export function RouteExplorer() {
           <div>
             <SectionLabel>Your prompt</SectionLabel>
             <div
-              className={`mt-2 rounded-xl border border-solid bg-[rgba(255,255,255,0.04)] p-3 transition-colors ${
+              className={`mt-2 rounded-xl border border-solid bg-[color:var(--ba-win-tint)] p-3 transition-colors ${
                 phase === "typing" ? "border-[rgba(255,178,63,0.45)]" : "border-win-border"
               }`}
             >
@@ -346,7 +346,7 @@ export function RouteExplorer() {
                   className={`grid h-7 w-7 place-items-center rounded-full transition-colors ${
                     phase === "typing" && shown.length === active.prompt.length
                       ? "bg-[#ff9f1c] text-[#0a0a0c]"
-                      : "bg-[rgba(255,255,255,0.08)] text-win-muted"
+                      : "bg-[color:var(--ba-win-tint-strong)] text-win-muted"
                   }`}
                   aria-hidden
                 >
@@ -360,13 +360,13 @@ export function RouteExplorer() {
           <div className="flex min-h-[1.25rem] items-center gap-2 text-[12.5px] text-win-muted" aria-live="polite">
             {writing && (
               <>
-                <Loader2 size={14} className="animate-spin text-[#ffb23f]" aria-hidden />
+                <Loader2 size={14} className="animate-spin text-[color:var(--ba-win-accent)]" aria-hidden />
                 Writing <span className="font-mono text-win-text">{active.path}</span>
               </>
             )}
             {done && (
               <>
-                <span className="grid h-4 w-4 place-items-center rounded-full bg-[rgba(91,208,138,0.15)] text-[#5bd08a]">
+                <span className="grid h-4 w-4 place-items-center rounded-full bg-[rgba(91,208,138,0.15)] text-[color:var(--ba-win-ok)]">
                   <Check size={10} strokeWidth={3} aria-hidden />
                 </span>
                 Wrote <span className="truncate font-mono text-win-text">{active.path}</span>
@@ -375,13 +375,13 @@ export function RouteExplorer() {
           </div>
 
           {/* 3. response */}
-          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-solid border-win-border bg-[rgba(0,0,0,0.3)]">
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-solid border-win-border bg-[color:var(--ba-win-inset)]">
             <div className="border-b border-solid border-win-border px-3 py-2">
               <SectionLabel right={done && active.response ? <StatusPill status={active.response.status} text={active.response.statusText} /> : null}>
                 Live response
               </SectionLabel>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto p-3 [scrollbar-color:rgba(255,255,255,0.15)_transparent] [scrollbar-width:thin]">
+            <div className="min-h-0 flex-1 overflow-y-auto p-3 [scrollbar-color:var(--ba-win-scroll)_transparent] [scrollbar-width:thin]">
               <AnimatePresence mode="wait" initial={false}>
                 {done ? (
                   <m.div
@@ -404,7 +404,7 @@ export function RouteExplorer() {
                               aria-expanded={bodyOpen}
                               aria-label={bodyOpen ? "Collapse the response body" : "Expand the response body"}
                               title={bodyOpen ? "Collapse" : "Expand"}
-                              className="grid h-6 w-6 shrink-0 place-items-center rounded-md border border-solid border-win-border bg-[rgba(255,255,255,0.04)] p-0 text-win-text transition-colors hover:border-[rgba(255,178,63,0.6)] hover:text-[#ffb23f]"
+                              className="grid h-6 w-6 shrink-0 place-items-center rounded-md border border-solid border-win-border bg-[color:var(--ba-win-tint)] p-0 text-win-text transition-colors hover:border-[rgba(255,178,63,0.6)] hover:text-[color:var(--ba-win-accent)]"
                             >
                               {bodyOpen ? <Minus size={13} aria-hidden /> : <Plus size={13} aria-hidden />}
                             </button>
@@ -412,13 +412,13 @@ export function RouteExplorer() {
                         </div>
                         <div className="relative">
                           <pre className="ba-code !m-0 !overflow-hidden !whitespace-pre-wrap !p-0 text-[10.5px] !leading-[1.5] [overflow-wrap:anywhere]">
-                            <code>{bodyOpen ? bodyText : bodyLines.slice(0, PREVIEW_LINES).join("\n")}</code>
+                            <code>{bodyOpen || !long ? bodyText : bodyLines.slice(0, PREVIEW_LINES).join("\n")}</code>
                           </pre>
-                          {!bodyOpen && (
+                          {!bodyOpen && long && (
                             <button
                               type="button"
                               onClick={() => setBodyOpen(true)}
-                              className="mt-1 flex w-full items-center gap-1.5 rounded-md border-0 bg-transparent p-0 font-mono text-[11px] text-win-muted transition-colors hover:text-[#ffb23f]"
+                              className="mt-1 flex w-full items-center gap-1.5 rounded-md border-0 bg-transparent p-0 font-mono text-[11px] text-win-muted transition-colors hover:text-[color:var(--ba-win-accent)]"
                             >
                               <Plus size={11} aria-hidden /> {bodyLines.length - PREVIEW_LINES} more lines
                             </button>
@@ -446,7 +446,7 @@ export function RouteExplorer() {
 
           {/* note */}
           <p className="m-0 flex gap-2 text-[12px] leading-relaxed text-win-muted">
-            <CornerDownRight size={13} className="mt-0.5 shrink-0 text-[#ffb23f]" aria-hidden />
+            <CornerDownRight size={13} className="mt-0.5 shrink-0 text-[color:var(--ba-win-accent)]" aria-hidden />
             {active.note}
           </p>
         </div>

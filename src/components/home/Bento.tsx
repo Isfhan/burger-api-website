@@ -23,7 +23,10 @@ export function open(ws: BurgerWS) {
     ws.subscribe('chat');
 }
 
-export function message(ws: BurgerWS, message: string | Buffer) {
+export function message(
+    ws: BurgerWS,
+    message: string | Buffer,
+) {
     ws.publish('chat', message.toString());
 }`;
 
@@ -155,7 +158,7 @@ export function Bento() {
               <div className="ba-window !rounded-xl">
                 <div className="flex flex-col gap-1.5 px-4 py-3 font-mono text-[11px] text-win-text sm:text-[12px]">
                   <span className="whitespace-nowrap">
-                    <span className="text-[#ffb547]">$</span> burger-api add cors logger <span className="text-[#a8d48a]">jwt-auth</span>
+                    <span className="text-[color:var(--ba-win-prompt)]">$</span> burger-api add cors logger <span className="text-[color:var(--ba-win-str)]">jwt-auth</span>
                   </span>
                   <span className="text-win-muted">Hooks go to ecosystem/hooks/, plugins to ecosystem/plugins/</span>
                 </div>
@@ -181,7 +184,7 @@ export function Bento() {
             <div className="px-6 pb-6">
               <div className="ba-window !rounded-xl">
                 <div className="whitespace-nowrap px-4 py-3 font-mono text-[11px] text-win-text sm:text-[12px]">
-                  <span className="text-[#ffb547]">$</span> burger-api build --target <span className="text-[#a8d48a]">cloudflare</span>
+                  <span className="text-[color:var(--ba-win-prompt)]">$</span> burger-api build --target <span className="text-[color:var(--ba-win-str)]">cloudflare</span>
                 </div>
               </div>
               <div className="mt-4">
@@ -222,8 +225,8 @@ export function Bento() {
                       {t}
                     </span>
                   ))}
-                  <ArrowRight size={14} className="text-[#ffb23f]" aria-hidden />
-                  <span className="rounded-md bg-[rgba(255,166,43,0.16)] px-2 py-1 font-semibold text-[#ffb23f]">one function</span>
+                  <ArrowRight size={14} className="text-[color:var(--ba-win-accent)]" aria-hidden />
+                  <span className="rounded-md bg-[rgba(255,166,43,0.16)] px-2 py-1 font-semibold text-[color:var(--ba-win-accent)]">one function</span>
                 </div>
                 <div className="mt-3 font-mono text-[11px] text-win-muted">Each request runs it straight through. No extra lookups.</div>
               </div>

@@ -86,7 +86,7 @@ export function TypeSafety() {
                 <button
                   type="button"
                   onClick={() => setBad((b) => !b)}
-                  className="shrink-0 rounded-full border border-win-border bg-transparent px-3 py-1 font-mono text-[11px] text-win-text transition-colors hover:border-[rgba(255,255,255,0.3)]"
+                  className="shrink-0 rounded-full border border-win-border bg-transparent px-3 py-1 font-mono text-[11px] text-win-text transition-colors hover:border-[color:var(--ba-win-border-strong)]"
                 >
                   {bad ? "Send valid input" : "Send invalid input"}
                 </button>
