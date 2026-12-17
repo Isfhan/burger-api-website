@@ -1,97 +1,58 @@
 import type { ReactNode } from "react";
-import React, { Suspense, lazy } from "react";
-import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
+import React from "react";
+import Head from "@docusaurus/Head";
 import Layout from "@theme/Layout";
+import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import { LazyMotion, domAnimation } from "framer-motion";
-import { Hero, Features } from "../components/sections";
+import { Hero } from "../components/home/Hero";
+import { RuntimeStrip } from "../components/home/RuntimeStrip";
+import { Explorer } from "../components/home/Explorer";
+import { Lifecycle } from "../components/home/Lifecycle";
+import { TypeSafety } from "../components/home/TypeSafety";
+import { Agents } from "../components/home/Agents";
+import { Bento } from "../components/home/Bento";
+import { CliTerminal } from "../components/home/CliTerminal";
+import { FinalCta } from "../components/home/FinalCta";
 
-const Performance = lazy(() =>
-  import("../components/sections/Performance").then((m) => ({
-    default: m.Performance,
-  }))
-);
-const CodeExamples = lazy(() =>
-  import("../components/sections/CodeExamples").then((m) => ({
-    default: m.CodeExamples,
-  }))
-);
-const DeveloperExperience = lazy(() =>
-  import("../components/sections/DeveloperExperience").then((m) => ({
-    default: m.DeveloperExperience,
-  }))
-);
-const FileRouting = lazy(() =>
-  import("../components/sections/FileRouting").then((m) => ({
-    default: m.FileRouting,
-  }))
-);
-const Validation = lazy(() =>
-  import("../components/sections/Validation").then((m) => ({
-    default: m.Validation,
-  }))
-);
-const Lifecycle = lazy(() =>
-  import("../components/sections/Lifecycle").then((m) => ({
-    default: m.Lifecycle,
-  }))
-);
-const WebSocket = lazy(() =>
-  import("../components/sections/WebSocket").then((m) => ({
-    default: m.WebSocket,
-  }))
-);
-const OpenAPI = lazy(() =>
-  import("../components/sections/OpenAPI").then((m) => ({
-    default: m.OpenAPI,
-  }))
-);
-const CLI = lazy(() =>
-  import("../components/sections/CLI").then((m) => ({ default: m.CLI }))
-);
-const GitHubCTA = lazy(() =>
-  import("../components/sections/GitHubCTA").then((m) => ({
-    default: m.GitHubCTA,
-  }))
-);
-const Community = lazy(() =>
-  import("../components/sections/Community").then((m) => ({
-    default: m.Community,
-  }))
-);
-
-function SectionFallback() {
-  return (
-    <div
-      className="py-20 flex items-center justify-center"
-      aria-hidden
-    >
-      <div className="w-8 h-8 rounded-full border-2 border-brand-primary/30 border-t-brand-primary animate-spin" />
-    </div>
-  );
-}
+type Fields = { frameworkVersion?: string; githubUrl?: string };
 
 export default function Home(): ReactNode {
   const { siteConfig } = useDocusaurusContext();
+  const f = siteConfig.customFields as Fields;
+
+  // Structured data for search engines (schema.org SoftwareSourceCode).
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: "BurgerAPI",
+    description: siteConfig.tagline,
+    url: siteConfig.url,
+    codeRepository: f.githubUrl,
+    programmingLanguage: ["TypeScript", "JavaScript"],
+    runtimePlatform: "Bun",
+    license: "https://opensource.org/licenses/MIT",
+    version: f.frameworkVersion,
+  };
 
   return (
-    <Layout description={siteConfig.tagline}>
+    <Layout
+      title="AI-native API framework for Bun"
+      description="BurgerAPI is an AI-native, file-based API framework for Bun. AI writes the code, and you can read it: every route is a folder of small files, with typed validation and OpenAPI docs built in."
+    >
+      <Head>
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      </Head>
       <LazyMotion features={domAnimation} strict>
-        <main className="ba-main">
+        <main className="ba-home">
           <Hero />
-          <Features />
-          <Suspense fallback={<SectionFallback />}>
-            <Performance />
-            <CodeExamples />
-            <DeveloperExperience />
-            <FileRouting />
-            <Validation />
-            <Lifecycle />
-            <WebSocket />
-            <OpenAPI />
-            <CLI />
-            <GitHubCTA />
-            <Community />
-          </Suspense>
+          <RuntimeStrip />
+          <Explorer />
+          <Lifecycle />
+          <TypeSafety />
+          <Agents />
+          <Bento />
+          <CliTerminal />
+          <FinalCta />
         </main>
       </LazyMotion>
     </Layout>

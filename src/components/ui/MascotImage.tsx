@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import clsx from "clsx";
+import React from "react";
+import useBaseUrl from "@docusaurus/useBaseUrl";
 
 interface MascotImageProps {
   size?: number;
@@ -8,28 +8,18 @@ interface MascotImageProps {
   priority?: boolean;
 }
 
-export function MascotImage({
-  size = 192,
-  className,
-  alt = "BurgerAPI mascot",
-  priority = false,
-}: MascotImageProps) {
-  const [loaded, setLoaded] = useState(false);
-
+/** The official BurgerAPI mascot. Never recolor, crop or redraw it. */
+export function MascotImage({ size = 192, className, alt = "BurgerAPI mascot", priority = false }: MascotImageProps) {
+  const src = useBaseUrl(size > 192 ? "/img/logo.png" : "/img/android-chrome-192x192.png");
   return (
     <img
-      src="/img/android-chrome-192x192.png"
+      src={src}
       alt={alt}
       width={size}
       height={size}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
-      onLoad={() => setLoaded(true)}
-      className={clsx(
-        "object-contain transition-opacity duration-300",
-        loaded ? "opacity-100" : "opacity-0",
-        className
-      )}
+      className={`object-contain ${className ?? ""}`}
     />
   );
 }

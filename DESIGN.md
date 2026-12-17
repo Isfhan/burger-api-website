@@ -1,720 +1,261 @@
-# BurgerAPI Website Design System
-Version: 1.0
-
----
-
-# Philosophy
-
-BurgerAPI should feel like:
-
-- ⚡ Extremely fast
-- 🍔 Friendly
-- 🧠 Smart
-- 🎯 Professional
-- ✨ Premium
-
-The logo is playful.
-
-Everything else should communicate engineering quality.
-
-Think:
-
-Bun × Vercel × Linear × Stripe
-
-NOT
-
-Cartoon website.
-
-The mascot provides personality.
-
-The UI provides trust.
-
----
-
-# Brand Personality
-
-Primary Traits
-
-• Fast
-• Modern
-• Friendly
-• Clean
-• Open Source
-• Developer First
-• Bun Native
-
-Never feel:
-
-❌ childish
-❌ overly colorful
-❌ gaming UI
-❌ crypto
-❌ neon overload
-
----
-
-# Visual Keywords
-
-Premium
-
-Minimal
-
-Glass
-
-Depth
-
-Smooth
-
-Confident
-
-Modern
-
-Developer-focused
-
-Elegant
-
-Readable
-
----
-
-# Logo Usage
-
-The mascot should appear in:
-
-• Navbar
-• Hero
-• Footer
-• Loading animations
-• GitHub section
-
-Never overuse it.
-
-The mascot is a brand icon—not decoration.
-
----
-
-# Design Style
-
-Lots of whitespace.
-
-Rounded corners.
-
-Large typography.
-
-Subtle gradients.
-
-Glass effects.
-
-Smooth shadows.
-
-Beautiful motion.
-
-Minimal borders.
-
-Everything aligned to an 8px grid.
-
----
-
-# Border Radius
-
-Cards:
-16px
-
-Buttons:
-12px
-
-Inputs:
-12px
-
-Code Blocks:
-18px
-
-Hero Panels:
-24px
-
----
-
-# Shadows
-
-Layered, soft, and never harsh. Cards use small by default and large on hover.
-
-Light Mode
-
-small:
-0 2px 6px rgba(0,0,0,.04)
-
-medium:
-0 16px 40px rgba(0,0,0,.08)
-
-large:
-0 24px 60px rgba(0,0,0,.12)
-
-Dark Mode
-
-small:
-0 2px 8px rgba(0,0,0,.40)
-
-medium:
-0 16px 40px rgba(0,0,0,.50)
-
-large:
-0 24px 60px rgba(0,0,0,.60)
-
----
-
-# Typography
-
-Primary
-
-Inter
-
-Code
-
-JetBrains Mono
-
-Weights
-
-400
-500
-600
-700
-800
-
-Hero Title
-
-clamp(44px → 72px)
-
-Section Title
-
-44px
-
-Card Title
-
-22px
-
-Body
-
-17px
-
-Description
-
-16px
-
-Small
-
-14px
-
-Leave generous space between a section title and its paragraph.
-
----
-
-# Color Palette
-
-Orange is an accent only — used for buttons, links, icons, badges, active
-states, and selected tabs. It is never a dominant background.
-
-Primary
-
-#FFA62B
-
-Secondary
-
-#FFB84D
-
-Accent
-
-#FFC861
-
-Success
-
-#10B981
-
-Danger
-
-#EF4444
-
-Info
-
-#3B82F6
-
----
-
-# Light Theme
-
-Background
-
-#F7F7F5
-
-Secondary Background
-
-#F2F2EF
-
-Card
-
-#FFFFFF
-
-Soft Card
-
-#FCFCFA
-
-Border
-
-rgba(0,0,0,.06)
-
-Divider
-
-rgba(0,0,0,.04)
-
-Primary Text
-
-#0A0A0B
-
-Secondary Text
-
-#3F3F46
-
-Muted
-
-#52525B
-
----
-
-# Dark Theme
-
-Background
-
-#09090B
-
-Secondary Background
-
-#0F1012
-
-Card
-
-#17181C
-
-Soft Card
-
-#141519
-
-Elevated Card
-
-#1D1F24
-
-Hover Card
-
-#23262D
-
-Border
-
-rgba(255,255,255,.08)
-
-Divider
-
-rgba(255,255,255,.05)
-
-Primary Text
-
-#FAFAFA
-
-Secondary Text
-
-#D4D4D8
-
-Muted
-
-#A1A1AA
-
----
-
-# Surface Hierarchy
-
-Sections alternate between two warm-neutral backgrounds to create rhythm
-without harsh contrast jumps:
-
-• Base sections use Background (#F7F7F5 / #09090B)
-• Secondary sections use Secondary Background (#F2F2EF / #0F1012)
-• Cards sit one layer above their section (Card → Soft Card in light,
-  Card → Elevated in dark) with subtle gradient and soft shadow
-• Hover raises a card to the Elevated/Hover layer with a deeper shadow
-
-Homepage rhythm (base / secondary alternation):
-Hero (base) → Features (secondary) → Performance (base) → Code Examples
-(secondary) → Developer Experience (secondary) →
-File Routing (base) → Validation (secondary) → Lifecycle (base) → OpenAPI
-(secondary) → CLI (base) → Docs CTA (base) → GitHub CTA (secondary) →
-Community (base).
-
----
-
-# Buttons & CTAs
-
-Every interactive element belongs to one of three tiers. No stray
-browser-default buttons, no plain white pills, no mixed personalities.
-
-Tier 1 — Primary CTA
-
-Used only for the most important actions (Get Started, Open Documentation,
-View Repository).
-
-Orange gradient (Accent → Primary)
-
-Dark text
-
-Glow shadow
-
-Bold text, 15px
-
-Min width 160px, ~48px height
-
-Large radius
-
-Hover: lift 2px, brighter, stronger glow
-
-Never a plain orange rectangle.
-
-Tier 2 — Secondary CTA
-
-Most section "docs" buttons live here (Explore architecture, request
-lifecycle, Validation guide, OpenAPI docs, File routing docs).
-
-Warm tinted background
-
-Light mode: #ECECE8, hover #E3E3DF, text #18181B
-
-Dark mode: rgba(255,255,255,.05), hover rgba(255,255,255,.08)
-
-Very soft border rgba(0,0,0,.08) / rgba(255,255,255,.08)
-
-Slight backdrop blur
-
-Medium radius
-
-Font weight 600, 14px
-
-Hover: darken, lift 2px, tiny shadow
-
-Never pure white.
-
-Tier 3 — Text CTA
-
-Low-priority navigation becomes a premium inline link, not a pill
-(Read the performance philosophy, CLI reference).
-
-Medium weight
-
-Orange color
-
-Underline fades in on hover
-
-Arrow slides right 4px
-
-Smooth color transition
-
-180ms ease-out, no bounce
-
-Placement & rhythm
-
-Buttons hang off the content above them — never float alone in whitespace.
-
-Title → 16px → Description → 32px → Cards/Code → 24px → CTA →
-80–120px → next section.
-
-Alignment follows the section: centered sections keep a centered CTA,
-left-aligned sections start the CTA at the text edge.
-
-Icons
-
-Secondary and primary buttons carry a 16px Lucide icon (Book, Folder,
-Shield, Network, FileJson, GitBranch) plus an animated ArrowRight that
-slides 0.5–1px on hover.
-
-Accessibility
-
-Visible hover, visible keyboard focus, WCAG AA contrast, pointer cursor,
-no disappearing outlines.
-
----
-
-# Animations
-
-Every animation should feel:
-
-Smooth
-
-Fast
-
-Purposeful
-
-Use:
-
-opacity
-
-translateY
-
-scale
-
-blur
-
-Avoid:
-
-bounce
-
-rubber band
-
-spin forever
-
-crazy movement
-
----
-
-# Hero Section
-
-Large logo
-
-Massive heading
-
-Small subtitle
-
-Code example
-
-CTA buttons
-
-GitHub stars
-
-Version badge
-
-Bun badge
-
-Open Source badge
-
-Background should include:
-
-very subtle grid
-
-blurred gradient orbs
-
-soft radial lighting
-
----
-
-# Cards
-
-Floating
-
-Rounded
-
-Subtle vertical gradient (Card → Soft Card / Card → Elevated)
-
-Glass effect
-
-Very soft low-alpha border (rgba, never thick solid)
-
-Soft layered shadow
-
-Hover:
-
-lift (translateY -4px)
-
-deeper shadow
-
-brand-tinted border
-
-Never plain white rectangles.
-
----
-
-# Code Blocks
-
-Dark
-
-Rounded
-
-Copy button
-
-Filename
-
-Syntax highlighting
-
-Terminal style
-
----
-
-# Icons
-
-Use Lucide Icons.
-
-Consistent stroke width.
-
----
-
-# Homepage Sections
-
-Hero
-
-Features
-
-Performance
-
-Code Examples
-
-Developer Experience
-
-File Routing
-
-Validation
-
-Lifecycle
-
-OpenAPI
-
-CLI
-
-Docs CTA
-
-GitHub CTA
-
-Community
-
-Footer
-
----
-
-# Performance Feeling
-
-Website must feel instant.
-
-No layout shift.
-
-Fast page transitions.
-
-Smooth loading skeletons.
-
-Images fade in.
-
-Everything lazy loads.
-
----
-
-# Accessibility
-
-WCAG AA minimum.
-
-Keyboard accessible.
-
-Visible focus states.
-
-Reduced motion support.
-
-Good contrast.
-
----
-
-# Mobile
-
-Mobile first.
-
-Navigation drawer.
-
-Touch-friendly spacing.
-
-Responsive code blocks.
-
----
-
-# Motion
-
-Duration
-
-150–250ms
-
-Easing
-
-ease-out
-
-Never use long animations.
-
----
-
-# Decorative Effects
-
-Use sparingly:
-
-Gradient glow
-
-Noise texture
-
-Glass panels
-
-Soft radial gradients
-
-Tiny floating particles
-
-Never distract from content.
-
----
-
-# Premium UI Principles
-
-Depth comes from layered surfaces and soft shadows, not from borders.
-
-Use low-alpha rgba borders (rgba(0,0,0,.06) light / rgba(255,255,255,.08)
-dark). Separate cards by contrast and elevation, not thick outlines.
-
-Orange is an accent only. Dominant areas are warm neutrals; orange appears on
-buttons, links, icons, eyebrows, active nav, badges, and selected tabs.
-
-Motion is 150–250ms ease-out. Cards lift, buttons scale slightly, icons nudge,
-code blocks deepen their shadow on hover. No bounce, no spin-forever.
-
-Decorative glow orbs and the hero grid stay subtle and behind content.
-
----
-
-# Install Command Panel
-
-The CLI install command is the focal point of the terminal section. It is a
-dedicated dark panel (not a plain code block):
-
-Terminal-style header with traffic-light dots, "Install BurgerAPI" label, and
-a "bun" badge.
-
-Large JetBrains Mono command with a brand-colored "$" prompt.
-
-Copy button with a hover/focus tooltip and a "Copied!" confirmation animation.
-
-Soft orange glow on hover, elevated shadow, subtle top radial highlight.
-
-Left column flows top-down (heading → description → command → CLI Reference
-button 20px below → code example on the right). Columns align to the top so
-the command is the visual anchor.
-
-# Footer
-
-Three-level hierarchy:
-
-Level 1 — brand: mascot, name, one-line description, version + MIT + GitHub
-stars badges.
-
-Level 2 — navigation: categorized columns (Documentation, Resources,
-Community, Project) with consistent 15px links and hover arrow animation.
-
-Level 3 — bottom bar: copyright / MIT / Built with Bun on the left, framework
-version / "Made for the Bun ecosystem" on the right, separated by a divider.
-
-Background: dark #0D0E10 with rgba(255,255,255,.05) top border and a faint
-orange radial; light #F2F2EF with a soft border. Generous vertical spacing.
-
----
-
-# Overall Goal
-
-Visitors should think:
-
-"This framework looks incredibly polished."
-
-within 3 seconds.
-
-After scrolling:
-
-"I want to build my next Bun project with BurgerAPI."
+# BurgerAPI website design system
+
+Version 3.1. The source of truth for the homepage, the docs theme and the
+blog. Tokens live in `src/css/custom.css`; Tailwind maps to the same CSS
+variables in `tailwind.config.ts`.
+
+## 0. Brief
+
+BurgerAPI is an AI-native, file-based API framework for Bun. The message:
+**AI writes the code. You can read it.** Every route is a folder of small
+files with one job each, so a coding agent knows where code goes and a
+person with little experience can review the result. The site must say
+this in a few seconds and then let people read long technical pages
+without effort.
+
+- Mood: clean neutral surfaces, a bright orange brand, playful logo, precise product.
+- Signature visuals:
+  - **Burger diagram** (hero). The real logo (`static/img/burger-logo.svg`),
+    kept whole, never exploded. The layers drop in and assemble, then the
+    logo floats gently. Leader lines label each layer: the top and bottom
+    buns are **Bun** (the runtime, cut in half), and the filling is
+    **BurgerAPI**, grouped by an orange bracket: Validation (lettuce),
+    OpenAPI docs (tomato), Lifecycle hooks (cheese), File routing (patty).
+    Hovering a label dims the other layers. Labels name features, not files.
+  - **Folders become endpoints** (route explorer). A real project tree with
+    three parts on the right: **Your prompt** (typed at 32ms per character
+    with an orange caret), an agent status line ("Writing" then "Wrote"),
+    and a separate **Live response** panel. A demo cursor (orange arrow with
+    a "You" tag, so it never looks like the system cursor) clicks a file,
+    then Send. Once a visitor clicks a file, the demo cursor goes away.
+    Every value on screen comes from a real run (see `CONTENT-AUDIT.md`).
+    The window has a fixed size; every response, including the long 422,
+    must fit without scrolling.
+- Two priorities:
+  - Homepage: expressive and memorable, with large type, one strong product
+    visual, and choreographed motion.
+  - Docs: calm, fast and readable, with almost no motion.
+- The mascot (`static/img/logo.png`) gives personality. The UI gives trust.
+  The mascot image appears in the navbar, the hero chip and the footer. The
+  final call to action uses the SVG logo at 176px. Never crop or recolor
+  either.
+
+## 1. Stack
+
+Docusaurus 3 (classic preset), React 19, Tailwind 3 (preflight off, scoped to
+`#__docusaurus`), `framer-motion` for interactive motion, CSS keyframes for
+entrances, `lucide-react` icons, `simple-icons` for the runtime brand
+marks. No other UI libraries.
+
+## 2. Fonts
+
+| Role | Family | Used on |
+|---|---|---|
+| Display | Bricolage Grotesque (variable) | homepage H1 and H2, docs h1 to h3, navbar title |
+| UI and body | Geist (variable) | everything else |
+| Code and labels | Geist Mono (variable) | code, terminals, file paths |
+
+All self-hosted through `@fontsource-variable` (OFL). No Google Fonts
+requests.
+
+Type scale (homepage):
+
+| Role | Size | Weight | Line height | Tracking |
+|---|---|---|---|---|
+| Hero H1 | `clamp(2.6rem, 4.6vw, 4.4rem)`, `text-wrap: balance` | 700 | 1.0 | -0.04em |
+| Section H2 | `clamp(2rem, 4vw, 3.25rem)` | 700 | 1.04 | -0.03em |
+| Card title | 1.125rem | 600 | 1.3 | -0.015em |
+| Lede | `clamp(1.05rem, 1.4vw, 1.25rem)` | 400 | 1.55 | -0.01em |
+| Body | 1rem | 400 | 1.6 | 0 |
+
+Accent words (`.ba-accent`, one to three words per headline) use the
+orange to cheese gradient `--ba-accent-grad` as a text fill.
+
+No section eyebrows or numbered labels ("01 / ..."). Headlines stand on
+their own.
+
+Docs: body 16.5px / 1.7, `h1` 2.5rem / 700 / -0.03em, `h2` 1.6rem / 650,
+`h3` 1.2rem / 600, content max width 46rem.
+
+## 3. Color tokens
+
+Neutral surfaces (pure white in light, charcoal in dark, no warm or brown
+tint), a bright orange brand, and the burger colors (lettuce, tomato,
+cheese) as supporting accents. Green and red also mark HTTP status (2xx and
+4xx).
+
+```css
+/* light (:root) */
+--ba-bg: #FFFFFF;
+--ba-bg-secondary: #F7F7F8;   /* alternate band, footer */
+--ba-card: #FFFFFF;  --ba-card-elevated: #FFFFFF;
+--ba-border: rgba(16, 16, 24, 0.10);
+--ba-border-strong: rgba(16, 16, 24, 0.18);
+--ba-text: #0A0A0C;  --ba-text-secondary: #3F3F46;  --ba-text-muted: #64646D;
+--ba-brand: #FF9F1C;          /* fills only, never text */
+--ba-brand-text: #C2410C;     /* links and orange text */
+--ba-lettuce: #4E9A2F;  --ba-tomato: #D63B30;  --ba-cheese: #C98A00;
+--ba-accent-grad: linear-gradient(100deg, #E8590C, #FF9F1C 55%, #E0A100);
+--ba-ok: #1F7A45;  --ba-err: #C2352B;
+--ba-code-bg: #FFFFFF;
+
+/* dark */
+--ba-bg: #09090B;
+--ba-bg-secondary: #0F0F12;
+--ba-card: #141417;  --ba-card-elevated: #1B1B1F;
+--ba-border: rgba(255, 255, 255, 0.09);
+--ba-border-strong: rgba(255, 255, 255, 0.16);
+--ba-text: #FAFAFA;  --ba-text-secondary: #C8C8CE;  --ba-text-muted: #8F8F98;
+--ba-brand: #FF9F1C;          /* fills, focus, dots */
+--ba-brand-text: #FFB23F;     /* links and orange text */
+--ba-lettuce: #7BC74D;  --ba-tomato: #FF6B5E;  --ba-cheese: #FFC531;
+--ba-accent-grad: linear-gradient(100deg, #FF7A1A, #FFB23F 50%, #FFD34D);
+--ba-ok: #5BD08A;  --ba-err: #FF7A70;
+--ba-code-bg: #0C0C0E;
+
+/* product windows: always dark (light theme / dark theme) */
+--ba-win-bg: #0E0E11 / #0C0C0E;  --ba-win-bar: #141417 / #131316;
+--ba-win-border: rgba(255, 255, 255, 0.10);
+--ba-win-text: #ECECEF;  --ba-win-muted: #8F8F98;
+```
+
+Translucent overlays use `rgba(16,16,24,…)` in light and
+`rgba(255,255,255,…)` in dark. Never a brown-tinted rgba.
+
+Rules:
+
+- Orange text always uses `--ba-brand-text`. `--ba-brand` is for fills,
+  focus rings, dots and the primary button (dark text `#0A0A0C` on it,
+  9:1).
+- Product windows (route explorer, terminal, code panels on the homepage)
+  stay dark in both themes. Docs code blocks follow the theme.
+- Hierarchy comes from the three text tokens. Burger colors mark meaning
+  (lifecycle stage kinds, illustration layers), never body text.
+- Selection: brand at 30% alpha.
+- No purple or blue gradients, no neon. One warm ambient glow behind the
+  hero illustration only.
+- Code windows hide their scrollbars (`scrollbar-width: none`); content
+  is sized to fit, and the route explorer has a fixed size for every file.
+
+## 4. Surfaces
+
+- One material: `.ba-glass` = `background: color-mix(in srgb, var(--ba-card) 72%, transparent)`, `backdrop-filter: blur(14px) saturate(1.2)`, 1px `--ba-border`, `inset 0 1px 0 rgba(255,255,255,.04)`. Used on the navbar when scrolled, chips and secondary buttons.
+- Radii: pills for actions; 14px for windows and cards; 10px for docs code blocks; 8px for inline chips.
+- Shadow (windows): dark `0 30px 80px -20px rgba(0,0,0,.7)`; light `0 1px 2px rgba(16,16,24,.06), 0 24px 60px -24px rgba(16,16,24,.25)`.
+- Grain: an SVG noise layer at 0.05 opacity over the homepage hero only.
+- Ambient light: one radial `rgba(255,166,43,.10)` ellipse behind the hero
+  window, never "the visual".
+
+## 5. Buttons
+
+- Primary: pill, 44px high, padding 0 22px, 15px/600, `--ba-brand` fill,
+  `#0A0A0C` text, `inset 0 1px 0 rgba(255,255,255,.35)`. Hover: lift 1px,
+  brightness 1.05, shine sweep (`linear-gradient(115deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%)`, translateX -130% → 130%, 650ms).
+- Secondary: pill, same size, `.ba-glass`, `--ba-text`.
+- Install pill: mono 14px, `$` in `--ba-brand-text`, copy button inside
+  (32px circle), "Copied" state for 1.6s.
+- Focus: 2px `--ba-brand` outline, 3px offset, always visible.
+
+## 6. Homepage
+
+Order, one idea per section:
+
+1. **Hero.** Two columns on desktop. Left: chip (mascot, version,
+   "AI-native public beta"), H1 "AI writes the code. / You can *read it.*",
+   lede, install pill, "Read the docs" and "GitHub" (with the real star
+   count). Right: the exploded burger illustration. Stacked on mobile.
+2. **Runtime strip.** "One app, five runtimes", then mono labels: Bun, Node.js, Cloudflare Workers, Deno,
+   Vercel. Text only, no logos.
+3. **Folders become endpoints.** The route explorer, fixed size
+   (27rem high on desktop), auto-cycling until clicked.
+4. **Request lifecycle.** Horizontal rail of the real stages. A dot travels
+   the rail while the section is in view; each stage lights up and its one-line
+   purpose shows below. Toggle "valid request / invalid request" sends the
+   dot down the `onError` branch to a 422.
+5. **Types from your schema.** `schema.ts` and `route.ts` side by side.
+   Hovering a field highlights the same field in both files. Response
+   panel toggles between the real 200 and the real 422 body.
+6. **Built for AI. Easy to review.** The real tree of a new project
+   with the agent files highlighted, the six local MCP tools, and the docs
+   MCP command.
+7. **In the box.** Asymmetric bento (7/5, 5/7 on a 12-column grid): OpenAPI
+   and docs UI, WebSocket, plugins and providers, hooks from the ecosystem,
+   pages, deploy targets.
+8. **CLI.** Terminal with tabs (`create`, `dev`, `doctor`, `generate`),
+   typed real output.
+9. **Final call to action.** Mascot, "Start with one folder.", install pill,
+   docs button. Then the footer.
+
+Section rhythm: padding `clamp(5rem, 10vw, 8.5rem)` top and bottom,
+container 76rem, gutters 20px mobile / 32px tablet / 48px desktop. Sections
+alternate `--ba-bg` and `--ba-bg-secondary` with a 1px `--ba-border` hairline
+between them.
+
+
+## 7. Motion
+
+Default easing `cubic-bezier(0.16, 1, 0.3, 1)`; state changes
+`cubic-bezier(0.4, 0, 0.2, 1)`.
+
+Hero entrance (CSS keyframes, rest state is visible if animation fails):
+
+| Element | Delay | Duration | From → to |
+|---|---|---|---|
+| Chip | 0.10s | 0.9s | scale .9, opacity 0 → rest |
+| H1 line 1 | 0.25s | 1.0s | translateY 100% inside overflow hidden → 0 |
+| H1 line 2 | 0.40s | 1.0s | same |
+| Accent word | 0.55s | 1.2s | blur 6px, opacity .4 → sharp |
+| Lede | 0.60s | 1.0s | translateY 14px, opacity 0 → rest |
+| Actions | 0.75s | 0.9s | translateY 16px, opacity 0 → rest |
+| Burger illustration | 0.30s | 1.4s total | layers drop in, then spread apart with labels; hover highlights a layer |
+
+Everything is done by 2.1s. Scroll reveals: once, 15% in view, y 24px,
+0.7s, 0.08s stagger. Hovers 150 to 250ms. The lifecycle dot and the
+terminal typing only run while their section is in view.
+
+Not animated: backgrounds, the grain, docs navigation, sidebar, TOC.
+`prefers-reduced-motion: reduce`: every entrance shows its final state, the
+burger shows spread apart and still, the
+lifecycle shows all stages lit with no travel, the terminal shows full
+output at once.
+
+## 8. Docs theme
+
+- Navbar: 60px, glass once scrolled, logo 28px, links 14.5px/500.
+- Sidebar: 14.5px, category labels 600, items 450, active item has a 2px
+  brand bar on the left and `--ba-brand-text` text on a 8% brand tint.
+- Breadcrumbs: 13px, muted, last item in text color (no pill).
+- TOC: 13.5px, hairline left border, active item in brand text with a 2px
+  bar.
+- Code blocks: radius 10px, 1px border, title bar in mono 12.5px, copy
+  button visible on hover and on touch. Custom Prism themes built from the
+  tokens.
+- Inline code: 0.875em, padding 0.15em 0.4em, radius 6px, tinted background,
+  no border.
+- Tables: full width, 14.5px, header row in `--ba-bg-secondary`, hairline
+  rows, horizontal scroll on small screens.
+- Admonitions: 3px left bar in the type color, tinted background, title in
+  12.5px uppercase mono.
+- Pagination: two cards with label and title, hover border in brand.
+
+## 9. Responsive
+
+| Element | < 640px | ≥ 768px | ≥ 1024px |
+|---|---|---|---|
+| Hero H1 | 2.6rem, balanced lines | 4rem | up to 4.4rem, one sentence per line |
+| Hero illustration | below the text | below the text | right column |
+| Hero actions | install pill full width, buttons in a row | row | row |
+| Route explorer | file list as horizontal tabs above code, response below | tree left, code right, response below | tree, code, response in three columns |
+| Lifecycle rail | vertical list | horizontal | horizontal |
+| Bento | 1 column | 2 columns | 12-column asymmetric |
+| Terminal | tabs scroll horizontally, 12.5px | 13.5px | 14px |
+
+No horizontal scroll at 375px. Tap targets at least 44px.
+
+## 10. Do not
+
+- No fake testimonials, logos, usage numbers or star counts other than the
+  real GitHub count.
+- No benchmark numbers, no comparisons with other frameworks.
+- No emoji as icons (the mascot image is the brand mark, not an emoji).
+- No new UI libraries for one effect.
