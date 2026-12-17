@@ -1,6 +1,6 @@
 # BurgerAPI website design system
 
-Version 3.0. The source of truth for the homepage, the docs theme and the
+Version 3.1. The source of truth for the homepage, the docs theme and the
 blog. Tokens live in `src/css/custom.css`; Tailwind maps to the same CSS
 variables in `tailwind.config.ts`.
 
@@ -13,28 +13,39 @@ person with little experience can review the result. The site must say
 this in a few seconds and then let people read long technical pages
 without effort.
 
-- Mood: warm, bright, playful brand, precise product.
+- Mood: clean neutral surfaces, a bright orange brand, playful logo, precise product.
 - Signature visuals:
-  - **Exploded burger** (hero). Each layer is one file of a route folder
-    (`route.ts`, `schema.ts`, `openapi.ts`, `hooks.ts`, `config.ts`, and the
-    folder itself as the bottom bun). The top bun carries the mascot face.
-  - **Folders become endpoints** (route explorer). A real project tree.
-    Click a file and see its code and the live response. Every value on
-    screen comes from a real run (see `CONTENT-AUDIT.md`).
+  - **Burger diagram** (hero). The real logo (`static/img/burger-logo.svg`),
+    kept whole, never exploded. The layers drop in and assemble, then the
+    logo floats gently. Leader lines label each layer: the top and bottom
+    buns are **Bun** (the runtime, cut in half), and the filling is
+    **BurgerAPI**, grouped by an orange bracket: Validation (lettuce),
+    OpenAPI docs (tomato), Lifecycle hooks (cheese), File routing (patty).
+    Hovering a label dims the other layers. Labels name features, not files.
+  - **Folders become endpoints** (route explorer). A real project tree with
+    three parts on the right: **Your prompt** (typed at 32ms per character
+    with an orange caret), an agent status line ("Writing" then "Wrote"),
+    and a separate **Live response** panel. A demo cursor (orange arrow with
+    a "You" tag, so it never looks like the system cursor) clicks a file,
+    then Send. Once a visitor clicks a file, the demo cursor goes away.
+    Every value on screen comes from a real run (see `CONTENT-AUDIT.md`).
+    The window has a fixed size; every response, including the long 422,
+    must fit without scrolling.
 - Two priorities:
   - Homepage: expressive and memorable, with large type, one strong product
     visual, and choreographed motion.
   - Docs: calm, fast and readable, with almost no motion.
 - The mascot (`static/img/logo.png`) gives personality. The UI gives trust.
-  The mascot image appears in the navbar, the hero chip, the final call to
-  action and the footer. It is never cropped or recolored. The hero
-  illustration is a separate drawing in the same palette.
+  The mascot image appears in the navbar, the hero chip and the footer. The
+  final call to action uses the SVG logo at 176px. Never crop or recolor
+  either.
 
 ## 1. Stack
 
 Docusaurus 3 (classic preset), React 19, Tailwind 3 (preflight off, scoped to
 `#__docusaurus`), `framer-motion` for interactive motion, CSS keyframes for
-entrances, `lucide-react` icons. No other UI libraries.
+entrances, `lucide-react` icons, `simple-icons` for the runtime brand
+marks. No other UI libraries.
 
 ## 2. Fonts
 
@@ -68,50 +79,53 @@ Docs: body 16.5px / 1.7, `h1` 2.5rem / 700 / -0.03em, `h2` 1.6rem / 650,
 
 ## 3. Color tokens
 
-Warm neutrals from the bun, a bright orange brand, and the burger colors
-(lettuce, tomato, cheese) as supporting accents. Green and red also mark
-HTTP status (2xx and 4xx).
+Neutral surfaces (pure white in light, charcoal in dark, no warm or brown
+tint), a bright orange brand, and the burger colors (lettuce, tomato,
+cheese) as supporting accents. Green and red also mark HTTP status (2xx and
+4xx).
 
 ```css
-/* dark (default) */
---ba-bg: #0E0A06;          /* page */
---ba-bg-secondary: #160F09; /* alternate band, footer */
---ba-card: #1C140D;        /* cards, windows */
---ba-card-elevated: #241A11;
---ba-border: rgba(255, 236, 214, 0.09);
---ba-border-strong: rgba(255, 236, 214, 0.16);
---ba-text: #F6F2EB;        /* 17.7:1 on bg */
---ba-text-secondary: #CFC7BB; /* 11.8:1 */
---ba-text-muted: #9C9387;  /* 6.5:1 */
---ba-brand: #FF9F1C;       /* fills, focus, dots */
---ba-brand-text: #FFB23F;  /* links and orange text */
+/* light (:root) */
+--ba-bg: #FFFFFF;
+--ba-bg-secondary: #F7F7F8;   /* alternate band, footer */
+--ba-card: #FFFFFF;  --ba-card-elevated: #FFFFFF;
+--ba-border: rgba(16, 16, 24, 0.10);
+--ba-border-strong: rgba(16, 16, 24, 0.18);
+--ba-text: #0A0A0C;  --ba-text-secondary: #3F3F46;  --ba-text-muted: #64646D;
+--ba-brand: #FF9F1C;          /* fills only, never text */
+--ba-brand-text: #C2410C;     /* links and orange text */
+--ba-lettuce: #4E9A2F;  --ba-tomato: #D63B30;  --ba-cheese: #C98A00;
+--ba-accent-grad: linear-gradient(100deg, #E8590C, #FF9F1C 55%, #E0A100);
+--ba-ok: #1F7A45;  --ba-err: #C2352B;
+--ba-code-bg: #FFFFFF;
+
+/* dark */
+--ba-bg: #09090B;
+--ba-bg-secondary: #0F0F12;
+--ba-card: #141417;  --ba-card-elevated: #1B1B1F;
+--ba-border: rgba(255, 255, 255, 0.09);
+--ba-border-strong: rgba(255, 255, 255, 0.16);
+--ba-text: #FAFAFA;  --ba-text-secondary: #C8C8CE;  --ba-text-muted: #8F8F98;
+--ba-brand: #FF9F1C;          /* fills, focus, dots */
+--ba-brand-text: #FFB23F;     /* links and orange text */
 --ba-lettuce: #7BC74D;  --ba-tomato: #FF6B5E;  --ba-cheese: #FFC531;
 --ba-accent-grad: linear-gradient(100deg, #FF7A1A, #FFB23F 50%, #FFD34D);
 --ba-ok: #5BD08A;  --ba-err: #FF7A70;
---ba-code-bg: #100E0B;
+--ba-code-bg: #0C0C0E;
 
-/* light */
---ba-bg: #FFF8EE;          /* warm bun paper, not white */
---ba-bg-secondary: #FCEFDC;
---ba-card: #FFFFFF;
---ba-card-elevated: #FFFDF9;
---ba-border: rgba(60, 40, 20, 0.10);
---ba-border-strong: rgba(60, 40, 20, 0.18);
---ba-text: #1D1812;        /* 16.6:1 */
---ba-text-secondary: #4B4238; /* 9.3:1 */
---ba-text-muted: #6E6458;  /* 5.5:1 */
---ba-brand: #FF9F1C;       /* fills only, never text */
---ba-lettuce: #4E9A2F;  --ba-tomato: #D63B30;  --ba-cheese: #C98A00;
---ba-accent-grad: linear-gradient(100deg, #E8590C, #FF9F1C 55%, #E0A100);
---ba-brand-text: #A84B06;  /* links and orange text, 5.4:1 */
---ba-ok: #1F7A45;  --ba-err: #C2352B;
---ba-code-bg: #FFFFFF;
+/* product windows: always dark (light theme / dark theme) */
+--ba-win-bg: #0E0E11 / #0C0C0E;  --ba-win-bar: #141417 / #131316;
+--ba-win-border: rgba(255, 255, 255, 0.10);
+--ba-win-text: #ECECEF;  --ba-win-muted: #8F8F98;
 ```
+
+Translucent overlays use `rgba(16,16,24,…)` in light and
+`rgba(255,255,255,…)` in dark. Never a brown-tinted rgba.
 
 Rules:
 
 - Orange text always uses `--ba-brand-text`. `--ba-brand` is for fills,
-  focus rings, dots and the primary button (dark text `#1D1812` on it,
+  focus rings, dots and the primary button (dark text `#0A0A0C` on it,
   9:1).
 - Product windows (route explorer, terminal, code panels on the homepage)
   stay dark in both themes. Docs code blocks follow the theme.
@@ -127,7 +141,7 @@ Rules:
 
 - One material: `.ba-glass` = `background: color-mix(in srgb, var(--ba-card) 72%, transparent)`, `backdrop-filter: blur(14px) saturate(1.2)`, 1px `--ba-border`, `inset 0 1px 0 rgba(255,255,255,.04)`. Used on the navbar when scrolled, chips and secondary buttons.
 - Radii: pills for actions; 14px for windows and cards; 10px for docs code blocks; 8px for inline chips.
-- Shadow (windows): dark `0 30px 80px -20px rgba(0,0,0,.7)`; light `0 1px 2px rgba(60,40,20,.06), 0 24px 60px -24px rgba(60,40,20,.25)`.
+- Shadow (windows): dark `0 30px 80px -20px rgba(0,0,0,.7)`; light `0 1px 2px rgba(16,16,24,.06), 0 24px 60px -24px rgba(16,16,24,.25)`.
 - Grain: an SVG noise layer at 0.05 opacity over the homepage hero only.
 - Ambient light: one radial `rgba(255,166,43,.10)` ellipse behind the hero
   window, never "the visual".
@@ -135,7 +149,7 @@ Rules:
 ## 5. Buttons
 
 - Primary: pill, 44px high, padding 0 22px, 15px/600, `--ba-brand` fill,
-  `#1D1812` text, `inset 0 1px 0 rgba(255,255,255,.35)`. Hover: lift 1px,
+  `#0A0A0C` text, `inset 0 1px 0 rgba(255,255,255,.35)`. Hover: lift 1px,
   brightness 1.05, shine sweep (`linear-gradient(115deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%)`, translateX -130% → 130%, 650ms).
 - Secondary: pill, same size, `.ba-glass`, `--ba-text`.
 - Install pill: mono 14px, `$` in `--ba-brand-text`, copy button inside
