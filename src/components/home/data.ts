@@ -1,5 +1,5 @@
 // Every code sample and response on the homepage. Each one was run against
-// burger-api 1.0.0-beta.7 (see CONTENT-AUDIT.md). Keep them real: if you
+// burger-api 1.0.0-beta.8 (see CONTENT-AUDIT.md). Keep them real: if you
 // change a sample, run it again and paste the actual output.
 
 export const INSTALL_COMMAND = "bunx @burger-api/cli create my-api";

@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight, Boxes, FileJson, Gauge, Plug, Radio, Rocket }
 import { Code } from "./Code";
 import { Reveal, SectionHead } from "./Reveal";
 
-// Snippets typechecked against burger-api 1.0.0-beta.7 (CONTENT-AUDIT.md).
+// Snippets typechecked against burger-api 1.0.0-beta.8 (CONTENT-AUDIT.md).
 const OPENAPI_SNIPPET = `"/api/users/{id}": {
   "patch": {
     "parameters": [{ "name": "id", "in": "path",
