@@ -32,7 +32,7 @@ burger-api build --target=cloudflare    # also creates wrangler.toml if you have
 
 For Cloudflare, Deno and Vercel, the build also creates the platform's config file (`wrangler.toml`, `deno.json` or `vercel.json`) when you do not have one. It never overwrites yours.
 
-If your app has pages, the Bun and Node builds put the page files next to `app.js`. Deploy the whole `.build/bundle/` folder.
+The Bun and Node builds are one self-contained file, `app.js`, with your pages and assets inside. Copy that file and run it. On Node, dynamic `[param]` pages need Bun, so the build warns you if you have them.
 
 See the [Deployment](/docs/deployment/bun) guides for each platform, and [Compatibility](/docs/compatibility) for what each target supports.
 
