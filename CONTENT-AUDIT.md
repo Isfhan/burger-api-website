@@ -7,6 +7,10 @@ how. Checked against `burger-api` main (burger-api 1.0.0-beta.7, CLI
 "Ran it" means the claim was tested in a scratch project with the published
 npm packages (`burger-api@1.0.0-beta.7`, `@burger-api/cli@latest`).
 
+December 20, 2026: the homepage samples (file explorer, OpenAPI, WebSocket)
+were run again against `burger-api@1.0.0-beta.8` from npm. They typecheck with
+`tsc --strict`, and every response matches the page exactly.
+
 ## Framework
 
 | Claim | Source of verification | Status |
@@ -16,7 +20,7 @@ npm packages (`burger-api@1.0.0-beta.7`, `@burger-api/cli@latest`).
 | `[id]` folders are dynamic segments, read from `ctx.validated.params` when a schema exists | Ran it: `GET /api/users/<uuid>` returned the id | Verified |
 | `[...]` wildcard folders and `(group)` folders | `docs/routing/*` pages; `examples/wildcard-routes`, `examples/routing` | Verified |
 | `schema.ts` exports one schema per method; slots `params`, `query`, `body`, `form`, `headers`, `response` | `src/types/inference.ts`; burger-api CHANGELOG beta.4 (`form`) | Verified |
-| `defineRoute(schema, (ctx) => ...)` types `ctx.validated.*` from the schema | `src/router/define.ts`; homepage example typechecked with `tsc --strict` against beta.7 | Verified |
+| `defineRoute(schema, (ctx) => ...)` types `ctx.validated.*` from the schema | `src/router/define.ts`; homepage example typechecked with `tsc --strict` against beta.8 | Verified |
 | Zod 4 and any Standard Schema library | `AGENTS.md` (Zod ^4 / Standard Schema); `src/validation/validator.ts` | Verified |
 | Invalid input returns `422` with `application/problem+json` (RFC 9457), errors grouped by slot | Ran it: `PATCH /api/users/42 {"name":"A"}` returned the exact body shown on the homepage | Verified |
 | Lifecycle order: `onRequest`, then `transform` → validation → `beforeRoute` → handler → response validation → `afterRoute` → `mapResponse`; a throw goes to `onError` | `src/lifecycle/executor.ts` (lines 81-82 comment and the code that follows); `onRequest` runs before routing (`docs/hooks/system.md`) | Verified |
@@ -32,7 +36,7 @@ npm packages (`burger-api@1.0.0-beta.7`, `@burger-api/cli@latest`).
 | `serve()` returns the port; `serve(0)` picks a free one | burger-api CHANGELOG beta.5 | Verified |
 | Hooks and validators are compiled into one function per route at startup when the runtime allows it | `src/lifecycle/jit.ts` (falls back to an interpreter on runtimes without `new Function`, such as Workers) | Verified (worded with the fallback) |
 | MIT license | `LICENSE` in the repo | Verified |
-| Public beta | burger-api 1.0.0-beta.7 on npm; beta blog post | Verified |
+| Public beta | burger-api 1.0.0-beta.8 on npm; beta blog post | Verified |
 
 ## CLI
 
