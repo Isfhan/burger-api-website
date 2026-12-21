@@ -194,6 +194,13 @@ burger-api doctor
 
 Hooks and plugins you added with `burger-api add` are copies in your project, so updating does not change them. `burger-api doctor` tells you which ones to refresh and prints the command.
 
+### December 22: CLI 1.0.0-beta.10
+
+- New routes from `burger-api generate route` follow your app's auth. Before, they were public by default. To make a route public, turn on the `auth: false` line in its `config.ts`.
+- `burger-api doctor` now catches a `middleware`, `use` or `webhook` file. Before, it passed a project that could not start. Its report is also clearer.
+- `burger-api build` says what your bundle holds. An app with pages is one file, so you no longer need to deploy the whole folder.
+- `burger-api list` shows a short, complete description for every hook and plugin.
+
 ### December 19: burger-api 1.0.0-beta.8
 
 - Faster requests. Routing, JSON body validation, 404 responses and the Bun server all do less work per request. Apps without WebSocket routes no longer pay for WebSocket support on every request.

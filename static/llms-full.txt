@@ -6691,6 +6691,8 @@ It follows your project language: pass `--lang js`, or the CLI detects a JavaScr
 
 Creates a route directory under the configured `apiDir` (default `src/api`) with convention files: `route`, `schema`, `openapi`, `hooks`, and `config`.
 
+A new route follows your app's auth. To make it public, turn on the `auth: false` line in its `config.ts`.
+
 **Options:**
 
 - `-l, --lang <lang>`: `ts` or `js` (detected from `jsconfig.json`)
@@ -6904,7 +6906,7 @@ burger-api build --target=cloudflare    # also creates wrangler.toml if you have
 
 For Cloudflare, Deno and Vercel, the build also creates the platform's config file (`wrangler.toml`, `deno.json` or `vercel.json`) when you do not have one. It never overwrites yours.
 
-If your app has pages, the Bun and Node builds put the page files next to `app.js`. Deploy the whole `.build/bundle/` folder.
+The Bun and Node builds are one self-contained file, `app.js`, with your pages and assets inside. Copy that file and run it. On Node, dynamic `[param]` pages need Bun, so the build warns you if you have them.
 
 See the [Deployment](https://burger-api.com/docs/deployment/bun) guides for each platform, and [Compatibility](https://burger-api.com/docs/compatibility) for what each target supports.
 
