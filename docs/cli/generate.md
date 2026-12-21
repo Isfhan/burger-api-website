@@ -12,6 +12,8 @@ It follows your project language: pass `--lang js`, or the CLI detects a JavaScr
 
 Creates a route directory under the configured `apiDir` (default `src/api`) with convention files: `route`, `schema`, `openapi`, `hooks`, and `config`.
 
+A new route follows your app's auth. To make it public, turn on the `auth: false` line in its `config.ts`.
+
 **Options:**
 
 - `-l, --lang <lang>`: `ts` or `js` (detected from `jsconfig.json`)
