@@ -24,8 +24,20 @@ Options:
 - `--target <target>`: the operating system and CPU to build for.
 - `--no-minify`: build without minifying the code.
 - `--no-bytecode`: build without bytecode (the app starts more slowly).
+- `--trim`: leave out the parts of Bun your app does not use, for a smaller file. Needs Bun 1.5.
+- `--aot`: compile your app to machine code. Experimental. Needs Bun 1.5.
 
-`burger-api build --compile` does the same thing.
+## Make the file smaller
+
+Use both options for the smallest file:
+
+```bash
+burger-api build:exec --aot --trim
+```
+
+`--aot` checks your types first, so a type error stops the build. It builds only for the system you are on, so you cannot use it with `--target` for another one. Test the executable before you deploy it.
+
+`burger-api build --compile` does the same thing as `build:exec`.
 
 ## Related
 
