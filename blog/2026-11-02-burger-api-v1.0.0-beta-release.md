@@ -194,6 +194,12 @@ burger-api doctor
 
 Hooks and plugins you added with `burger-api add` are copies in your project, so updating does not change them. `burger-api doctor` tells you which ones to refresh and prints the command.
 
+### December 24: CLI 1.0.0-beta.11
+
+- Smaller executables. Add `--trim` to `burger-api build:exec` or `burger-api build --compile` to leave out the parts of Bun your app does not use. Needs Bun 1.5.
+- New experimental `--aot` option. It compiles your app to machine code, for an even smaller file that uses less memory. Needs Bun 1.5.
+- The standalone CLI files now include Bun 1.5.0, with its security fixes.
+
 ### December 22: CLI 1.0.0-beta.10
 
 - New routes from `burger-api generate route` follow your app's auth. Before, they were public by default. To make a route public, turn on the `auth: false` line in its `config.ts`.

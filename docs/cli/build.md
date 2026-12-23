@@ -48,6 +48,8 @@ When you build for Node, Cloudflare, Deno or Vercel, the CLI warns about files t
 - `--sourcemap <type>`: `inline`, `linked` or `none` (Bun and Node).
 - `--compile`: build a standalone executable instead. See [Build Exec](/docs/cli/build-exec).
 - `--no-bytecode`: build the executable without bytecode (`--compile` only).
+- `--trim`: make the executable smaller (`--compile` only, needs Bun 1.5).
+- `--aot`: compile to machine code, experimental (`--compile` only, needs Bun 1.5).
 - `--no-bun-check`: skip the Bun-only code warning.
 
 ## Related
