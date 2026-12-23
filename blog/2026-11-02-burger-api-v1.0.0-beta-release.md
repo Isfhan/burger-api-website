@@ -194,6 +194,11 @@ burger-api doctor
 
 Hooks and plugins you added with `burger-api add` are copies in your project, so updating does not change them. `burger-api doctor` tells you which ones to refresh and prints the command.
 
+### December 24: burger-api 1.0.0-beta.9
+
+- Faster compiled apps. If you build with `--aot`, your app handles requests faster. Update and build again.
+- No API changes, and nothing changes for other builds.
+
 ### December 24: CLI 1.0.0-beta.11
 
 - Smaller executables. Add `--trim` to `burger-api build:exec` or `burger-api build --compile` to leave out the parts of Bun your app does not use. Needs Bun 1.5.
