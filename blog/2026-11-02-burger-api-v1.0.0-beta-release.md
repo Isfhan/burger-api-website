@@ -194,6 +194,11 @@ burger-api doctor
 
 Hooks and plugins you added with `burger-api add` are copies in your project, so updating does not change them. `burger-api doctor` tells you which ones to refresh and prints the command.
 
+### December 26: burger-api 1.0.0-beta.11
+
+- Fixed: streams from `sse()` that sent nothing for about 12 seconds were closed. They now stay open.
+- Fixed: the webhook signature hook and the idempotency plugin failed the type check in new projects. If you added one, get the fixed copy with `burger-api add <name> --force`.
+
 ### December 26: burger-api 1.0.0-beta.10, CLI 1.0.0-beta.12, node-server 0.2.0
 
 - Faster routing, faster hooks and a faster start, on every runtime.

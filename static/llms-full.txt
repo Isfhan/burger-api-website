@@ -1482,10 +1482,12 @@ After a lost connection, the browser sends the last id back. Read it from `lastE
 
 ## Quiet streams
 
-Bun closes a connection that sends nothing for about 10 seconds. `sse()` prevents that by sending a small comment, called a heartbeat. In `burger-api` 1.0.0-beta.10 the heartbeat is too slow by default, so set it yourself if your stream can be quiet that long:
+Bun closes a connection that sends nothing for about 10 seconds. `sse()` prevents that by sending a small comment, called a heartbeat, every 8 seconds. Browsers ignore it.
+
+Change it with `heartbeat`, in seconds, if something in front of your app closes quiet connections sooner:
 
 ```ts
-return sse(ctx, source, { heartbeat: 8 }); // seconds
+return sse(ctx, source, { heartbeat: 4 });
 ```
 
 ## Good to know
