@@ -194,6 +194,11 @@ burger-api doctor
 
 Hooks and plugins you added with `burger-api add` are copies in your project, so updating does not change them. `burger-api doctor` tells you which ones to refresh and prints the command.
 
+### December 26: burger-api 1.0.0-beta.13
+
+- Fixed: `ctx.params` could be empty in a route when its code was on one line with a URL in it. Minified builds could hit this. Please update.
+- Removed the `jit` option, which did nothing, and the `engine` option. If you set one of them in `new Burger({ ... })`, delete that line.
+
 ### December 26: burger-api 1.0.0-beta.12, CLI 1.0.0-beta.14, MCP server 0.1.1
 
 - New: [OneType](/docs/core/onetype), a typed client for your frontend. Your editor knows every path, body and response of your API, and shows an error when a name is wrong. Start with `burger-api generate client`.
