@@ -1,6 +1,6 @@
 # BurgerAPI: the AI-native API framework for Bun
 
-> BurgerAPI is an AI-native, Bun-first API framework. Each route is a folder, and each file in it has one job. It has file-based routing, six lifecycle hooks, plugins, providers, Standard Schema (Zod) validation, automatic OpenAPI docs, a typed frontend client (OneType), streaming (SSE), WebSocket and test helpers. It ships as two packages, `burger-api` (`1.0.0-beta.12`) and `@burger-api/cli` (`1.0.0-beta.14`) (public beta; feedback welcome at GitHub issues). TypeScript and JavaScript are both first-class, and the same app runs on Bun, Node, Cloudflare Workers, Deno, and Vercel. Every docs page is also available as Markdown: add `.md` to its URL. Installed projects carry version-matched docs in `node_modules/burger-api/dist/docs/`.
+> BurgerAPI is an AI-native, Bun-first API framework. Each route is a folder, and each file in it has one job. It has file-based routing, six lifecycle hooks, plugins, providers, Standard Schema (Zod) validation, automatic OpenAPI docs, a typed frontend client (OneType), streaming (SSE), WebSocket and test helpers. It ships as two packages, `burger-api` (`1.0.0-beta.13`) and `@burger-api/cli` (`1.0.0-beta.14`) (public beta; feedback welcome at GitHub issues). TypeScript and JavaScript are both first-class, and the same app runs on Bun, Node, Cloudflare Workers, Deno, and Vercel. Every docs page is also available as Markdown: add `.md` to its URL. Installed projects carry version-matched docs in `node_modules/burger-api/dist/docs/`.
 
 ## Table of Contents
 
