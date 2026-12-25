@@ -17,8 +17,9 @@ url: 'https://burger-api.com/docs/'
 - **Validation:** define schemas in `schema.ts` and read typed data from `ctx.validated`.
 - **Hooks:** run code at each step of a request, for example to log or check auth.
 - **Plugins and providers:** add features in `src/plugins.ts` and shared services in `src/providers.ts`.
+- **Typed client:** call your API from your frontend with [OneType](https://burger-api.com/docs/core/onetype). Your editor knows every path and reply.
 - **OpenAPI:** API docs generated from your routes, served at `/docs`.
-- **WebSocket:** real-time routes under `src/websocket/`.
+- **WebSocket and streaming:** real-time routes under `src/websocket/`, and [`sse()`](https://burger-api.com/docs/core/streaming) for AI replies and live updates.
 - **Deploy anywhere:** `burger-api build --target=bun|node|cloudflare|deno|vercel`.
 
 ### Getting started

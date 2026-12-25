@@ -4,7 +4,7 @@ sidebar_label: Generate Command
 
 # Generate Command
 
-`burger-api generate <type> <name>` (alias `g`) scaffolds route directories, WebSocket route directories, and local hook/plugin stubs. Run it from your project root.
+`burger-api generate <type> <name>` (alias `g`) creates files for you: a route, a WebSocket route, a hook, a plugin, or the types for the typed client. Run it from your project root.
 
 It follows your project language: pass `--lang js`, or the CLI detects a JavaScript project from `jsconfig.json`. Otherwise it generates `.ts` files.
 
@@ -73,6 +73,14 @@ burger-api generate plugin audit-log
 ```
 
 The same ecosystem warning as `generate hook` applies.
+
+## `burger-api generate client`
+
+Creates `src/client.gen.ts`, the API types for [OneType](/docs/core/onetype), the typed client. After that, `burger-api dev` keeps the file up to date.
+
+```bash
+burger-api generate client
+```
 
 ## Related
 

@@ -194,6 +194,13 @@ burger-api doctor
 
 Hooks and plugins you added with `burger-api add` are copies in your project, so updating does not change them. `burger-api doctor` tells you which ones to refresh and prints the command.
 
+### December 26: burger-api 1.0.0-beta.12, CLI 1.0.0-beta.14, MCP server 0.1.1
+
+- New: [OneType](/docs/core/onetype), a typed client for your frontend. Your editor knows every path, body and response of your API, and shows an error when a name is wrong. Start with `burger-api generate client`.
+- New projects and `burger-api generate route` add a `response` schema to the starter route, so its reply is typed too.
+- The agent skill, `AGENTS.md` and the MCP server now tell your coding agent about the typed client, streaming and test helpers.
+- Fixed: some agents could not load the burger-api skill. To update it, run `burger-api skills install burger-api --force`.
+
 ### December 26: burger-api 1.0.0-beta.11
 
 - Fixed: streams from `sse()` that sent nothing for about 12 seconds were closed. They now stay open.

@@ -1,6 +1,6 @@
 # BurgerAPI: the AI-native API framework for Bun
 
-> BurgerAPI is an AI-native, Bun-first, WinterCG-compatible API framework with file-based routing, six lifecycle hooks, plugins, providers, Standard Schema (Zod) validation, automatic OpenAPI generation, shared `BurgerContext`, and WebSocket support. It ships as two packages, `burger-api` (`1.0.0-beta.11`) and `@burger-api/cli` (`1.0.0-beta.12`) (public beta; feedback welcome at GitHub issues). TypeScript and JavaScript are both first-class, and the same app runs on Bun, Node, Cloudflare Workers, Deno, and Vercel. Every docs page is also available as Markdown: add `.md` to its URL. Installed projects carry version-matched docs in `node_modules/burger-api/dist/docs/`.
+> BurgerAPI is an AI-native, Bun-first API framework. Each route is a folder, and each file in it has one job. It has file-based routing, six lifecycle hooks, plugins, providers, Standard Schema (Zod) validation, automatic OpenAPI docs, a typed frontend client (OneType), streaming (SSE), WebSocket and test helpers. It ships as two packages, `burger-api` (`1.0.0-beta.12`) and `@burger-api/cli` (`1.0.0-beta.14`) (public beta; feedback welcome at GitHub issues). TypeScript and JavaScript are both first-class, and the same app runs on Bun, Node, Cloudflare Workers, Deno, and Vercel. Every docs page is also available as Markdown: add `.md` to its URL. Installed projects carry version-matched docs in `node_modules/burger-api/dist/docs/`.
 
 ## Table of Contents
 
@@ -29,6 +29,7 @@
 - [Configuration](https://burger-api.com/docs/core/configuration.md): Settings live in a few files, each for one job:
 - [Response Types](https://burger-api.com/docs/core/response-types.md): Handlers return a standard Web Response.
 - [Streaming (SSE)](https://burger-api.com/docs/core/streaming.md): Use sse() to send a response piece by piece, such as an AI reply or live updates.
+- [OneType (typed client)](https://burger-api.com/docs/core/onetype.md): OneType calls your API from your frontend with full types.
 
 ### Routing
 
@@ -122,7 +123,7 @@
 
 - [CLI Installation](https://burger-api.com/docs/cli/installation.md): Install the Burger API CLI to create projects, add hooks and plugins, and build for production.
 - [Create Command](https://burger-api.com/docs/cli/create.md): burger-api create creates a new project and installs its dependencies.
-- [Generate Command](https://burger-api.com/docs/cli/generate.md): burger-api generate (alias g) scaffolds route directories, WebSocket route directories, and local hook/plugin stubs.
+- [Generate Command](https://burger-api.com/docs/cli/generate.md): burger-api generate (alias g) creates files for you: a route, a WebSocket route, a hook, a plugin, or the types for the typed client.
 - [Add Command](https://burger-api.com/docs/cli/add.md): burger-api add copies official hooks and plugins into your project.
 - [List Command](https://burger-api.com/docs/cli/list.md): burger-api list (alias ls) shows the official hooks and plugins with a short description of each.
 - [Skills Command](https://burger-api.com/docs/cli/skills.md): burger-api skills adds AI agent skills to your project.

@@ -13,7 +13,7 @@ BurgerAPI is AI-native: it is built so that you and your coding agent can work o
 
 ### AGENTS.md
 
-`burger-api create` writes an `AGENTS.md` file in the project root. It lists the commands, the project layout, the route convention files, and the rules to follow. Most coding agents read `AGENTS.md` before they start.
+`burger-api create` writes an `AGENTS.md` file in the project root. It lists the commands, the project layout, the files of a route, the built-in helpers (typed client, streaming, tests), and the rules to follow. Most coding agents read `AGENTS.md` before they start.
 
 ### An agent skill
 
@@ -57,6 +57,7 @@ For a whole-site view, use [llms.txt](https://burger-api.com/llms.txt) (a list o
 
 - **One file, one job.** `route.ts`, `schema.ts`, `hooks.ts`, `openapi.ts` and `config.ts` keep each concern in a predictable place. See [File-Based Routing](/docs/core-concepts/routing).
 - **Types from your schemas.** `defineRoute` types `ctx.validated` from `schema.ts`, so `bun run typecheck` catches mistakes early.
+- **Types in the frontend too.** With [OneType](/docs/core/onetype), a changed route shows up as a type error in the frontend, so the agent sees what else to fix.
 - **Clear startup errors.** A wrong setup fails when the app starts, with a message that says how to fix it.
 - **Machine-readable checks.** [`burger-api doctor --json`](/docs/cli/doctor) and [`burger-api inspect --json`](/docs/cli/inspect) print results an agent can parse.
 

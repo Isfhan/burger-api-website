@@ -40,6 +40,7 @@ Key each schema by status code (`200`) or status class (`2xx`). An exact code wi
 
 ## Related
 
+- [OneType: the Typed Client](/docs/core/onetype)
 - [Validation Configuration](/docs/validation/configuration)
 - [Schema Definition](/docs/validation/schema)
 - [Problem Details](/docs/validation/problem-details)

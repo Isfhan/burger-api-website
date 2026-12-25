@@ -42,7 +42,7 @@ burger-api create blog-api
 cd blog-api
 ```
 
-The `burger-api create` command scaffolds an entry file and a `burger.build.ts` that define your `apiDir` and route prefixes (plus `pageDir` when pages are enabled). We'll hook our blog API into that setup.
+The `burger-api create` command creates an entry file and a `burger.build.ts` that define your `apiDir` and route prefixes (plus `pageDir` when pages are enabled). We'll hook our blog API into that setup.
 
 For more details, see [Configuration](../core/configuration.md), [Server Options](../core/server-options.md), and the [CLI Tool](../getting-started/cli.md).
 
@@ -686,7 +686,7 @@ export const DELETE = defineRoute(DeleteSchema, (ctx) => {
 
 ## Step 9: Add Authentication with a Plugin
 
-The core framework is auth-agnostic. Authentication ships as plugins under `ecosystem/plugins/` and integrates with route `config.ts`. See [API Key Auth](/docs/ecosystem/api-key-auth).
+Login checks are not part of the core. You add them as plugins under `ecosystem/plugins/`, and each route sets its own rule in `config.ts`. See [API Key Auth](/docs/ecosystem/api-key-auth).
 
 Install the API key plugin:
 
@@ -705,7 +705,7 @@ export default (burger: PluginRegistrar) => {
 };
 ```
 
-With the plugin registered, every route requires a valid key unless its `config.ts` opts out. That includes the scaffold's `GET /api` route, which otherwise returns `401 Missing API key`. Keep the starter route public:
+With the plugin registered, every route requires a valid key unless its `config.ts` opts out. That includes the starter `GET /api` route, which otherwise returns `401 Missing API key`. Keep the starter route public:
 
 ```typescript title="src/api/config.ts"
 export default { auth: false };
