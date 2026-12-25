@@ -31,6 +31,7 @@ const sidebars: SidebarsConfig = {
         "core/configuration",
         "core/response-types",
         "core/streaming",
+        "core/onetype",
       ],
     },
     {

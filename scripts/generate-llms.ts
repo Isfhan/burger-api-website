@@ -307,7 +307,7 @@ const frameworkVersion = readConfigValue("frameworkVersion") || "unknown";
 const cliVersion = readConfigValue("cliVersion") || "unknown";
 
 const summary = [
-  `${projectName} is an AI-native, Bun-first, WinterCG-compatible API framework with file-based routing, six lifecycle hooks, plugins, providers, Standard Schema (Zod) validation, automatic OpenAPI generation, shared \`BurgerContext\`, and WebSocket support.`,
+  `${projectName} is an AI-native, Bun-first API framework. Each route is a folder, and each file in it has one job. It has file-based routing, six lifecycle hooks, plugins, providers, Standard Schema (Zod) validation, automatic OpenAPI docs, a typed frontend client (OneType), streaming (SSE), WebSocket and test helpers.`,
   `It ships as two packages, \`burger-api\` (\`${frameworkVersion}\`) and \`@burger-api/cli\` (\`${cliVersion}\`) (public beta; feedback welcome at GitHub issues).`,
   `TypeScript and JavaScript are both first-class, and the same app runs on Bun, Node, Cloudflare Workers, Deno, and Vercel.`,
   "Every docs page is also available as Markdown: add `.md` to its URL. Installed projects carry version-matched docs in `node_modules/burger-api/dist/docs/`.",

@@ -48,7 +48,7 @@ export async function GET(ctx: BurgerContext) {
 
 ## Type the service
 
-Add your services to `BurgerServices` in `src/types.ts`. The scaffold creates this file.
+Add your services to `BurgerServices` in `src/types.ts`. `burger-api create` makes this file for you.
 
 ```ts title="src/types.ts"
 import type { Database } from "./db";

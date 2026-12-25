@@ -17,8 +17,9 @@ url: 'https://burger-api.com/docs/'
 - **Validation:** define schemas in `schema.ts` and read typed data from `ctx.validated`.
 - **Hooks:** run code at each step of a request, for example to log or check auth.
 - **Plugins and providers:** add features in `src/plugins.ts` and shared services in `src/providers.ts`.
+- **Typed client:** call your API from your frontend with [OneType](https://burger-api.com/docs/core/onetype). Your editor knows every path and reply.
 - **OpenAPI:** API docs generated from your routes, served at `/docs`.
-- **WebSocket:** real-time routes under `src/websocket/`.
+- **WebSocket and streaming:** real-time routes under `src/websocket/`, and [`sse()`](https://burger-api.com/docs/core/streaming) for AI replies and live updates.
 - **Deploy anywhere:** `burger-api build --target=bun|node|cloudflare|deno|vercel`.
 
 ### Getting started
@@ -1166,7 +1167,7 @@ export async function GET(ctx: BurgerContext) {
 
 ## Type the service
 
-Add your services to `BurgerServices` in `src/types.ts`. The scaffold creates this file.
+Add your services to `BurgerServices` in `src/types.ts`. `burger-api create` makes this file for you.
 
 ```ts title="src/types.ts"
 import type { Database } from "./db";
@@ -1500,6 +1501,165 @@ return sse(ctx, source, { heartbeat: 4 });
 
 - [Response Types](https://burger-api.com/docs/core/response-types)
 - [WebSocket](https://burger-api.com/docs/websocket/overview)
+
+---
+url: 'https://burger-api.com/docs/core/onetype'
+---
+
+# OneType: the Typed Client
+
+OneType calls your API from your frontend with full types. Your editor knows every path, param, body field and response, and shows an error when a name is wrong. The types come from the `schema.ts` files you already have.
+
+Your API stays a normal REST API, so mobile apps, `curl` and other languages keep working.
+
+You need `burger-api` 1.0.0-beta.12 and the CLI 1.0.0-beta.13, or newer.
+
+## Set it up
+
+**1. Create the API types.** Run this once in your API project:
+
+```bash
+burger-api generate client
+```
+
+It creates `src/client.gen.ts`, a list of your routes. Commit the file, and don't edit it. `burger-api dev` updates it when you add, move or remove a route.
+
+**2. Install `burger-api` in your frontend:**
+
+```bash
+bun add burger-api@latest
+```
+
+**3. Create the client:**
+
+```ts title="web/src/api.ts"
+import { onetype } from "burger-api/client";
+import type { Api } from "../../api/src/client.gen";
+
+export const api = onetype<Api>("http://localhost:4000");
+```
+
+The frontend must be able to read the API's files, so keep both in one repository. Only the small client reaches the browser, never your server code.
+
+If the frontend runs on another address than the API, add the [CORS hook](https://burger-api.com/docs/ecosystem/cors) to the API. If both share one address, use `onetype<Api>("")`.
+
+## Call a route
+
+Write the path as it is in your API. The options are typed for that route:
+
+```ts
+await api.get("/api/users/:id", { params: { id: "1" } });
+await api.get("/api/users", { query: { page: 2 } });
+await api.post("/api/users", { body: { name: "Ada" } });
+await api.post("/api/upload", { form: { title: "Photo", file } });
+await api.get("/api/files/*", { wildcardParams: ["docs", "a.png"] });
+```
+
+There is a method for `get`, `post`, `put`, `patch` and `delete`.
+
+| Option | What it does |
+| --- | --- |
+| `params` | Values for `[id]` folders |
+| `wildcardParams` | Values for a `[...]` folder, one per path part |
+| `query` | Query string. An array repeats the key |
+| `body` | Sent as JSON |
+| `form` | Sent as form data, also with files |
+| `headers` | Extra headers for this request |
+| `signal` | Cancels the request |
+| `init` | Other `fetch` options, like `cache` |
+
+## Use the response
+
+You get `data` when it worked and `error` when it did not:
+
+```ts
+const { data, error } = await api.get("/api/users/:id", {
+  params: { id: "1" },
+});
+
+if (error) {
+  console.error(error.title);
+} else {
+  console.log(data.name);
+}
+```
+
+An error status such as 404 does not throw. A request that gets no answer at all, for example when the network is down, throws like `fetch` does.
+
+### Type the response
+
+`data` gets its type from the `response` schema of the route. Without one, `data` is `unknown`.
+
+```ts title="src/api/users/schema.ts"
+import { z } from "zod";
+
+const User = z.object({ id: z.string(), name: z.string() });
+
+export const POST = {
+  body: z.object({ name: z.string() }),
+  response: {
+    201: User,
+    409: z.object({ taken: z.string() }),
+  },
+};
+```
+
+Each status has its own type:
+
+```ts
+const result = await api.post("/api/users", { body: { name: "Ada" } });
+
+if (result.status === 409) {
+  console.log(result.error.taken);
+}
+```
+
+`result.response` is the original `Response`. Use it for files and [streams](https://burger-api.com/docs/core/streaming).
+
+## Send a login token
+
+Headers can be a function. It runs for every request, so the token is always current:
+
+```ts
+const api = onetype<Api>("https://api.example.com", {
+  headers: () => ({ authorization: `Bearer ${getToken()}` }),
+});
+```
+
+To send cookies to another address, pass `init: { credentials: "include" }`.
+
+## Name a type
+
+Use `ApiData` and `ApiBody` for props, variables and forms:
+
+```ts
+import type { ApiBody, ApiData } from "burger-api/client";
+
+type User = ApiData<Api, "GET", "/api/users/:id">;
+type NewUser = ApiBody<Api, "POST", "/api/users">;
+```
+
+## Typed tests
+
+OneType also works with the [test helper](https://burger-api.com/docs/advanced/testing), without a port:
+
+```ts
+import { createTestApp } from "burger-api/testing";
+
+const app = createTestApp(burger);
+const api = onetype<Api>("http://localhost", { fetch: app.request });
+```
+
+## Good to know
+
+- APIs written in JavaScript work too. Set `allowJs: true` in the frontend's `tsconfig.json`.
+- WebSocket routes are not covered yet.
+
+## Related
+
+- [Response Validation](https://burger-api.com/docs/validation/response)
+- [Generate Command](https://burger-api.com/docs/cli/generate)
+- [CORS](https://burger-api.com/docs/ecosystem/cors)
 
 ---
 url: 'https://burger-api.com/docs/routing/file-based-routing'
@@ -2771,6 +2931,7 @@ Key each schema by status code (`200`) or status class (`2xx`). An exact code wi
 
 ## Related
 
+- [OneType: the Typed Client](https://burger-api.com/docs/core/onetype)
 - [Validation Configuration](https://burger-api.com/docs/validation/configuration)
 - [Schema Definition](https://burger-api.com/docs/validation/schema)
 - [Problem Details](https://burger-api.com/docs/validation/problem-details)
@@ -3320,7 +3481,7 @@ cd my-burger-api
 
 This command:
 
-- Scaffolds the `src/` layout: `src/index.ts`, `src/api/`, `src/hooks.ts`, `src/plugins.ts`.
+- Creates the `src/` folder: `src/index.ts`, `src/api/`, `src/hooks.ts`, `src/plugins.ts`.
 - Creates a `burger.build.ts` for build-time settings. It lists the enabled directories and URL prefixes (for example `apiDir` and `apiPrefix`); disabled features are omitted.
 - Adds a sample `src/api/route.ts` (`GET /api`) plus `src/openapi.config.ts`, `src/providers.ts`, and `src/types.ts`.
 
@@ -3358,7 +3519,7 @@ burger.serve(port, () => {
 });
 ```
 
-OpenAPI metadata lives in the `openapi.config.ts` convention file, which `burger-api create` already scaffolds as `src/openapi.config.ts`:
+OpenAPI metadata lives in the `openapi.config.ts` file, which `burger-api create` already made for you as `src/openapi.config.ts`:
 
 ```typescript title="src/openapi.config.ts"
 import type { OpenAPIConfig } from "burger-api";
@@ -3636,7 +3797,7 @@ burger.serve(port, () => {
 });
 ```
 
-The scaffold already creates `src/openapi.config.ts`. Put your API metadata there, not in `new Burger({...})`:
+Your new project already has `src/openapi.config.ts`. Put your API metadata there, not in `new Burger({...})`:
 
 ```typescript title="src/openapi.config.ts"
 import type { OpenAPIConfig } from "burger-api";
@@ -3650,7 +3811,7 @@ export default {
 
 ## Step 3: Create the Todo Model
 
-First, let's define what a todo looks like. Add the models to a new `src/models.ts` file. The scaffold already creates `src/types.ts` for `declare module 'burger-api'` augmentations, so keep your app models separate:
+First, let's define what a todo looks like. Add the models to a new `src/models.ts` file. Your new project already has `src/types.ts` for `declare module 'burger-api'` augmentations, so keep your app models separate:
 
 ```typescript title="src/models.ts"
 export interface Todo {
@@ -4207,7 +4368,7 @@ burger-api create blog-api
 cd blog-api
 ```
 
-The `burger-api create` command scaffolds an entry file and a `burger.build.ts` that define your `apiDir` and route prefixes (plus `pageDir` when pages are enabled). We'll hook our blog API into that setup.
+The `burger-api create` command creates an entry file and a `burger.build.ts` that define your `apiDir` and route prefixes (plus `pageDir` when pages are enabled). We'll hook our blog API into that setup.
 
 For more details, see [Configuration](https://burger-api.com/docs/core/configuration), [Server Options](https://burger-api.com/docs/core/server-options), and the [CLI Tool](https://burger-api.com/docs/getting-started/cli).
 
@@ -4851,7 +5012,7 @@ export const DELETE = defineRoute(DeleteSchema, (ctx) => {
 
 ## Step 9: Add Authentication with a Plugin
 
-The core framework is auth-agnostic. Authentication ships as plugins under `ecosystem/plugins/` and integrates with route `config.ts`. See [API Key Auth](https://burger-api.com/docs/ecosystem/api-key-auth).
+Login checks are not part of the core. You add them as plugins under `ecosystem/plugins/`, and each route sets its own rule in `config.ts`. See [API Key Auth](https://burger-api.com/docs/ecosystem/api-key-auth).
 
 Install the API key plugin:
 
@@ -4870,7 +5031,7 @@ export default (burger: PluginRegistrar) => {
 };
 ```
 
-With the plugin registered, every route requires a valid key unless its `config.ts` opts out. That includes the scaffold's `GET /api` route, which otherwise returns `401 Missing API key`. Keep the starter route public:
+With the plugin registered, every route requires a valid key unless its `config.ts` opts out. That includes the starter `GET /api` route, which otherwise returns `401 Missing API key`. Keep the starter route public:
 
 ```typescript title="src/api/config.ts"
 export default { auth: false };
@@ -6765,7 +6926,7 @@ BurgerAPI is AI-native: it is built so that you and your coding agent can work o
 
 ### AGENTS.md
 
-`burger-api create` writes an `AGENTS.md` file in the project root. It lists the commands, the project layout, the route convention files, and the rules to follow. Most coding agents read `AGENTS.md` before they start.
+`burger-api create` writes an `AGENTS.md` file in the project root. It lists the commands, the project layout, the files of a route, the built-in helpers (typed client, streaming, tests), and the rules to follow. Most coding agents read `AGENTS.md` before they start.
 
 ### An agent skill
 
@@ -6809,6 +6970,7 @@ For a whole-site view, use [llms.txt](https://burger-api.com/llms.txt) (a list o
 
 - **One file, one job.** `route.ts`, `schema.ts`, `hooks.ts`, `openapi.ts` and `config.ts` keep each concern in a predictable place. See [File-Based Routing](https://burger-api.com/docs/core-concepts/routing).
 - **Types from your schemas.** `defineRoute` types `ctx.validated` from `schema.ts`, so `bun run typecheck` catches mistakes early.
+- **Types in the frontend too.** With [OneType](https://burger-api.com/docs/core/onetype), a changed route shows up as a type error in the frontend, so the agent sees what else to fix.
 - **Clear startup errors.** A wrong setup fails when the app starts, with a message that says how to fix it.
 - **Machine-readable checks.** [`burger-api doctor --json`](https://burger-api.com/docs/cli/doctor) and [`burger-api inspect --json`](https://burger-api.com/docs/cli/inspect) print results an agent can parse.
 
@@ -7001,6 +7163,12 @@ Answer Yes (the default). Every new project also gets an `AGENTS.md` file with p
 burger-api skills install
 ```
 
+To update a skill you already have, add `--force`:
+
+```bash
+burger-api skills install burger-api --force
+```
+
 To see what is available and what is installed:
 
 ```bash
@@ -7100,7 +7268,7 @@ url: 'https://burger-api.com/docs/cli/generate'
 
 # Generate Command
 
-`burger-api generate <type> <name>` (alias `g`) scaffolds route directories, WebSocket route directories, and local hook/plugin stubs. Run it from your project root.
+`burger-api generate <type> <name>` (alias `g`) creates files for you: a route, a WebSocket route, a hook, a plugin, or the types for the typed client. Run it from your project root.
 
 It follows your project language: pass `--lang js`, or the CLI detects a JavaScript project from `jsconfig.json`. Otherwise it generates `.ts` files.
 
@@ -7169,6 +7337,14 @@ burger-api generate plugin audit-log
 ```
 
 The same ecosystem warning as `generate hook` applies.
+
+## `burger-api generate client`
+
+Creates `src/client.gen.ts`, the API types for [OneType](https://burger-api.com/docs/core/onetype), the typed client. After that, `burger-api dev` keeps the file up to date.
+
+```bash
+burger-api generate client
+```
 
 ## Related
 

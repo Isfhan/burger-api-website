@@ -30,7 +30,7 @@ cd my-burger-api
 
 This command:
 
-- Scaffolds the `src/` layout: `src/index.ts`, `src/api/`, `src/hooks.ts`, `src/plugins.ts`.
+- Creates the `src/` folder: `src/index.ts`, `src/api/`, `src/hooks.ts`, `src/plugins.ts`.
 - Creates a `burger.build.ts` for build-time settings. It lists the enabled directories and URL prefixes (for example `apiDir` and `apiPrefix`); disabled features are omitted.
 - Adds a sample `src/api/route.ts` (`GET /api`) plus `src/openapi.config.ts`, `src/providers.ts`, and `src/types.ts`.
 
@@ -68,7 +68,7 @@ burger.serve(port, () => {
 });
 ```
 
-OpenAPI metadata lives in the `openapi.config.ts` convention file, which `burger-api create` already scaffolds as `src/openapi.config.ts`:
+OpenAPI metadata lives in the `openapi.config.ts` file, which `burger-api create` already made for you as `src/openapi.config.ts`:
 
 ```typescript title="src/openapi.config.ts"
 import type { OpenAPIConfig } from "burger-api";

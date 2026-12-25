@@ -30,6 +30,12 @@ Answer Yes (the default). Every new project also gets an `AGENTS.md` file with p
 burger-api skills install
 ```
 
+To update a skill you already have, add `--force`:
+
+```bash
+burger-api skills install burger-api --force
+```
+
 To see what is available and what is installed:
 
 ```bash

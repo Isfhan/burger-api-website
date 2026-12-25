@@ -67,7 +67,7 @@ burger.serve(port, () => {
 });
 ```
 
-The scaffold already creates `src/openapi.config.ts`. Put your API metadata there, not in `new Burger({...})`:
+Your new project already has `src/openapi.config.ts`. Put your API metadata there, not in `new Burger({...})`:
 
 ```typescript title="src/openapi.config.ts"
 import type { OpenAPIConfig } from "burger-api";
@@ -81,7 +81,7 @@ export default {
 
 ## Step 3: Create the Todo Model
 
-First, let's define what a todo looks like. Add the models to a new `src/models.ts` file. The scaffold already creates `src/types.ts` for `declare module 'burger-api'` augmentations, so keep your app models separate:
+First, let's define what a todo looks like. Add the models to a new `src/models.ts` file. Your new project already has `src/types.ts` for `declare module 'burger-api'` augmentations, so keep your app models separate:
 
 ```typescript title="src/models.ts"
 export interface Todo {
