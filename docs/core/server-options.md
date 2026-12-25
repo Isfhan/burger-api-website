@@ -33,6 +33,10 @@ burger.serve(4000);
 | `hostname` | `string` | Hostname for `serve()` to bind. |
 | `maxRequestBodySize` | `number` | Largest request body in bytes for `serve()`. Bigger bodies get `413`. Bun's default is 128 MB. |
 | `tls` | object | `cert` and `key` (plus optional `passphrase`, `ca`, `serverName`). `serve()` then speaks HTTPS. Bun only. See [HTTPS](/docs/deployment/bun#https). |
+| `shutdown` | object or `false` | `timeout` (default `10`) and `delay` (default `0`) in seconds for stopping the app. `false` turns it off. See [Graceful shutdown](/docs/deployment/bun#graceful-shutdown). |
+| `idleTimeout` | `number` | Seconds before a quiet connection is closed, `0` to `255`. `0` turns it off. Bun only, whose default is 10. |
+| `reusePort` | `boolean` | Let several processes share one port. Bun on Linux only. |
+| `http2` | `boolean` | Serve HTTP/2. Bun only. |
 
 ## Set by the build
 
@@ -49,7 +53,7 @@ In dev, BurgerAPI reads your folders and app files directly. See [CLI Tool](/doc
 
 ## Advanced
 
-`jit`, `engine` and `adapter` are for tests and special runtimes. Leave them at their defaults.
+`engine` and `adapter` are for tests and special runtimes. Leave them at their defaults.
 
 ## Types
 

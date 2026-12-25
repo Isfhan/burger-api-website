@@ -64,6 +64,18 @@ export {};
 
 Now `ctx.services.db` is typed as `Database` everywhere.
 
+## Close a service
+
+Pass `onStop` to clean up when the app stops, for example to close a database:
+
+```ts title="src/providers.ts"
+export default (burger: ProviderRegistrar) => {
+  burger.provide("db", db, { onStop: (db) => db.close() });
+};
+```
+
+It runs after the last request has finished, last registered service first. See [Graceful shutdown](/docs/deployment/bun#graceful-shutdown).
+
 ## Services are read-only
 
 `ctx.services` is shared by all requests and frozen. Assigning to it, like `ctx.services.db = otherDb`, throws a `TypeError`.

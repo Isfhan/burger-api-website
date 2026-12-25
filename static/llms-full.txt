@@ -1182,6 +1182,18 @@ export {};
 
 Now `ctx.services.db` is typed as `Database` everywhere.
 
+## Close a service
+
+Pass `onStop` to clean up when the app stops, for example to close a database:
+
+```ts title="src/providers.ts"
+export default (burger: ProviderRegistrar) => {
+  burger.provide("db", db, { onStop: (db) => db.close() });
+};
+```
+
+It runs after the last request has finished, last registered service first. See [Graceful shutdown](https://burger-api.com/docs/deployment/bun#graceful-shutdown).
+
 ## Services are read-only
 
 `ctx.services` is shared by all requests and frozen. Assigning to it, like `ctx.services.db = otherDb`, throws a `TypeError`.
@@ -1421,6 +1433,71 @@ To set status or headers from a hook, use `ctx.set`. See [Response Mutation](htt
 - [Request Context](https://burger-api.com/docs/core/request-handling)
 - [Response Mutation](https://burger-api.com/docs/api/response-mutation)
 - [Hook Return Types](https://burger-api.com/docs/hooks/return-types)
+
+---
+url: 'https://burger-api.com/docs/core/streaming'
+---
+
+# Streaming with Server-Sent Events
+
+Use `sse()` to send a response piece by piece, such as an AI reply or live updates. The browser reads it with `EventSource` or `fetch`.
+
+## Stream a reply
+
+Pass a generator. Each `yield` is sent right away:
+
+```ts title="src/api/chat/route.ts"
+import type { BurgerContext } from "burger-api";
+import { sse } from "burger-api/sse";
+
+export function GET(ctx: BurgerContext) {
+  return sse(ctx, async function* () {
+    for (const word of ["Hello", "from", "BurgerAPI"]) {
+      yield word;
+      await new Promise((resolve) => setTimeout(resolve, 200));
+    }
+  });
+}
+```
+
+Text is sent as it is. Objects are sent as JSON.
+
+Most AI libraries return something you can pass straight in. Hand over `signal`, so the model stops when the visitor leaves:
+
+```ts
+return sse(ctx, ({ signal }) => model.stream(prompt, { signal }));
+```
+
+## Name an event
+
+Wrap an item with `event()` to set its name or id:
+
+```ts
+import { event, sse } from "burger-api/sse";
+
+yield event({ event: "done", id: "42", data: { ok: true } });
+```
+
+After a lost connection, the browser sends the last id back. Read it from `lastEventId`, next to `signal`.
+
+## Quiet streams
+
+Bun closes a connection that sends nothing for about 10 seconds. `sse()` prevents that by sending a small comment, called a heartbeat. In `burger-api` 1.0.0-beta.10 the heartbeat is too slow by default, so set it yourself if your stream can be quiet that long:
+
+```ts
+return sse(ctx, source, { heartbeat: 8 }); // seconds
+```
+
+## Good to know
+
+- When the visitor leaves, your generator stops and its `finally` block runs.
+- If your code throws, the error is logged and the visitor only sees a general error event.
+- The [timeout hook](https://burger-api.com/docs/ecosystem/timeout) limits the time until the stream starts, not its length.
+
+## Related
+
+- [Response Types](https://burger-api.com/docs/core/response-types)
+- [WebSocket](https://burger-api.com/docs/websocket/overview)
 
 ---
 url: 'https://burger-api.com/docs/routing/file-based-routing'
@@ -5344,6 +5421,11 @@ To update a copy later, run `burger-api add <name> --force`. This overwrites you
 - [Security headers](https://burger-api.com/docs/ecosystem/security-headers)
 - [Timeout](https://burger-api.com/docs/ecosystem/timeout)
 - [Body size limiter](https://burger-api.com/docs/ecosystem/body-size-limiter)
+- [CSRF](https://burger-api.com/docs/ecosystem/csrf)
+- [IP filter](https://burger-api.com/docs/ecosystem/ip-filter)
+- [Webhook signature](https://burger-api.com/docs/ecosystem/webhook-signature)
+- [Health check](https://burger-api.com/docs/ecosystem/health-check)
+- [Server timing](https://burger-api.com/docs/ecosystem/server-timing)
 
 ## Plugins
 
@@ -5354,6 +5436,7 @@ Auth is always a plugin. The core has no built-in auth.
 - [Basic Auth](https://burger-api.com/docs/ecosystem/basic-auth)
 - [Session](https://burger-api.com/docs/ecosystem/session)
 - [OIDC](https://burger-api.com/docs/ecosystem/oidc)
+- [Idempotency](https://burger-api.com/docs/ecosystem/idempotency) (answers repeated requests once)
 - [Env Validation](https://burger-api.com/docs/ecosystem/env) (checks environment variables at startup)
 
 ## Agent skills
@@ -5581,12 +5664,29 @@ export const onRequest = [
 - `keyGenerator`: how to identify a client. Default `ctx.ip`.
 - `trustProxy`: read the client IP from `X-Forwarded-For`. Default `false`. Turn it on only behind a proxy you trust.
 
+- `store`: where counts are kept. Default is in memory.
+
 The full list is in `ecosystem/hooks/rate-limiter/README.md`.
 
 ## Good to know
 
 - Responses include `X-RateLimit-*` headers, and `Retry-After` when the limit is hit.
-- Counts are kept in memory. They reset on restart and are not shared between servers.
+- By default, counts are kept in memory. They reset on restart and are not shared between servers.
+
+## Share limits between servers
+
+Use the Redis store that comes with the hook:
+
+```ts title="src/hooks.ts"
+import { rateLimit } from "../ecosystem/hooks/rate-limiter/rate-limiter";
+import { redisStore } from "../ecosystem/hooks/rate-limiter/redis-store";
+
+export const onRequest = [rateLimit({ store: redisStore({ url: process.env.REDIS_URL }) })];
+```
+
+For several processes on one machine, use `sqliteStore({ path: "limits.db" })` from `sqlite-store` instead. Both need Bun, or your own Redis client.
+
+If the store fails, requests are allowed. Set `onStoreError: "deny"` to block them instead.
 
 ## Related
 
@@ -5660,7 +5760,7 @@ url: 'https://burger-api.com/docs/ecosystem/compression'
 
 # Compression Hook
 
-This hook compresses responses with gzip or deflate when the client accepts it. Use it to shrink JSON, HTML and other text.
+This hook compresses responses with Zstandard, Brotli, gzip or deflate when the client accepts it. Use it to shrink JSON, HTML and other text.
 
 ## Install
 
@@ -5685,7 +5785,7 @@ With no options it compresses bodies of 1KB or more.
 ## Options
 
 - `threshold`: minimum body size in bytes. Default `1024`.
-- `encodings`: encodings in order of preference. Default `["gzip", "deflate"]`. Brotli is not supported.
+- `encodings`: encodings in order of preference. Default `["zstd", "br", "gzip", "deflate"]`. Ones your runtime does not have are left out.
 - `contentTypes`: only compress these types (string array or regex).
 - `excludeContentTypes`: never compress these types. Default images, video, audio and fonts.
 
@@ -5866,6 +5966,241 @@ export const onRequest = [bodySizeLimiter({ mode: "stream" })];
 
 - [Hooks & Plugins](https://burger-api.com/docs/ecosystem/hooks-plugins)
 - [Global Hooks](https://burger-api.com/docs/hooks/global)
+
+---
+url: 'https://burger-api.com/docs/ecosystem/csrf'
+---
+
+# CSRF Hook
+
+This hook stops other websites from sending `POST`, `PUT`, `PATCH` or `DELETE` requests to your app in a visitor's name. Use it when your app logs people in with cookies, for example with the [session plugin](https://burger-api.com/docs/ecosystem/session).
+
+## Install
+
+```bash
+burger-api add csrf
+```
+
+To update the copy later, run `burger-api add csrf --force`.
+
+## Add it
+
+```ts title="src/hooks.ts"
+import { csrf } from "../ecosystem/hooks/csrf/csrf";
+
+export const onRequest = [csrf({ origin: "https://app.example.com" })];
+```
+
+List your public address in `origin`. Behind an HTTPS proxy your app sees `http://`, so it cannot know the public address by itself.
+
+## Options
+
+- `origin`: addresses that may send requests. A string, a list, or a function that returns `true` or `false`.
+- `skip`: a function that returns `true` for requests that need no check, such as webhooks.
+
+The full list is in `ecosystem/hooks/csrf/README.md`.
+
+## Good to know
+
+- Blocked requests get `403`.
+- Clients without cookies, such as other servers, still work.
+- WebSocket connections are not checked. Check the `Origin` header in the WebSocket route if it relies on cookies.
+
+## Related
+
+- [Hooks & Plugins](https://burger-api.com/docs/ecosystem/hooks-plugins)
+- [Ecosystem](https://burger-api.com/docs/ecosystem/introduction)
+
+---
+url: 'https://burger-api.com/docs/ecosystem/ip-filter'
+---
+
+# IP Filter Hook
+
+This hook allows or blocks requests by IP address.
+
+## Install
+
+```bash
+burger-api add ip-filter
+```
+
+To update the copy later, run `burger-api add ip-filter --force`.
+
+## Add it
+
+```ts title="src/hooks.ts"
+import { ipFilter } from "../ecosystem/hooks/ip-filter/ip-filter";
+
+export const onRequest = [ipFilter({ allow: ["10.0.0.0/8", "203.0.113.7"] })];
+```
+
+## Options
+
+- `allow`: only these addresses get in.
+- `deny`: these addresses never get in, even when `allow` lists them.
+- `getIp`: a function that returns the client address. Default `ctx.ip`.
+
+Both lists take IPv4 and IPv6 addresses, and ranges such as `10.0.0.0/8`. The full list is in `ecosystem/hooks/ip-filter/README.md`.
+
+## Good to know
+
+- Blocked requests get `403`. So do requests with an unknown address.
+- Behind a proxy, `ctx.ip` is the proxy's address. Use `getIp` to read the header your proxy sets, and only if the proxy overwrites it on every request.
+
+## Related
+
+- [Hooks & Plugins](https://burger-api.com/docs/ecosystem/hooks-plugins)
+- [Ecosystem](https://burger-api.com/docs/ecosystem/introduction)
+
+---
+url: 'https://burger-api.com/docs/ecosystem/webhook-signature'
+---
+
+# Webhook Signature Hook
+
+This hook checks that a webhook really comes from the service that claims to send it. It supports Stripe, GitHub, Slack and [Standard Webhooks](https://www.standardwebhooks.com).
+
+## Install
+
+```bash
+burger-api add webhook-signature
+```
+
+To update the copy later, run `burger-api add webhook-signature --force`.
+
+## Add it
+
+Add it to the webhook's own route:
+
+```ts title="src/api/webhooks/stripe/hooks.ts"
+import { webhookSignature } from "../../../../ecosystem/hooks/webhook-signature/webhook-signature";
+
+export const beforeRoute = [
+  webhookSignature({
+    provider: "stripe",
+    secret: process.env.STRIPE_WEBHOOK_SECRET!,
+  }),
+];
+```
+
+If you use an auth plugin, open the route with `auth: false` in its `config.ts`. The signature is the check.
+
+## Options
+
+- `provider`: `"stripe"`, `"github"`, `"slack"` or `"standard"`.
+- `secret`: the signing secret. Pass a list while you change to a new one.
+- `tolerance`: how old a webhook may be, in seconds. Default `300`. GitHub sends no time, so it does not apply there.
+- `verify`: your own check for any other service. It gets `ctx` and the raw body.
+
+The full list is in `ecosystem/hooks/webhook-signature/README.md`.
+
+## Good to know
+
+A missing or wrong signature gets `401`. Your handler can still read the body as usual.
+
+## Related
+
+- [Hooks & Plugins](https://burger-api.com/docs/ecosystem/hooks-plugins)
+- [Ecosystem](https://burger-api.com/docs/ecosystem/introduction)
+
+---
+url: 'https://burger-api.com/docs/ecosystem/health-check'
+---
+
+# Health Check Hook
+
+This hook adds two addresses that your hosting platform can ask: is the app alive, and is it ready for traffic?
+
+## Install
+
+```bash
+burger-api add health-check
+```
+
+To update the copy later, run `burger-api add health-check --force`.
+
+## Add it
+
+Put it first in `onRequest`, so rate limits and logging do not affect it:
+
+```ts title="src/hooks.ts"
+import { healthCheck } from "../ecosystem/hooks/health-check/health-check";
+import { db } from "./db";
+
+export const onRequest = [
+  healthCheck({
+    checks: { db: async () => (await db.ping()) === true },
+  }),
+];
+```
+
+- `GET /livez` always answers `200`.
+- `GET /readyz` answers `200` when every check returns `true`. Otherwise it answers `503`, also while the app is [stopping](https://burger-api.com/docs/deployment/bun#graceful-shutdown).
+
+## Options
+
+- `checks`: named functions that return `true` when something works.
+- `timeout`: longest time for one check, in milliseconds. Default `5000`.
+- `live` and `ready`: the two addresses. Defaults `/livez` and `/readyz`.
+
+The full list is in `ecosystem/hooks/health-check/README.md`.
+
+## Related
+
+- [Hooks & Plugins](https://burger-api.com/docs/ecosystem/hooks-plugins)
+- [Ecosystem](https://burger-api.com/docs/ecosystem/introduction)
+
+---
+url: 'https://burger-api.com/docs/ecosystem/server-timing'
+---
+
+# Server Timing Hook
+
+This hook shows how long a request took, and which part was slow, in the Network tab of your browser.
+
+## Install
+
+```bash
+burger-api add server-timing
+```
+
+To update the copy later, run `burger-api add server-timing --force`.
+
+## Add it
+
+```ts title="src/hooks.ts"
+import { serverTiming } from "../ecosystem/hooks/server-timing/server-timing";
+
+export const onRequest = [serverTiming()];
+```
+
+Time a part of a handler with `timing()`:
+
+```ts title="src/api/users/route.ts"
+import type { BurgerContext } from "burger-api";
+import { timing } from "../../../ecosystem/hooks/server-timing/server-timing";
+
+export async function GET(ctx: BurgerContext) {
+  const users = await timing(ctx, "db", () => ctx.services.db.listUsers());
+  return Response.json(users);
+}
+```
+
+## Options
+
+- `enabled`: `true`, `false`, or a function that decides per request. Default `true`.
+
+The full list is in `ecosystem/hooks/server-timing/README.md`.
+
+## Good to know
+
+Timings tell visitors something about how your app works. To show them only in development, pass `enabled: process.env.NODE_ENV === "development"`.
+
+## Related
+
+- [Hooks & Plugins](https://burger-api.com/docs/ecosystem/hooks-plugins)
+- [Ecosystem](https://burger-api.com/docs/ecosystem/introduction)
 
 ---
 url: 'https://burger-api.com/docs/ecosystem/jwt-auth'
@@ -6153,9 +6488,27 @@ Always set `secret` in production. It signs the session ID.
 - `secret`: key that signs session IDs.
 - `cookie`: cookie name. Default `"session_id"`.
 - `maxAge`: session lifetime in seconds. Default `86400` (24 hours).
-- `store`: where sessions are kept. Default is in memory, which is lost on restart. Use a shared store in production.
+- `store`: where sessions are kept. Default is in memory, which is lost on restart. Use a [shared store](#keep-sessions-after-a-restart) in production.
 
 The full list, including the store interface, is in `ecosystem/plugins/session/README.md`.
+
+## Keep sessions after a restart
+
+The plugin comes with a Redis store and a SQLite store:
+
+```ts title="src/plugins.ts"
+import { session } from "../ecosystem/plugins/session/session";
+import { redisStore } from "../ecosystem/plugins/session/redis-store";
+
+burger.usePlugin(
+  session({
+    secret: process.env.SESSION_SECRET,
+    store: redisStore({ url: process.env.REDIS_URL }),
+  })
+);
+```
+
+With one server, `sqliteStore({ path: "sessions.db" })` from `sqlite-store` is enough. Both need Bun, or your own Redis client.
 
 ## Protect routes
 
@@ -6272,6 +6625,68 @@ All token claims are on `ctx.user`.
 
 - [Hooks & Plugins](https://burger-api.com/docs/ecosystem/hooks-plugins)
 - [JWT Auth](https://burger-api.com/docs/ecosystem/jwt-auth)
+- [Ecosystem](https://burger-api.com/docs/ecosystem/introduction)
+
+---
+url: 'https://burger-api.com/docs/ecosystem/idempotency'
+---
+
+# Idempotency Plugin
+
+This plugin makes it safe to send a request twice. If a client loses the connection after paying, it can try again with the same key. It then gets the first answer back, and your handler does not run again.
+
+## Install
+
+```bash
+burger-api add idempotency
+```
+
+To update the copy later, run `burger-api add idempotency --force`.
+
+## Register
+
+Register it after your auth plugin:
+
+```ts title="src/plugins.ts"
+import type { PluginRegistrar } from "burger-api";
+import { idempotency } from "../ecosystem/plugins/idempotency/idempotency";
+
+export default (burger: PluginRegistrar) => {
+  burger.usePlugin(idempotency());
+};
+```
+
+The client sends a key of its own with each new action:
+
+```bash
+curl -X POST http://localhost:4000/api/orders \
+  -H "Authorization: Bearer <token>" \
+  -H "Idempotency-Key: 6f1c3a90-7d1d-4fc4" \
+  -H "Content-Type: application/json" \
+  -d '{"item":"burger"}'
+```
+
+A repeat gets the saved response with the header `Idempotency-Replayed: true`.
+
+## Options
+
+- `ttl`: how long answers are kept, in seconds. Default `86400` (24 hours).
+- `required`: reject requests without a key. Default `false`.
+- `methods`: default `["POST", "PATCH"]`.
+- `scope`: a function that returns who the caller is.
+- `store`: where answers are kept. Default is in memory, for one server.
+
+The full list is in `ecosystem/plugins/idempotency/README.md`.
+
+## Good to know
+
+- Answers are kept per caller: the logged-in user, or the `Authorization` or `X-API-Key` header. When there is none of these, nothing is saved. With cookie logins, set `scope`.
+- The same key with a different body gets `422`. A repeat while the first request still runs gets `409`.
+- Server errors (5xx) are not saved, so the client can try again.
+
+## Related
+
+- [Hooks & Plugins](https://burger-api.com/docs/ecosystem/hooks-plugins)
 - [Ecosystem](https://burger-api.com/docs/ecosystem/introduction)
 
 ---
@@ -7162,6 +7577,26 @@ bun run build   # AOT route scan + production bundle
 bun run start   # serve the production build
 ```
 
+## Graceful shutdown
+
+When your platform stops or restarts the app (SIGTERM, or Ctrl+C), BurgerAPI does not cut off visitors. It:
+
+1. stops taking new connections,
+2. lets running requests finish, for up to 10 seconds,
+3. runs the `onStop` of your [providers](https://burger-api.com/docs/core-concepts/providers#close-a-service), then exits.
+
+Change the times with the `shutdown` option:
+
+```ts
+const app = new Burger({
+  shutdown: { timeout: 20, delay: 5 }, // seconds
+});
+```
+
+`delay` keeps the app running a little longer first, so a load balancer has time to notice. Use it with the [health check hook](https://burger-api.com/docs/ecosystem/health-check).
+
+To stop the app from code, call `await app.stop()`. If your program has its own SIGTERM or SIGINT handler, BurgerAPI leaves the signal to you: call `app.stop()` there. `shutdown: false` turns all of this off.
+
 ## HTTPS
 
 Most apps get HTTPS from what sits in front of them: a load balancer, a CDN such as Cloudflare, or a proxy such as nginx or Caddy. It handles the certificate and HTTP/2, and your app serves plain HTTP behind it. Your hosting platform usually sets this up for you. For WebSocket routes, the proxy must forward upgrade requests.
@@ -7270,6 +7705,10 @@ node src/server.ts
 ```
 
 Node runs TypeScript files directly. Write the `.ts` extension in relative imports (`./index.ts`), as above.
+
+## Graceful shutdown
+
+With `@burger-api/node-server` 0.2.0 or newer, the server lets running requests finish when it is stopped, the same way as [on Bun](https://burger-api.com/docs/deployment/bun#graceful-shutdown). Pass `shutdown` to `serve()` to change the times.
 
 ## Related
 
@@ -7630,6 +8069,14 @@ serve(app, { port: 3000 });
 
 See [WebSocket](https://burger-api.com/docs/websocket/overview#nodejs).
 
+### stop()
+
+Stops the app without ending the process: running requests finish, then your services close. See [Graceful shutdown](https://burger-api.com/docs/deployment/bun#graceful-shutdown).
+
+```ts
+await app.stop();
+```
+
 ### getServer()
 
 Returns the server object. Useful in tests to stop the server:
@@ -7680,6 +8127,10 @@ burger.serve(4000);
 | `hostname` | `string` | Hostname for `serve()` to bind. |
 | `maxRequestBodySize` | `number` | Largest request body in bytes for `serve()`. Bigger bodies get `413`. Bun's default is 128 MB. |
 | `tls` | object | `cert` and `key` (plus optional `passphrase`, `ca`, `serverName`). `serve()` then speaks HTTPS. Bun only. See [HTTPS](https://burger-api.com/docs/deployment/bun#https). |
+| `shutdown` | object or `false` | `timeout` (default `10`) and `delay` (default `0`) in seconds for stopping the app. `false` turns it off. See [Graceful shutdown](https://burger-api.com/docs/deployment/bun#graceful-shutdown). |
+| `idleTimeout` | `number` | Seconds before a quiet connection is closed, `0` to `255`. `0` turns it off. Bun only, whose default is 10. |
+| `reusePort` | `boolean` | Let several processes share one port. Bun on Linux only. |
+| `http2` | `boolean` | Serve HTTP/2. Bun only. |
 
 ## Set by the build
 
@@ -7696,7 +8147,7 @@ In dev, BurgerAPI reads your folders and app files directly. See [CLI Tool](http
 
 ## Advanced
 
-`jit`, `engine` and `adapter` are for tests and special runtimes. Leave them at their defaults.
+`engine` and `adapter` are for tests and special runtimes. Leave them at their defaults.
 
 ## Types
 
@@ -8089,7 +8540,7 @@ url: 'https://burger-api.com/docs/advanced/testing'
 
 # Testing
 
-Test routes without a server. Build the app, get its fetch handler, and send it real `Request` objects. It runs the same routes and hooks as the server.
+Test routes without a server. `createTestApp()` sends requests straight to your app and gives you the real `Response`. It runs the same routes and hooks as the server.
 
 Use `bun test`. Put tests in `test/` and name them `*.test.ts`.
 
@@ -8099,11 +8550,9 @@ Do not import `src/index.ts` in a test: it starts the server. Build the app in a
 
 ```ts title="test/helpers.ts"
 import { Burger } from "burger-api";
+import { createTestApp } from "burger-api/testing";
 
-export async function createHandler() {
-  const app = new Burger({ apiDir: "./src/api", apiPrefix: "/api" });
-  return app.fetchHandler();
-}
+export const app = createTestApp(new Burger({ apiDir: "./src/api" }));
 ```
 
 Run `bun test` from the project root, so `./src/api` resolves.
@@ -8112,31 +8561,25 @@ Run `bun test` from the project root, so `./src/api` resolves.
 
 ```ts title="test/notes.test.ts"
 import { expect, test } from "bun:test";
-import { createHandler } from "./helpers";
-
-const handler = await createHandler();
+import { app } from "./helpers";
 
 test("GET /api/hello returns JSON", async () => {
-  const res = await handler(new Request("http://localhost/api/hello"));
+  const res = await app.get("/api/hello");
 
   expect(res.status).toBe(200);
   expect(await res.json()).toEqual({ message: "Hello, world!" });
 });
 
 test("POST /api/notes rejects an empty name with 422", async () => {
-  const res = await handler(
-    new Request("http://localhost/api/notes", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: "" }),
-    })
-  );
+  const res = await app.post("/api/notes", { name: "" });
 
   expect(res.status).toBe(422);
 });
 ```
 
-These tests assume a `hello` route and a `notes` route with a `body` schema. The URL needs a host, but only the method and path matter.
+These tests assume a `hello` route and a `notes` route with a `body` schema. `app.post("/api/notes", ...)` sends a request to that address, and your `route.ts` answers it. Objects are sent as JSON.
+
+There are also `put`, `patch` and `delete`. For anything else, use `app.request(path, init)`.
 
 ## Test with a plugin or a fake service
 
@@ -8145,11 +8588,12 @@ For a focused test, pass the routes yourself with `apiRoutes`. Then the app does
 ```ts title="test/secret.test.ts"
 import { expect, test } from "bun:test";
 import { Burger } from "burger-api";
+import { createTestApp } from "burger-api/testing";
 import type { PluginRegistrar, ProviderRegistrar } from "burger-api";
 import { apiKey } from "../ecosystem/plugins/api-key/api-key";
 import { GET } from "../src/api/users/route";
 
-const app = new Burger({
+const burger = new Burger({
   apiRoutes: [{ path: "/api/users", handlers: { GET } }],
   pluginsModule: {
     default: (burger: PluginRegistrar) =>
@@ -8161,17 +8605,15 @@ const app = new Burger({
   },
 });
 
-const handler = await app.fetchHandler();
+const app = createTestApp(burger);
 
 test("rejects a request without a key", async () => {
-  const res = await handler(new Request("http://localhost/api/users"));
+  const res = await app.get("/api/users");
   expect(res.status).toBe(401);
 });
 
 test("reads users from the fake db", async () => {
-  const res = await handler(
-    new Request("http://localhost/api/users", { headers: { "X-API-Key": "test-key" } })
-  );
+  const res = await app.get("/api/users", { headers: { "X-API-Key": "test-key" } });
   expect(res.status).toBe(200);
 });
 ```
@@ -8191,7 +8633,7 @@ import { Burger } from "burger-api";
 const app = new Burger({ apiDir: "./src/api" });
 const port = await app.serve(0);
 
-afterAll(() => app.getServer()?.stop());
+afterAll(() => app.stop());
 
 test("GET /api/hello over HTTP", async () => {
   const res = await fetch(`http://localhost:${port}/api/hello`);

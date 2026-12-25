@@ -51,6 +51,26 @@ bun run build   # AOT route scan + production bundle
 bun run start   # serve the production build
 ```
 
+## Graceful shutdown
+
+When your platform stops or restarts the app (SIGTERM, or Ctrl+C), BurgerAPI does not cut off visitors. It:
+
+1. stops taking new connections,
+2. lets running requests finish, for up to 10 seconds,
+3. runs the `onStop` of your [providers](/docs/core-concepts/providers#close-a-service), then exits.
+
+Change the times with the `shutdown` option:
+
+```ts
+const app = new Burger({
+  shutdown: { timeout: 20, delay: 5 }, // seconds
+});
+```
+
+`delay` keeps the app running a little longer first, so a load balancer has time to notice. Use it with the [health check hook](/docs/ecosystem/health-check).
+
+To stop the app from code, call `await app.stop()`. If your program has its own SIGTERM or SIGINT handler, BurgerAPI leaves the signal to you: call `app.stop()` there. `shutdown: false` turns all of this off.
+
 ## HTTPS
 
 Most apps get HTTPS from what sits in front of them: a load balancer, a CDN such as Cloudflare, or a proxy such as nginx or Caddy. It handles the certificate and HTTP/2, and your app serves plain HTTP behind it. Your hosting platform usually sets this up for you. For WebSocket routes, the proxy must forward upgrade requests.

@@ -43,12 +43,29 @@ export const onRequest = [
 - `keyGenerator`: how to identify a client. Default `ctx.ip`.
 - `trustProxy`: read the client IP from `X-Forwarded-For`. Default `false`. Turn it on only behind a proxy you trust.
 
+- `store`: where counts are kept. Default is in memory.
+
 The full list is in `ecosystem/hooks/rate-limiter/README.md`.
 
 ## Good to know
 
 - Responses include `X-RateLimit-*` headers, and `Retry-After` when the limit is hit.
-- Counts are kept in memory. They reset on restart and are not shared between servers.
+- By default, counts are kept in memory. They reset on restart and are not shared between servers.
+
+## Share limits between servers
+
+Use the Redis store that comes with the hook:
+
+```ts title="src/hooks.ts"
+import { rateLimit } from "../ecosystem/hooks/rate-limiter/rate-limiter";
+import { redisStore } from "../ecosystem/hooks/rate-limiter/redis-store";
+
+export const onRequest = [rateLimit({ store: redisStore({ url: process.env.REDIS_URL }) })];
+```
+
+For several processes on one machine, use `sqliteStore({ path: "limits.db" })` from `sqlite-store` instead. Both need Bun, or your own Redis client.
+
+If the store fails, requests are allowed. Set `onStoreError: "deny"` to block them instead.
 
 ## Related
 
