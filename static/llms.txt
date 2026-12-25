@@ -1,6 +1,6 @@
 # BurgerAPI: the AI-native API framework for Bun
 
-> BurgerAPI is an AI-native, Bun-first, WinterCG-compatible API framework with file-based routing, six lifecycle hooks, plugins, providers, Standard Schema (Zod) validation, automatic OpenAPI generation, shared `BurgerContext`, and WebSocket support. It ships as two packages, `burger-api` (`1.0.0-beta.9`) and `@burger-api/cli` (`1.0.0-beta.11`) (public beta; feedback welcome at GitHub issues). TypeScript and JavaScript are both first-class, and the same app runs on Bun, Node, Cloudflare Workers, Deno, and Vercel. Every docs page is also available as Markdown: add `.md` to its URL. Installed projects carry version-matched docs in `node_modules/burger-api/dist/docs/`.
+> BurgerAPI is an AI-native, Bun-first, WinterCG-compatible API framework with file-based routing, six lifecycle hooks, plugins, providers, Standard Schema (Zod) validation, automatic OpenAPI generation, shared `BurgerContext`, and WebSocket support. It ships as two packages, `burger-api` (`1.0.0-beta.10`) and `@burger-api/cli` (`1.0.0-beta.12`) (public beta; feedback welcome at GitHub issues). TypeScript and JavaScript are both first-class, and the same app runs on Bun, Node, Cloudflare Workers, Deno, and Vercel. Every docs page is also available as Markdown: add `.md` to its URL. Installed projects carry version-matched docs in `node_modules/burger-api/dist/docs/`.
 
 ## Table of Contents
 
@@ -28,6 +28,7 @@
 - [Validation](https://burger-api.com/docs/core-concepts/validation.md): Describe the request you expect with a schema.
 - [Configuration](https://burger-api.com/docs/core/configuration.md): Settings live in a few files, each for one job:
 - [Response Types](https://burger-api.com/docs/core/response-types.md): Handlers return a standard Web Response.
+- [Streaming (SSE)](https://burger-api.com/docs/core/streaming.md): Use sse() to send a response piece by piece, such as an AI reply or live updates.
 
 ### Routing
 
@@ -94,15 +95,21 @@
 - [Logger Hook](https://burger-api.com/docs/ecosystem/logger.md): This hook logs each request with its method, URL, status and response time.
 - [Rate Limiter](https://burger-api.com/docs/ecosystem/rate-limiter.md): This hook limits how many requests a client can make in a time window.
 - [Cache](https://burger-api.com/docs/ecosystem/cache.md): This hook sets the Cache-Control header, so browsers and CDNs know how long they may keep a response.
-- [Compression](https://burger-api.com/docs/ecosystem/compression.md): This hook compresses responses with gzip or deflate when the client accepts it.
+- [Compression](https://burger-api.com/docs/ecosystem/compression.md): This hook compresses responses with Zstandard, Brotli, gzip or deflate when the client accepts it.
 - [Security Headers](https://burger-api.com/docs/ecosystem/security-headers.md): This hook adds response headers that protect browsers from common attacks, such as HSTS, X-Frame-Options and an optional Content Security Policy (CSP).
 - [Timeout](https://burger-api.com/docs/ecosystem/timeout.md): This package limits how long a request may take.
 - [Body Size Limiter](https://burger-api.com/docs/ecosystem/body-size-limiter.md): This hook rejects request bodies that are too large.
+- [CSRF](https://burger-api.com/docs/ecosystem/csrf.md): This hook stops other websites from sending POST, PUT, PATCH or DELETE requests to your app in a visitor's name.
+- [IP Filter](https://burger-api.com/docs/ecosystem/ip-filter.md): This hook allows or blocks requests by IP address.
+- [Webhook Signature](https://burger-api.com/docs/ecosystem/webhook-signature.md): This hook checks that a webhook really comes from the service that claims to send it.
+- [Health Check](https://burger-api.com/docs/ecosystem/health-check.md): This hook adds two addresses that your hosting platform can ask: is the app alive, and is it ready for traffic?
+- [Server Timing](https://burger-api.com/docs/ecosystem/server-timing.md): This hook shows how long a request took, and which part was slow, in the Network tab of your browser.
 - [JWT Auth](https://burger-api.com/docs/ecosystem/jwt-auth.md): This plugin reads a JSON Web Token from the Authorization: Bearer header and checks its signature.
 - [API Key Auth](https://burger-api.com/docs/ecosystem/api-key-auth.md): This plugin reads an API key from a request header and checks it.
 - [Basic Auth](https://burger-api.com/docs/ecosystem/basic-auth.md): This plugin checks HTTP Basic credentials (username and password in the Authorization header).
 - [Session](https://burger-api.com/docs/ecosystem/session.md): This plugin keeps per-visitor data behind a cookie and exposes it as ctx.session.
 - [OIDC](https://burger-api.com/docs/ecosystem/oidc.md): This plugin checks tokens from an OpenID Connect provider, such as Google, Auth0 or Entra ID.
+- [Idempotency](https://burger-api.com/docs/ecosystem/idempotency.md): This plugin makes it safe to send a request twice.
 - [Env Validation](https://burger-api.com/docs/ecosystem/env.md): This plugin checks your environment variables when the app starts.
 
 ### AI Assistance

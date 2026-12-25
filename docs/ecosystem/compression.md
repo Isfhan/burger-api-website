@@ -4,7 +4,7 @@ sidebar_label: Compression
 
 # Compression Hook
 
-This hook compresses responses with gzip or deflate when the client accepts it. Use it to shrink JSON, HTML and other text.
+This hook compresses responses with Zstandard, Brotli, gzip or deflate when the client accepts it. Use it to shrink JSON, HTML and other text.
 
 ## Install
 
@@ -29,7 +29,7 @@ With no options it compresses bodies of 1KB or more.
 ## Options
 
 - `threshold`: minimum body size in bytes. Default `1024`.
-- `encodings`: encodings in order of preference. Default `["gzip", "deflate"]`. Brotli is not supported.
+- `encodings`: encodings in order of preference. Default `["zstd", "br", "gzip", "deflate"]`. Ones your runtime does not have are left out.
 - `contentTypes`: only compress these types (string array or regex).
 - `excludeContentTypes`: never compress these types. Default images, video, audio and fonts.
 

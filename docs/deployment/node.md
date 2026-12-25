@@ -53,6 +53,10 @@ node src/server.ts
 
 Node runs TypeScript files directly. Write the `.ts` extension in relative imports (`./index.ts`), as above.
 
+## Graceful shutdown
+
+With `@burger-api/node-server` 0.2.0 or newer, the server lets running requests finish when it is stopped, the same way as [on Bun](/docs/deployment/bun#graceful-shutdown). Pass `shutdown` to `serve()` to change the times.
+
 ## Related
 
 - [Build Command](/docs/cli/build)

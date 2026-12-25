@@ -34,6 +34,11 @@ To update a copy later, run `burger-api add <name> --force`. This overwrites you
 - [Security headers](/docs/ecosystem/security-headers)
 - [Timeout](/docs/ecosystem/timeout)
 - [Body size limiter](/docs/ecosystem/body-size-limiter)
+- [CSRF](/docs/ecosystem/csrf)
+- [IP filter](/docs/ecosystem/ip-filter)
+- [Webhook signature](/docs/ecosystem/webhook-signature)
+- [Health check](/docs/ecosystem/health-check)
+- [Server timing](/docs/ecosystem/server-timing)
 
 ## Plugins
 
@@ -44,6 +49,7 @@ Auth is always a plugin. The core has no built-in auth.
 - [Basic Auth](/docs/ecosystem/basic-auth)
 - [Session](/docs/ecosystem/session)
 - [OIDC](/docs/ecosystem/oidc)
+- [Idempotency](/docs/ecosystem/idempotency) (answers repeated requests once)
 - [Env Validation](/docs/ecosystem/env) (checks environment variables at startup)
 
 ## Agent skills

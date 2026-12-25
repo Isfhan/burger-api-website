@@ -32,9 +32,27 @@ Always set `secret` in production. It signs the session ID.
 - `secret`: key that signs session IDs.
 - `cookie`: cookie name. Default `"session_id"`.
 - `maxAge`: session lifetime in seconds. Default `86400` (24 hours).
-- `store`: where sessions are kept. Default is in memory, which is lost on restart. Use a shared store in production.
+- `store`: where sessions are kept. Default is in memory, which is lost on restart. Use a [shared store](#keep-sessions-after-a-restart) in production.
 
 The full list, including the store interface, is in `ecosystem/plugins/session/README.md`.
+
+## Keep sessions after a restart
+
+The plugin comes with a Redis store and a SQLite store:
+
+```ts title="src/plugins.ts"
+import { session } from "../ecosystem/plugins/session/session";
+import { redisStore } from "../ecosystem/plugins/session/redis-store";
+
+burger.usePlugin(
+  session({
+    secret: process.env.SESSION_SECRET,
+    store: redisStore({ url: process.env.REDIS_URL }),
+  })
+);
+```
+
+With one server, `sqliteStore({ path: "sessions.db" })` from `sqlite-store` is enough. Both need Bun, or your own Redis client.
 
 ## Protect routes
 

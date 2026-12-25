@@ -194,6 +194,18 @@ burger-api doctor
 
 Hooks and plugins you added with `burger-api add` are copies in your project, so updating does not change them. `burger-api doctor` tells you which ones to refresh and prints the command.
 
+### December 26: burger-api 1.0.0-beta.10, CLI 1.0.0-beta.12, node-server 0.2.0
+
+- Faster routing, faster hooks and a faster start, on every runtime.
+- Your app now stops cleanly: running requests finish first, and services can close. See [Graceful shutdown](/docs/deployment/bun#graceful-shutdown).
+- Stream AI replies and live updates with `sse()`. See [Streaming](/docs/core/streaming).
+- Easier tests with `createTestApp()`. See [Testing](/docs/advanced/testing).
+- New hooks: [CSRF](/docs/ecosystem/csrf), [IP filter](/docs/ecosystem/ip-filter), [webhook signature](/docs/ecosystem/webhook-signature), [health check](/docs/ecosystem/health-check) and [server timing](/docs/ecosystem/server-timing).
+- New [idempotency](/docs/ecosystem/idempotency) plugin: a request sent twice runs only once.
+- Rate limits and sessions can be shared between servers with Redis or SQLite. Compression supports Brotli and Zstandard.
+- New options for `serve()` on Bun: `idleTimeout`, `reusePort` and `http2`.
+- When you update: `ctx.isStopping` is new, so a `transform` hook can no longer use that name.
+
 ### December 24: burger-api 1.0.0-beta.9
 
 - Faster compiled apps. If you build with `--aot`, your app handles requests faster. Update and build again.

@@ -137,6 +137,14 @@ serve(app, { port: 3000 });
 
 See [WebSocket](/docs/websocket/overview#nodejs).
 
+### stop()
+
+Stops the app without ending the process: running requests finish, then your services close. See [Graceful shutdown](/docs/deployment/bun#graceful-shutdown).
+
+```ts
+await app.stop();
+```
+
 ### getServer()
 
 Returns the server object. Useful in tests to stop the server:
