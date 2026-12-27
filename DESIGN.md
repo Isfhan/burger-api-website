@@ -7,9 +7,9 @@ variables in `tailwind.config.ts`.
 ## 0. Brief
 
 BurgerAPI is an AI-native, file-based API framework for Bun. The message:
-**AI writes the code. You can read it.** Every route is a folder of small
+**AI writes code you understand.** Every route is a folder of small
 files with one job each, so a coding agent knows where code goes and a
-person with little experience can review the result. The site must say
+person with little experience can understand it. The site must say
 this in a few seconds and then let people read long technical pages
 without effort.
 
@@ -63,7 +63,7 @@ Type scale (homepage):
 | Role | Size | Weight | Line height | Tracking |
 |---|---|---|---|---|
 | Hero H1 | `clamp(2.6rem, 4.6vw, 4.4rem)`, `text-wrap: balance` | 700 | 1.0 | -0.04em |
-| Section H2 | `clamp(2rem, 4vw, 3.25rem)` | 700 | 1.04 | -0.03em |
+| Section H2 | `clamp(2rem, 4vw, 3.25rem)`, `text-wrap: balance` | 700 | 1.04 | -0.03em |
 | Card title | 1.125rem | 600 | 1.3 | -0.015em |
 | Lede | `clamp(1.05rem, 1.4vw, 1.25rem)` | 400 | 1.55 | -0.01em |
 | Body | 1rem | 400 | 1.6 | 0 |
@@ -165,7 +165,7 @@ Rules:
 Order, one idea per section:
 
 1. **Hero.** Two columns on desktop. Left: chip (mascot, version,
-   "AI-native public beta"), H1 "AI writes the code. / You can *read it.*",
+   "AI-native public beta"), H1 "AI writes code / you *understand.*",
    lede, install pill, "Read the docs" and "GitHub" (with the real star
    count). Right: the exploded burger illustration. Stacked on mobile.
 2. **Runtime strip.** "One app, five runtimes", then mono labels: Bun, Node.js, Cloudflare Workers, Deno,
@@ -179,15 +179,18 @@ Order, one idea per section:
 5. **Types from your schema.** `schema.ts` and `route.ts` side by side.
    Hovering a field highlights the same field in both files. Response
    panel toggles between the real 200 and the real 422 body.
-6. **Built for AI. Easy to review.** The real tree of a new project
+6. **Your frontend knows your API.** OneType: the schema and the
+   `generate client` command on the left, the frontend call on the right.
+   A button adds a typing mistake and shows the real TypeScript error.
+7. **Built for AI. Clear to you.** The real tree of a new project
    with the agent files highlighted, the six local MCP tools, and the docs
    MCP command.
-7. **In the box.** Asymmetric bento (7/5, 5/7 on a 12-column grid): OpenAPI
-   and docs UI, WebSocket, plugins and providers, hooks from the ecosystem,
-   pages, deploy targets.
-8. **CLI.** Terminal with tabs (`create`, `dev`, `doctor`, `generate`),
+8. **In the box.** Asymmetric bento (7/5, 5/7, 7/5, 12 on a 12-column grid):
+   OpenAPI and docs UI, WebSocket, streaming, official hooks and plugins,
+   deploy targets, plugins and providers, speed.
+9. **CLI.** Terminal with tabs (`create`, `dev`, `doctor`, `add`, `generate`, `client`),
    typed real output.
-9. **Final call to action.** Mascot, "Start with one folder.", install pill,
+10. **Final call to action.** Mascot, "Start with one folder.", install pill,
    docs button. Then the footer.
 
 Section rhythm: padding `clamp(5rem, 10vw, 8.5rem)` top and bottom,

@@ -13,7 +13,7 @@ const BAD = files.find((f) => f.id === "user-schema")!.response!;
 const POINTS = [
   { title: "Types come from the schema", body: "ctx.validated.body.name is a string. You write no types and no casts." },
   { title: "Bad input stops early", body: "Your handler only runs with valid data. Everything else gets a 422." },
-  { title: "One standard error shape", body: "Errors use RFC 9457 problem details, grouped by params, query, body, form and headers." },
+  { title: "One standard error shape", body: "Errors use RFC 9457 problem details, grouped by params, query, body, form, headers and cookies." },
   { title: "Zod or any Standard Schema", body: "Use Zod 4 or another Standard Schema library. The same schema feeds your OpenAPI docs." },
 ];
 

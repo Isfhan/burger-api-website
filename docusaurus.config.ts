@@ -9,7 +9,7 @@ const config: Config = {
   projectName: "BurgerAPI",
   title: "BurgerAPI",
   tagline:
-    "AI-native. Bun-fast. Type-safe. A file-based API framework for Bun, built for you and your coding agent: AGENTS.md, agent skills, version-matched docs, typed validation and automatic OpenAPI.",
+    "AI-native. Bun-first. Type-safe. A file-based API framework for Bun, built for you and your coding agent: AGENTS.md, agent skills, version-matched docs, typed validation and automatic OpenAPI.",
   favicon: "img/favicon.ico",
 
   headTags: [
@@ -159,7 +159,7 @@ const config: Config = {
       {
         name: "description",
         content:
-          "AI-native. Bun-fast. Type-safe. A file-based API framework for Bun, built for you and your coding agent: AGENTS.md, agent skills, version-matched docs, typed validation and automatic OpenAPI.",
+          "AI-native. Bun-first. Type-safe. A file-based API framework for Bun, built for you and your coding agent: AGENTS.md, agent skills, version-matched docs, typed validation and automatic OpenAPI.",
       },
       {
         name: "keywords",
@@ -167,17 +167,17 @@ const config: Config = {
       },
       { name: "author", content: "Isfhan Ahmed" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { property: "og:title", content: "BurgerAPI: AI-native. Bun-fast. Type-safe." },
+      { property: "og:title", content: "BurgerAPI: AI-native. Bun-first. Type-safe." },
       {
         property: "og:description",
         content:
-          "AI-native. Bun-fast. Type-safe. A file-based API framework for Bun, built for you and your coding agent: AGENTS.md, agent skills, version-matched docs, typed validation and automatic OpenAPI.",
+          "AI-native. Bun-first. Type-safe. A file-based API framework for Bun, built for you and your coding agent: AGENTS.md, agent skills, version-matched docs, typed validation and automatic OpenAPI.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "BurgerAPI" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "BurgerAPI: AI writes the code. You can read it." },
+      { property: "og:image:alt", content: "BurgerAPI: AI writes code you understand." },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     navbar: {
