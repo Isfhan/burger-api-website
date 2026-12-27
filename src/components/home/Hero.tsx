@@ -46,19 +46,18 @@ export function Hero() {
 
           <h1 className="ba-h1 mt-7">
             <span className="ba-mask">
-              <span style={d(0.25)}>AI writes the code.</span>
+              <span style={d(0.25)}>AI writes code</span>
             </span>
             <span className="ba-mask">
               <span style={d(0.4)}>
-                You can <span className="ba-accent">read it.</span>
+                you <span className="ba-accent">understand.</span>
               </span>
             </span>
           </h1>
 
           <p className="ba-lede ba-in mt-6 max-w-[36rem]" style={d(0.6)}>
-            The <strong className="font-semibold text-ink">AI-native</strong> API framework for Bun. Describe the endpoint you
-            want. Your coding agent writes it into small files with one job each, guided by the skills, docs and MCP tools
-            BurgerAPI ships with. You review it in minutes.
+            The <strong className="font-semibold text-ink">AI-native</strong> API framework for Bun. Tell your coding agent
+            what you need. It writes small files with one job each, so you always know where to look.
           </p>
 
           <div className="ba-in mt-9 flex w-full flex-col gap-3 sm:w-auto" style={d(0.75)}>

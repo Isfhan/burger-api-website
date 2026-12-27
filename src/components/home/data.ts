@@ -1,5 +1,5 @@
 // Every code sample and response on the homepage. Each one was run against
-// burger-api 1.0.0-beta.8 (see CONTENT-AUDIT.md). Keep them real: if you
+// burger-api 1.0.0-beta.13 (see CONTENT-AUDIT.md). Keep them real: if you
 // change a sample, run it again and paste the actual output.
 
 export const INSTALL_COMMAND = "bunx @burger-api/cli create my-api";
@@ -211,7 +211,7 @@ export type Stage = {
 export const LIFECYCLE: Stage[] = [
   { id: "onRequest", label: "onRequest", kind: "hook", detail: "Runs before routing. Good for request IDs, logging and rate limits." },
   { id: "transform", label: "transform", kind: "hook", detail: "Change the request before validation. Auth goes here: read a token and set ctx.user." },
-  { id: "validate", label: "validate", kind: "framework", detail: "BurgerAPI checks params, query, body, form and headers against schema.ts." },
+  { id: "validate", label: "validate", kind: "framework", detail: "BurgerAPI checks params, query, body, form, headers and cookies against schema.ts." },
   { id: "beforeRoute", label: "beforeRoute", kind: "hook", detail: "Last check before the handler. Return a Response to stop the request." },
   { id: "handler", label: "handler", kind: "handler", detail: "Your route.ts function. It gets a typed ctx and returns a standard Response." },
   { id: "afterRoute", label: "afterRoute", kind: "hook", detail: "Read or replace the response. Good for timing headers and caching." },
@@ -220,6 +220,42 @@ export const LIFECYCLE: Stage[] = [
 
 export const ON_ERROR_DETAIL =
   "Any throw jumps to onError. A validation failure becomes a 422 with application/problem+json.";
+
+// ---------------------------------------------------------------------------
+// OneType, the typed client
+// ---------------------------------------------------------------------------
+
+export const ONETYPE_SCHEMA = `import { z } from 'zod';
+
+const User = z.object({ id: z.string(), name: z.string() });
+
+export const POST = {
+    body: z.object({ name: z.string() }),
+    response: {
+        201: User,
+        409: z.object({ taken: z.string() }),
+    },
+};`;
+
+export const ONETYPE_CLIENT = `import { onetype } from 'burger-api/client';
+import type { Api } from '../../api/src/client.gen';
+
+export const api = onetype<Api>('http://localhost:4000');`;
+
+/** The same call with the right name, and with a typing mistake. */
+export const oneTypeCall = (field: "name" | "nam") => `import { api } from './api';
+
+const result = await api.post('/api/users', {
+    body: { ${field}: 'Ada' },
+});
+
+if (result.status === 409) {
+    console.log(result.error.taken);
+}`;
+
+/** Output of the call, and what TypeScript says about the mistake. */
+export const ONETYPE_OUTPUT = "Ada";
+export const ONETYPE_ERROR = "'nam' does not exist in type '{ name: string; }'. Did you mean to write 'name'?";
 
 // ---------------------------------------------------------------------------
 // Coding agents
@@ -289,8 +325,8 @@ export const CLI_SESSIONS: { id: string; label: string; lines: TerminalLine[] }[
     lines: [
       { text: "burger-api doctor", tone: "cmd" },
       { text: "BurgerAPI Doctor", tone: "accent" },
-      { text: "[OK] Bun version: 1.4.5", tone: "ok" },
-      { text: "[OK] burger-api installed: Found (^1.0.0-beta)", tone: "ok" },
+      { text: "[OK] Bun version: 1.5.0", tone: "ok" },
+      { text: "[OK] burger-api installed: Found 1.0.0-beta.13", tone: "ok" },
       { text: "[OK] Route files: 1 route(s) discovered in src/api/", tone: "ok" },
       { text: "[OK] src/index.ts ↔ burger.build: Dirs and prefixes agree", tone: "ok" },
       { text: "[OK] src/hooks.ts", tone: "ok" },
@@ -326,6 +362,19 @@ export const CLI_SESSIONS: { id: string; label: string; lines: TerminalLine[] }[
       { text: " [•] openapi.ts" },
       { text: " [•] hooks.ts" },
       { text: " [•] config.ts" },
+    ],
+  },
+  {
+    id: "client",
+    label: "client",
+    lines: [
+      { text: "burger-api generate client", tone: "cmd" },
+      { text: "[OK] src/client.gen.ts written (3 routes)", tone: "ok" },
+      { text: "" },
+      { text: "How to use", tone: "accent" },
+      { text: "import { onetype } from 'burger-api/client';" },
+      { text: "import type { Api } from './src/client.gen';" },
+      { text: "const api = onetype<Api>('http://localhost:4000');" },
     ],
   },
 ];

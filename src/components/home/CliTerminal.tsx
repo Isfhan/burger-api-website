@@ -51,7 +51,7 @@ export function CliTerminal() {
   const visible = reduce ? lines : lines.slice(0, shown + 1);
 
   return (
-    <section className="ba-section ba-section--alt" id="cli">
+    <section className="ba-section" id="cli">
       <div className="ba-container">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-16">
           <div>

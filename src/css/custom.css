@@ -932,6 +932,7 @@ article .blog-post-title {
 .ba-h2 {
   font-family: var(--ba-font-display);
   font-size: clamp(2rem, 4vw, 3.25rem);
+  text-wrap: balance;
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.03em;
@@ -1216,11 +1217,11 @@ article .blog-post-title {
 
 /* Status colors inside windows are tuned for the dark window. */
 .ba-ok {
-  color: #5bd08a;
+  color: var(--ba-win-ok);
 }
 
 .ba-err {
-  color: #ff7a70;
+  color: var(--ba-win-err);
 }
 
 /* Grain over the hero only */

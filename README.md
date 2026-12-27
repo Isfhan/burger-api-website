@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://burger-api.com">
-    <img src="static/img/og-image.png" alt="BurgerAPI: AI writes the code. You can read it." width="100%" />
+    <img src="static/img/og-image.png" alt="BurgerAPI: AI writes code you understand." width="100%" />
   </a>
 </p>
 
@@ -30,7 +30,7 @@
 
 ## What is BurgerAPI?
 
-BurgerAPI is an API framework for [Bun](https://bun.sh). **AI writes the code. You can read it.**
+BurgerAPI is an API framework for [Bun](https://bun.sh). **AI writes code you understand.**
 
 Every route is a folder. Each file in the folder has one job:
 

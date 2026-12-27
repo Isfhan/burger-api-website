@@ -9,6 +9,7 @@ import { RuntimeStrip } from "../components/home/RuntimeStrip";
 import { Explorer } from "../components/home/Explorer";
 import { Lifecycle } from "../components/home/Lifecycle";
 import { TypeSafety } from "../components/home/TypeSafety";
+import { OneType } from "../components/home/OneType";
 import { Agents } from "../components/home/Agents";
 import { Bento } from "../components/home/Bento";
 import { CliTerminal } from "../components/home/CliTerminal";
@@ -37,7 +38,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title="AI-native API framework for Bun"
-      description="BurgerAPI is an AI-native, file-based API framework for Bun. AI writes the code, and you can read it: every route is a folder of small files, with typed validation and OpenAPI docs built in."
+      description="BurgerAPI is an AI-native, file-based API framework for Bun. AI writes code you understand: every route is a folder of small files, with typed validation and OpenAPI docs built in."
     >
       <Head>
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
@@ -49,6 +50,7 @@ export default function Home(): ReactNode {
           <Explorer />
           <Lifecycle />
           <TypeSafety />
+          <OneType />
           <Agents />
           <Bento />
           <CliTerminal />

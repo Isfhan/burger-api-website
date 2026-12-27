@@ -49,17 +49,17 @@ const POINTS = [
 
 export function Agents() {
   return (
-    <section className="ba-section ba-section--alt" id="agents">
+    <section className="ba-section" id="agents">
       <div className="ba-container">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start lg:gap-16">
           <div>
             <SectionHead
               title={
                 <>
-                  Built for AI. <span className="ba-accent">Easy to review.</span>
+                  Built for AI. <span className="ba-accent">Clear to you.</span>
                 </>
               }
-              lede="Your coding agent writes the code. Every file has one job, so you can check a change quickly, even if you are new to APIs. BurgerAPI gives the agent the rules, the docs and the tools to get it right."
+              lede="Your coding agent gets the rules, the docs and the tools to do it right. You get small files with clear names, even if you are new to APIs."
             />
             <ul className="m-0 mt-10 flex list-none flex-col gap-0 p-0">
               {POINTS.map((p, i) => (

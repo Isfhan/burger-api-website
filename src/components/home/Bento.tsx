@@ -1,11 +1,11 @@
 import { RUNTIMES, RuntimeIcon } from "./runtimes";
 import React, { type ReactNode } from "react";
 import Link from "@docusaurus/Link";
-import { ArrowRight, ArrowUpRight, Boxes, FileJson, Gauge, Plug, Radio, Rocket } from "lucide-react";
+import { ArrowRight, ArrowUpRight, AudioLines, Boxes, FileJson, Gauge, Plug, Radio, Rocket } from "lucide-react";
 import { Code } from "./Code";
 import { Reveal, SectionHead } from "./Reveal";
 
-// Snippets typechecked against burger-api 1.0.0-beta.8 (CONTENT-AUDIT.md).
+// Snippets typechecked against burger-api 1.0.0-beta.13 (CONTENT-AUDIT.md).
 const OPENAPI_SNIPPET = `"/api/users/{id}": {
   "patch": {
     "parameters": [{ "name": "id", "in": "path",
@@ -30,6 +30,21 @@ export function message(
     ws.publish('chat', message.toString());
 }`;
 
+const STREAM_SNIPPET = `// src/api/chat/route.ts
+import type { BurgerContext } from 'burger-api';
+import { sse } from 'burger-api/sse';
+
+const words = ['Your', 'burger', 'is', 'ready'];
+
+export function GET(ctx: BurgerContext) {
+    return sse(ctx, async function* () {
+        for (const word of words) {
+            yield word;
+            await Bun.sleep(200);
+        }
+    });
+}`;
+
 const PLUGIN_SNIPPET = `// src/plugins.ts
 export default (burger: PluginRegistrar) => {
     burger.usePlugin(
@@ -42,8 +57,8 @@ export default (burger: ProviderRegistrar) => {
     burger.provide('mailer', mailer);
 };`;
 
-const HOOKS = ["cors", "logger", "rate-limiter", "security-headers", "compression", "cache", "timeout", "body-size-limiter"];
-const PLUGINS = ["jwt-auth", "api-key", "basic-auth", "session", "oidc", "env"];
+const HOOKS = ["cors", "logger", "rate-limiter", "security-headers", "compression", "cache", "timeout", "body-size-limiter", "csrf", "health-check", "ip-filter", "server-timing", "webhook-signature"];
+const PLUGINS = ["jwt-auth", "api-key", "basic-auth", "session", "oidc", "env", "idempotency"];
 
 function Cell({
   icon,
@@ -97,7 +112,7 @@ function Tags({ items, label }: { items: string[]; label: string }) {
 
 export function Bento() {
   return (
-    <section className="ba-section" id="features">
+    <section className="ba-section ba-section--alt" id="features">
       <div className="ba-container">
         <SectionHead
           title={
@@ -136,13 +151,13 @@ export function Bento() {
 
           <Cell
             className="lg:col-span-5"
-            icon={<Plug size={18} />}
-            title="Plugins and providers"
-            body="Plugins add auth and other features. Providers share services such as a database or a mailer with every route."
-            href="/docs/ecosystem/hooks-plugins"
+            icon={<AudioLines size={18} />}
+            title="Send AI replies as they are written"
+            body="Each yield goes to the browser right away. The stream stops when the visitor leaves."
+            href="/docs/core/streaming"
           >
             <div className="ba-window mx-6 mb-6 !rounded-xl">
-              <Code code={PLUGIN_SNIPPET} className="!text-[11.5px]" />
+              <Code code={STREAM_SNIPPET} className="!text-[11.5px]" />
             </div>
           </Cell>
 
@@ -164,18 +179,18 @@ export function Bento() {
                 </div>
               </div>
               <div>
-                <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">8 hooks</div>
+                <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">{HOOKS.length} hooks</div>
                 <Tags items={HOOKS} label="Official hooks" />
               </div>
               <div>
-                <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">6 plugins</div>
+                <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">{PLUGINS.length} plugins</div>
                 <Tags items={PLUGINS} label="Official plugins" />
               </div>
             </div>
           </Cell>
 
           <Cell
-            className="lg:col-span-6"
+            className="lg:col-span-7"
             icon={<Rocket size={18} />}
             title="One app, five runtimes"
             body="Bun first. The same app runs on Node.js, Cloudflare Workers, Deno and Vercel. Pick the target when you build."
@@ -209,26 +224,38 @@ export function Bento() {
           </Cell>
 
           <Cell
-            className="lg:col-span-6"
-            icon={<Gauge size={18} />}
-            title="Fast by design"
-            body="At startup, each route becomes one compiled function. On Workers, the same steps run without the compile."
-            href="/docs/performance/overview"
+            className="lg:col-span-5"
+            icon={<Plug size={18} />}
+            title="Plugins and providers"
+            body="Plugins add auth and other features. Providers share services such as a database or a mailer with every route."
+            href="/docs/ecosystem/hooks-plugins"
             delay={0.06}
           >
+            <div className="ba-window mx-6 mb-6 !rounded-xl">
+              <Code code={PLUGIN_SNIPPET} className="!text-[11.5px]" />
+            </div>
+          </Cell>
+
+          <Cell
+            className="lg:col-span-12"
+            icon={<Gauge size={18} />}
+            title="Fast by design"
+            body="Routes, hooks and validation are prepared once, when your app starts. Each request does only the work it needs."
+            href="/docs/performance/overview"
+          >
             <div className="flex flex-1 flex-col justify-between gap-5 px-6 pb-6">
-              <div className="ba-window !rounded-xl p-4" aria-label="At startup, each route is compiled into one function">
-                <div className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-win-muted">At startup, per route</div>
+              <div className="ba-window !rounded-xl p-4" aria-label="When your app starts, the hooks, validation and handler of each route are prepared">
+                <div className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-win-muted">When your app starts</div>
                 <div className="flex flex-wrap items-center gap-2 font-mono text-[12px]">
-                  {["hooks", "validators", "handler"].map((t) => (
+                  {["hooks", "validation", "handler"].map((t) => (
                     <span key={t} className="rounded-md border border-solid border-win-border px-2 py-1 text-win-text">
                       {t}
                     </span>
                   ))}
                   <ArrowRight size={14} className="text-[color:var(--ba-win-accent)]" aria-hidden />
-                  <span className="rounded-md bg-[rgba(255,166,43,0.16)] px-2 py-1 font-semibold text-[color:var(--ba-win-accent)]">one function</span>
+                  <span className="rounded-md bg-[rgba(255,166,43,0.16)] px-2 py-1 font-semibold text-[color:var(--ba-win-accent)]">ready</span>
                 </div>
-                <div className="mt-3 font-mono text-[11px] text-win-muted">Each request runs it straight through. No extra lookups.</div>
+                <div className="mt-3 font-mono text-[11px] text-win-muted">Each request runs only the steps its route has.</div>
               </div>
               <a
                 href="https://github.com/isfhan/burger-api-benchmarks"

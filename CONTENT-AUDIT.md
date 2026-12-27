@@ -11,6 +11,10 @@ December 20, 2026: the homepage samples (file explorer, OpenAPI, WebSocket)
 were run again against `burger-api@1.0.0-beta.8` from npm. They typecheck with
 `tsc --strict`, and every response matches the page exactly.
 
+December 28, 2026: the same samples were run again against
+`burger-api@1.0.0-beta.13` and `@burger-api/cli@1.0.0-beta.14` from npm, on
+Bun 1.5.0, with the new OneType and streaming samples.
+
 ## Framework
 
 | Claim | Source of verification | Status |
@@ -34,7 +38,10 @@ were run again against `burger-api@1.0.0-beta.8` from npm. They typecheck with
 | Runtime targets: Bun, Node.js, Cloudflare Workers, Deno, Vercel | `src/runtime/capabilities.ts` (`RuntimeTarget`); `examples/deploy-cloudflare`, `deploy-deno`, `deploy-vercel`; `packages/node-server` | Verified |
 | Requires Bun 1.4.4+; Node 24.22.1+ via `@burger-api/node-server` | `packages/burger-api/package.json` engines; node-server README | Verified |
 | `serve()` returns the port; `serve(0)` picks a free one | burger-api CHANGELOG beta.5 | Verified |
-| Hooks and validators are compiled into one function per route at startup when the runtime allows it | `src/lifecycle/jit.ts` (falls back to an interpreter on runtimes without `new Function`, such as Workers) | Verified (worded with the fallback) |
+| Routes, hooks and validation are prepared once at startup, and a request runs only the steps its route has | `src/router/compiler.ts`, `src/lifecycle/executor.ts` | Verified |
+| OneType types the call from `schema.ts`; a wrong name is an editor error | Ran `burger-api generate client` and the homepage call: it printed `Ada`. With `nam`, `tsc --strict` gave error TS2561 with the text on the page (the start of the message, "Object literal may only specify known properties, but", is left out) | Verified |
+| `sse()` sends each `yield` right away and stops when the visitor leaves | Ran the homepage sample: words arrived at 5, 205, 406 and 607 ms; stopping is covered by the framework's tests and `docs/core/streaming.md` | Verified |
+| 13 official hooks and 7 official plugins | Folders in `ecosystem/hooks` and `ecosystem/plugins` | Verified |
 | MIT license | `LICENSE` in the repo | Verified |
 | Public beta | burger-api 1.0.0-beta.8 on npm; beta blog post | Verified |
 
@@ -43,9 +50,9 @@ were run again against `burger-api@1.0.0-beta.8` from npm. They typecheck with
 | Claim | Source of verification | Status |
 |---|---|---|
 | Install and create: `bunx @burger-api/cli create my-api` | `packages/cli/README.md` line 20; ran it | Verified |
-| Commands: `create`, `dev`, `start`, `build`, `build:exec`, `doctor`, `inspect`, `add`, `list`, `generate route/ws/hook/plugin`, `skills install/list/available` | `new Command(...)` calls in `packages/cli/src` | Verified |
+| Commands: `create`, `dev`, `start`, `build`, `build:exec`, `doctor`, `inspect`, `add`, `list`, `generate route/ws/hook/plugin/client`, `skills install/list/available` | `new Command(...)` calls in `packages/cli/src` | Verified |
 | `dev` restarts on change ("hot reload") | `dev` command description in `packages/cli/src/commands/dev.ts` | Verified |
-| Terminal output shown in the CLI section (create, doctor) | Ran both; output copied, colors removed | Verified |
+| Terminal output shown in the CLI section (create, doctor, client) | Ran both; output copied, colors removed | Verified |
 | `burger-api add cors logger` adds hooks as local copies | `create` "Next Steps" output; beta blog post | Verified |
 
 ## Coding agents
@@ -62,10 +69,10 @@ were run again against `burger-api@1.0.0-beta.8` from npm. They typecheck with
 
 | Old claim | Why | Action |
 |---|---|---|
-| Hero headline "Your folders are your API." | Replaced by the maintainer's positioning: AI writes the code, people review it | New headline "AI writes the code. You can read it." (see Needs a human) |
+| Hero headline "Your folders are your API." | Replaced by the maintainer's positioning: AI writes the code, people review it | New headline "AI writes code you understand." (see Needs a human) |
 | Numbered section labels ("01 / Runs on") | Read as generated filler | Removed |
 | Hero badge row (7 badges) | Not wrong, but repeated facts and crowded the hero | Moved version and license into the hero eyebrow and footer |
-| "Performance" section | No numbers shown, so it had no evidence on the page | Replaced with one verified line (startup compilation) that links to `burger-api-benchmarks` |
+| "Performance" section | No numbers shown, so it had no evidence on the page | Replaced with one verified line (work done once at startup) that links to `burger-api-benchmarks` |
 | Social share image `og-image.svg` | Most social sites do not render SVG previews | Replaced with `og-image.png` (1200 x 630) |
 
 ## Needs a human
@@ -73,5 +80,5 @@ were run again against `burger-api@1.0.0-beta.8` from npm. They typecheck with
 | Item | Note |
 |---|---|
 | Explorer prompts | The chat bubbles in "Folders become endpoints" are example prompts, labelled "Example prompt" for screen readers. The code and responses under them are real; the prompts are illustrative, not a recorded agent session. |
-| Hero positioning | "AI writes the code. You can read it." and "you can review it without years of experience" are product positioning from the maintainer, not testable facts. Confirm the wording. |
+| Hero positioning | "AI writes code you understand." is product positioning chosen by the maintainer, not a testable fact. |
 | 422 `detail` text | The live response says `"params: 2 validation errors"` when one error is in `params` and one in `body`. The homepage shows the real response. This looks like a framework bug in the `detail` summary; it is not changed here. |
